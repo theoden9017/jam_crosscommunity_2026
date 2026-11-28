@@ -17,7 +17,7 @@ offset_left = -50.0
 offset_top = -50.0
 offset_right = 1950.0
 offset_bottom = 1100.0
-color = Color(0, 0, 0, 0.78431374)
+color = Color(0, 0, 0, 0.8627451)
 
 [node name="Panel" type="Panel" parent="." unique_id=921513560]
 layout_mode = 1
@@ -64,8 +64,8 @@ La Direzione ringrazia per la collaborazione e invita il personale a considerare
 
 
 [b]
-Modellatore - Jena
-Map & Sounds Designer - Luca
+Modellatore - Jena Plissken
+Map & Sounds Designer - C1uMm1
 Programmer & Project Manager - Theoblend
 
 

@@ -5,21 +5,28 @@ signal volantinatore_selected
 signal stricioni_selected
 signal gazebo_selected
 
-@onready var days_of_strike: Label = $TopPanel/HBoxContainer/daysOfStrike
-@onready var worrkers_involved: Label = $TopPanel/HBoxContainer/worrkersInvolved
-@onready var union_funds: Label = $TopPanel/HBoxContainer/unionFunds
-@onready var wave_info: Label = $TopPanel/HBoxContainer/waveInfo
+@onready var days_of_strike: Label = $TopPanel/daysOfStrike
+@onready var union_funds: Label = $TopPanel/unionFunds
+@onready var wave_info: Label = $TopPanel/waveInfo
 @onready var market_widget: PanelContainer = $MarketWidget
+@onready var loss_label: Label = $TopPanel/lossLabel
+@onready var day_clock: Label = $TopPanel/dayClock
+@onready var loss_bar: ProgressBar = $TopPanel/lossBar
+@onready var panel_result: Panel = $TempPanel
+@onready var day_result: Label = $TempPanel/dayResult
 
 # Pulsante dell'HUD per ogni elemento piazzabile (chiavi = nomi in BlockPlacing.OBJECTS).
 @onready var _build_buttons := {
-	"STRILLONE": $BottomPanel2/HBoxContainer/Strillone,
-	"VOLANTINATORE": $BottomPanel2/HBoxContainer/Volantinatore,
-	"GAZEBO": $BottomPanel2/HBoxContainer/Gazebo,
-	"STRISCIONE": $BottomPanel2/HBoxContainer/Striscioni,
+	"STRILLONE": $BottomPanel2/Strillone,
+	"VOLANTINATORE": $BottomPanel2/Volantinatore,
+	"GAZEBO": $BottomPanel2/Gazebo,
+	"STRISCIONE": $BottomPanel2/Striscioni,
 }
 
 var _block_placing: Node
+var _workday: Workday
+# Moltiplicatore del tempo mostrato accanto all'orologio (1 = velocità normale).
+var _time_speed := 1.0
 var _match_controller: Node
 var _wave_number := 0
 var _total_waves := -1
@@ -37,6 +44,57 @@ func bind_block_placing(block_placing: Node) -> void:
 	refresh_build_buttons()
 
 
+## Collega l'HUD alla giornata lavorativa: obiettivo, orologio e grafico dell'Index.
+func bind_workday(workday: Workday) -> void:
+	_workday = workday
+	market_widget.setup(workday.company_capital, workday.loss_target, workday.get_sample_count())
+	workday.loss_changed.connect(_on_loss_changed)
+	workday.company_value_sampled.connect(market_widget.update_money)
+	workday.day_won.connect(_on_day_won)
+	workday.day_lost.connect(_on_day_lost)
+	_on_loss_changed(workday.total_loss, workday.loss_target)
+
+
+func _on_loss_changed(total_loss: float, loss_target: float) -> void:
+	loss_label.text = "Perdite azienda: %s / %s €" % [_format_euro(total_loss), _format_euro(loss_target)]
+	loss_bar.value = clampf(total_loss / maxf(loss_target, 1.0), 0.0, 1.0)
+	day_clock.text = _workday.get_clock_text() if _workday else ""
+	if _time_speed > 1.0:
+		day_clock.text += "  ▶▶ ×%d" % int(_time_speed)
+
+
+## Mostra (o toglie) l'indicatore di tempo accelerato accanto all'orologio.
+func set_time_speed(speed: float) -> void:
+	_time_speed = speed
+	if _workday:
+		_on_loss_changed(_workday.total_loss, _workday.loss_target)
+
+
+func _on_day_won(total_loss: float) -> void:
+	day_result.text = "Sciopero riuscito! L'azienda ha perso %s €" % _format_euro(total_loss)
+	day_result.visible = true
+	panel_result.visible = true
+
+
+func _on_day_lost(total_loss: float) -> void:
+	day_result.text = "Fine turno: obiettivo mancato (%s €)" % _format_euro(total_loss)
+	day_result.visible = true
+	panel_result.visible = true
+
+
+# 1234567.8 -> "1.234.568"
+func _format_euro(value: float) -> String:
+	var raw := str(int(round(value)))
+	var result := ""
+	var counter := 0
+	for i in range(raw.length() - 1, -1, -1):
+		result = raw[i] + result
+		counter += 1
+		if counter % 3 == 0 and i > 0:
+			result = "." + result
+	return result
+
+
 ## Collega l'HUD al MatchController per mostrare l'ondata corrente.
 func bind_match_controller(match_controller: Node) -> void:
 	_match_controller = match_controller
@@ -51,7 +109,6 @@ func _process(delta: float) -> void:
 
 func updateHUD():
 	days_of_strike.text = str(GameController.StrikeDays)
-	worrkers_involved.text = str(GameController.CurrentWorkers)
 	_update_wave_info()
 
 

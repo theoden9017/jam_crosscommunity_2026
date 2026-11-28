@@ -15,6 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://cac74e3gff1ci" path="res://Assets/Mesh/Edifici/Rimorchio.blend" id="12_pe4bh"]
 [ext_resource type="PackedScene" uid="uid://c6mmujur8dbt3" path="res://Assets/Mesh/Edifici/TostopanSRL.blend" id="13_h6v5h"]
 [ext_resource type="Texture2D" uid="uid://djgbxf6awj8q0" path="res://Assets/Mesh/Edifici/textures/TrimGroundPixel.png" id="15_14540"]
+[ext_resource type="Script" uid="uid://ny32ssbe02r1" path="res://Structure/workday.gd" id="98_workday"]
 [ext_resource type="PackedScene" path="res://Menu/pause_menu.tscn" id="99_pause"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7bpeb"]
@@ -142,7 +143,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.06, 0.5, 16.492)
 shape = SubResource("BoxShape3D_7bpeb")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1608336628]
-transform = Transform3D(0.54820997, -0.47326982, 0.68955165, -0.3728204, 0.5997451, 0.70803285, -0.74864596, -0.6452295, 0.1523416, 32.5072, 11.2475, 0)
+transform = Transform3D(0.5314861, -0.44675297, 0.71967655, -0.39629754, 0.61975044, 0.6773905, -0.74864596, -0.64522964, 0.15234166, 32.5072, 11.2475, 0)
 light_color = Color(1, 0.811765, 0.756863, 1)
 shadow_enabled = true
 
@@ -231,9 +232,6 @@ material = SubResource("StandardMaterial3D_oaf1g")
 transform = Transform3D(-3.514781e-08, 0, -1, 0, 1, 0, 0.804088, 0, -4.37114e-08, -20.537344, -0.117501, -6.678867)
 mesh = SubResource("BoxMesh_3bxax")
 material = SubResource("StandardMaterial3D_vjt2r")
-
-[node name="HUD" parent="." unique_id=17398715 instance=ExtResource("6_vjt2r")]
-mouse_filter = 2
 
 [node name="Edifici" type="Node3D" parent="." unique_id=1292063715]
 
@@ -407,14 +405,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, 20.04561)
 mesh = SubResource("QuadMesh_oaf1g")
 skeleton = NodePath("../..")
 
-[node name="PauseMenu" parent="." unique_id=1693022817 instance=ExtResource("99_pause")]
-
 [node name="UnBuildableAreas" type="Node3D" parent="." unique_id=987926243]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="UnBuildableAreas" unique_id=1539232877 groups=["unbuildable"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.111847, -0.9938965, -2.5925293)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1505737, -0.9938965, -6.8615723)
 shape = SubResource("BoxShape3D_npkn0")
 debug_color = Color(0.99008757, 0, 0.28825969, 0.41960785)
+
+[node name="HUD" parent="." unique_id=17398715 instance=ExtResource("6_vjt2r")]
+mouse_filter = 2
+
+[node name="PauseMenu" parent="." unique_id=1693022817 instance=ExtResource("99_pause")]
+
+[node name="Workday" type="Node" parent="." unique_id=1693022818]
+script = ExtResource("98_workday")
 
 [connection signal="block_added" from="BlockPlacing" to="." method="_on_block_placing_block_added"]
 [connection signal="gazebo_selected" from="HUD" to="." method="_on_hud_gazebo_selected"]

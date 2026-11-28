@@ -53,7 +53,9 @@ text = "X"
 layout_mode = 2
 
 [node name="MarketChart" type="Control" parent="Window/MarginContainer/VBoxContainer" unique_id=948268717]
+custom_minimum_size = Vector2(0, 110)
 layout_mode = 2
+size_flags_vertical = 3
 script = ExtResource("2_rcwc1")
 
 [node name="ColorRect" type="ColorRect" parent="Window" unique_id=878439202]

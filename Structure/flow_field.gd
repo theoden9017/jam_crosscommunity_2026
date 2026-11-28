@@ -569,6 +569,24 @@ func _calculate_escape_directions_fast() -> void:
 		if _escape_directions[i] != Vector2.ZERO:
 			_escape_directions[i] = _escape_directions[i].normalized()
 
+# Distanze "di riferimento": il percorso del livello senza le strutture del giocatore.
+var _baseline_distances: Array[float] = []
+
+
+## Salva le distanze attuali come percorso di riferimento (da chiamare prima di ogni piazzamento).
+func snapshot_baseline_distances() -> void:
+	_baseline_distances = _distances.duplicate()
+
+
+## Lunghezza in metri del percorso di riferimento da questa posizione al target.
+## Restituisce INF se la cella non è raggiungibile o se manca il riferimento.
+func get_baseline_path_length(world_position: Vector3) -> float:
+	if _baseline_distances.is_empty():
+		return INF
+	var distance: float = _baseline_distances[_index(_clamp_cell(world_to_cell(world_position)))]
+	return distance * cell_size
+
+
 # Restituisce la direzione interpolata da seguire nella posizione del nemico.
 func get_flow_direction(world_position: Vector3) -> Vector3:
 	var cell := _clamp_cell(world_to_cell(world_position))

@@ -28,6 +28,22 @@ func _ready() -> void:
 	chart.update_chart(chart_values)
 	_update_money()
 
+## Prepara il widget per la giornata: capitale iniziale, soglia di perdita e punti previsti.
+func setup(capital: float, loss_target: float, sample_count: int) -> void:
+	starting_money = capital
+	current_money = capital
+	max_points = maxi(sample_count, 2)
+	chart_values.clear()
+	chart_values.append(100.0)
+	var threshold_pct := (capital - loss_target) / capital * 100.0
+	# Il fondo scala sta un po' sotto la soglia, così il calo si vede bene.
+	var floor_pct := maxf(0.0, threshold_pct - (100.0 - threshold_pct) * 0.25)
+	chart.configure(threshold_pct, floor_pct, max_points)
+	chart.update_chart(chart_values)
+	money_label.remove_theme_color_override("font_color")
+	_update_money()
+
+
 func _on_close_button_pressed() -> void:
 	closed.emit()
 	#window.hide()

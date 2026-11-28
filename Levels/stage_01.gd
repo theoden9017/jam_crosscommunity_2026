@@ -19,6 +19,18 @@ var _flow_debug_root: Node3D
 var _blocks_count := 0
 @onready var block_placing: Node = $BlockPlacing
 @onready var hud: Control = $HUD
+@onready var workday: Workday = $Workday
+@onready var sun: DirectionalLight3D = $DirectionalLight3D
+
+@export_group("Notte")
+## Velocità del tempo dopo l'ultima ondata, quando il campo è vuoto.
+@export_range(1.0, 100.0, 1.0) var night_time_scale: float = 30.0
+## Rotazione della luce attorno all'asse Z del mondo, fino a fine giornata.
+@export_range(-360.0, 360.0, 5.0, "suffix:°") var night_light_rotation_degrees: float = 180.0
+@export_group("")
+
+var _all_waves_spawned := false
+var _night_started := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -32,16 +44,52 @@ func _ready() -> void:
 	# Spawn che devono restare collegati al target. Per il multi-spawn basterà aggiungere spawn_02.
 	flow_field_bounds.set_spawn_areas([spawn_01])
 	flow_field_bounds.rebuild_flow_field(update_field(), target)
+	# Percorso "normale" del livello, prima di qualsiasi struttura: serve a calcolare i ritardi.
+	flow_field_bounds.snapshot_baseline_distances()
 	match_controller_target = target
 	hud.bind_block_placing(block_placing)
 	hud.bind_match_controller(match_controller)
+	# Giornata lavorativa: durata, capitale e soglia stanno nella WaveTable del livello.
+	workday.setup(match_controller.wave_table, flow_field_bounds)
+	match_controller.enemy_spawned.connect(workday.register_worker)
+	match_controller.all_waves_spawned.connect(func(): _all_waves_spawned = true)
+	workday.day_won.connect(_end_fast_forward.unbind(1))
+	workday.day_lost.connect(_end_fast_forward.unbind(1))
+	hud.bind_workday(workday)
+	workday.start()
 	# Le ondate, le pause e gli intervalli sono definiti nella WaveTable del MatchController.
 	match_controller.start_waves(spawn_01)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	#fps_label.text = "FPS: %d" % Engine.get_frames_per_second()
-	pass
+	# Ultima ondata uscita e nessuno più per strada: notte e tempo veloce fino alle 17:00.
+	if _all_waves_spawned and not _night_started and workday.is_running() \
+			and get_tree().get_nodes_in_group("enemies").is_empty():
+		_start_night()
+
+
+func _start_night() -> void:
+	_night_started = true
+	var remaining := maxf(workday.day_duration - workday.elapsed, 0.01)
+	Engine.time_scale = night_time_scale
+	hud.set_time_speed(night_time_scale)
+	# La luce ruota gradualmente: la durata è in tempo di gioco, quindi finisce alle 17:00.
+	var start_basis := sun.global_basis
+	var tween := create_tween()
+	tween.tween_method(func(degrees: float) -> void:
+		sun.global_basis = Basis(Vector3(0, 0, 1), deg_to_rad(degrees)) * start_basis,
+		0.0, night_light_rotation_degrees, remaining)
+
+
+func _end_fast_forward() -> void:
+	Engine.time_scale = 1.0
+	hud.set_time_speed(1.0)
+
+
+# Se si esce dal livello (menu, pausa -> menu) il tempo torna normale.
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
 
 
 func level_setup(level: int):

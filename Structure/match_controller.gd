@@ -6,6 +6,8 @@ extends Node
 signal wave_started(wave_number: int, total_waves: int)
 ## Emesso quando l'ultima ondata della tabella ha finito di comparire (mai in endless).
 signal all_waves_spawned
+## Emesso per ogni lavoratore appena entrato in campo (lo usa la giornata lavorativa).
+signal enemy_spawned(enemy: Node)
 
 @export var enemy_scene: PackedScene
 @export var target: Node3D
@@ -145,6 +147,7 @@ func _spawn_enemy(enemy_stats: EnemyStats) -> void:
 	enemy.set_flow_field(flowfield, flowfield._field_revision)
 	enemy.set_target_position(target.global_position)
 	enemy.set_target_shape(target_area_shape)
+	enemy_spawned.emit(enemy)
 
 
 # Sceglie un tipo a caso, pesato su endless_weight.

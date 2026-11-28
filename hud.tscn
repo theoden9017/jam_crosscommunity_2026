@@ -24,70 +24,108 @@ offset_right = 1920.0
 offset_bottom = 40.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_8sq4i")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TopPanel" unique_id=464917028]
+[node name="Label" type="Label" parent="TopPanel" unique_id=2051112130]
 layout_mode = 0
-offset_right = 1920.0
-offset_bottom = 40.0
-alignment = 1
-
-[node name="Label" type="Label" parent="TopPanel/HBoxContainer" unique_id=2051112130]
-layout_mode = 2
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 241.0
+offset_bottom = 35.0
 theme_override_font_sizes/font_size = 21
-text = "        Giorni di sciopero :         "
-horizontal_alignment = 1
+text = "Giorni di sciopero :"
 vertical_alignment = 1
 
-[node name="daysOfStrike" type="Label" parent="TopPanel/HBoxContainer" unique_id=1116272403]
-layout_mode = 2
-theme_override_font_sizes/font_size = 21
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="Label2" type="Label" parent="TopPanel/HBoxContainer" unique_id=1063849369]
-layout_mode = 2
-theme_override_font_sizes/font_size = 21
-text = "        Lavoratori Coinvolti :         "
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="worrkersInvolved" type="Label" parent="TopPanel/HBoxContainer" unique_id=1116133714]
-layout_mode = 2
+[node name="daysOfStrike" type="Label" parent="TopPanel" unique_id=1116272403]
+layout_mode = 0
+offset_left = 223.0
+offset_top = 5.0
+offset_right = 224.0
+offset_bottom = 35.0
 theme_override_font_sizes/font_size = 21
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label4" type="Label" parent="TopPanel/HBoxContainer" unique_id=1587330241]
-layout_mode = 2
+[node name="Label4" type="Label" parent="TopPanel" unique_id=1587330241]
+layout_mode = 0
+offset_left = 293.0
+offset_top = 6.0
+offset_right = 541.0
+offset_bottom = 36.0
 theme_override_font_sizes/font_size = 21
-text = "        Casse sindacali :         "
+text = "Casse sindacali :"
+vertical_alignment = 1
+
+[node name="unionFunds" type="Label" parent="TopPanel" unique_id=1587330242]
+layout_mode = 0
+offset_left = 486.0
+offset_top = 5.0
+offset_right = 487.0
+offset_bottom = 35.0
+theme_override_font_sizes/font_size = 21
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="unionFunds" type="Label" parent="TopPanel/HBoxContainer" unique_id=1587330242]
-layout_mode = 2
-theme_override_font_sizes/font_size = 21
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="waveInfo" type="Label" parent="TopPanel/HBoxContainer" unique_id=1587330243]
+[node name="waveInfo" type="Label" parent="TopPanel" unique_id=1587330243]
 custom_minimum_size = Vector2(300, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 592.0
+offset_top = 6.0
+offset_right = 1017.0
+offset_bottom = 36.0
 theme_override_font_sizes/font_size = 21
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Label3" type="Label" parent="TopPanel/HBoxContainer" unique_id=1232479667]
+[node name="Label3" type="Label" parent="TopPanel" unique_id=1232479667]
 custom_minimum_size = Vector2(450, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 1183.0
+offset_top = 5.0
+offset_right = 1633.0
+offset_bottom = 35.0
 theme_override_font_sizes/font_size = 21
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="IndexButton" type="Button" parent="TopPanel/HBoxContainer" unique_id=141510524]
+[node name="IndexButton" type="Button" parent="TopPanel" unique_id=141510524]
 custom_minimum_size = Vector2(250, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 1637.0
+offset_right = 1887.0
+offset_bottom = 40.0
 theme_override_font_sizes/font_size = 21
 text = "Index Finanziario"
+
+[node name="lossLabel" type="Label" parent="TopPanel" unique_id=1587330254]
+layout_mode = 0
+offset_left = 1051.0
+offset_top = 6.0
+offset_right = 1571.0
+offset_bottom = 34.0
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "Perdite azienda: 0 / 0 €"
+
+[node name="dayClock" type="Label" parent="TopPanel" unique_id=1587330255]
+layout_mode = 0
+offset_left = 1579.0
+offset_top = 6.0
+offset_right = 1631.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 20
+text = "09:00"
+horizontal_alignment = 2
+
+[node name="lossBar" type="ProgressBar" parent="TopPanel" unique_id=1587330256]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 0
+offset_top = 40.0
+offset_right = 578.31335
+offset_bottom = 54.0
+scale = Vector2(3.3199997, 1)
+mouse_filter = 2
+max_value = 1.0
+step = 0.0
+show_percentage = false
 
 [node name="BottomPanel2" type="Panel" parent="." unique_id=807675855]
 layout_mode = 1
@@ -99,39 +137,52 @@ offset_right = 1920.0
 grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_640wx")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="BottomPanel2" unique_id=814666414]
-layout_mode = 0
-offset_top = 25.0
-offset_right = 1920.0
-offset_bottom = 81.000015
-alignment = 1
-
-[node name="Strillone" type="Button" parent="BottomPanel2/HBoxContainer" unique_id=145469946]
+[node name="Strillone" type="Button" parent="BottomPanel2" unique_id=145469946]
 custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 477.0
+offset_top = 25.0
+offset_right = 677.0
+offset_bottom = 81.0
 theme_override_font_sizes/font_size = 21
 text = "Strillone
 "
 
-[node name="Volantinatore" type="Button" parent="BottomPanel2/HBoxContainer" unique_id=1831330704]
+[node name="Volantinatore" type="Button" parent="BottomPanel2" unique_id=1831330704]
 custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 681.0
+offset_top = 25.0
+offset_right = 881.0
+offset_bottom = 81.0
 theme_override_font_sizes/font_size = 21
 text = "Volantinatore"
 
-[node name="Label" type="Label" parent="BottomPanel2/HBoxContainer" unique_id=924537347]
+[node name="Label" type="Label" parent="BottomPanel2" unique_id=924537347]
 custom_minimum_size = Vector2(150, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 885.0
+offset_top = 41.0
+offset_right = 1035.0
+offset_bottom = 64.0
 
-[node name="Gazebo" type="Button" parent="BottomPanel2/HBoxContainer" unique_id=1747166189]
+[node name="Gazebo" type="Button" parent="BottomPanel2" unique_id=1747166189]
 custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 1039.0
+offset_top = 25.0
+offset_right = 1239.0
+offset_bottom = 81.0
 theme_override_font_sizes/font_size = 21
 text = "Gazebo"
 
-[node name="Striscioni" type="Button" parent="BottomPanel2/HBoxContainer" unique_id=1944587850]
+[node name="Striscioni" type="Button" parent="BottomPanel2" unique_id=1944587850]
 custom_minimum_size = Vector2(200, 0)
-layout_mode = 2
+layout_mode = 0
+offset_left = 1243.0
+offset_top = 25.0
+offset_right = 1443.0
+offset_bottom = 81.0
 theme_override_font_sizes/font_size = 21
 text = "Striscione"
 
@@ -143,9 +194,31 @@ offset_top = 48.0
 offset_right = -9.0
 offset_bottom = -746.0
 
-[connection signal="pressed" from="TopPanel/HBoxContainer/IndexButton" to="." method="_on_index_button_pressed"]
-[connection signal="pressed" from="BottomPanel2/HBoxContainer/Strillone" to="." method="_on_strillone_pressed"]
-[connection signal="pressed" from="BottomPanel2/HBoxContainer/Volantinatore" to="." method="_on_volantinatore_pressed"]
-[connection signal="pressed" from="BottomPanel2/HBoxContainer/Gazebo" to="." method="_on_gazebo_pressed"]
-[connection signal="pressed" from="BottomPanel2/HBoxContainer/Striscioni" to="." method="_on_striscioni_pressed"]
+[node name="TempPanel" type="Panel" parent="." unique_id=2115621564]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -427.0
+offset_top = 85.0
+offset_right = 427.0
+offset_bottom = 163.0
+grow_horizontal = 2
+
+[node name="dayResult" type="Label" parent="TempPanel" unique_id=1221017856]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="TopPanel/IndexButton" to="." method="_on_index_button_pressed"]
+[connection signal="pressed" from="BottomPanel2/Strillone" to="." method="_on_strillone_pressed"]
+[connection signal="pressed" from="BottomPanel2/Volantinatore" to="." method="_on_volantinatore_pressed"]
+[connection signal="pressed" from="BottomPanel2/Gazebo" to="." method="_on_gazebo_pressed"]
+[connection signal="pressed" from="BottomPanel2/Striscioni" to="." method="_on_striscioni_pressed"]
 [connection signal="closed" from="MarketWidget" to="." method="_on_market_widget_closed"]

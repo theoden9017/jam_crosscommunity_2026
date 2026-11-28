@@ -18,6 +18,11 @@ extends Resource
 ## Quota sindacale versata nelle casse quando viene convinto.
 @export var union_dues: int = 10
 
+@export_group("Economia azienda")
+## Euro di produzione che l'azienda perde ogni secondo in cui questo lavoratore
+## non è al lavoro: mentre è per strada e, se convinto a scioperare, per il resto della giornata.
+@export var productivity_per_second: float = 100.0
+
 @export_group("Aspetto")
 ## Moltiplica il colore del materiale, per distinguere i tipi a colpo d'occhio.
 @export var tint: Color = Color.WHITE
