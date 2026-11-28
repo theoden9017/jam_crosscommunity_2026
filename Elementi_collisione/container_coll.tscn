@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dtjok3ggm6kiw"]
+
+[ext_resource type="PackedScene" uid="uid://dhayleyfocuir" path="res://Assets/Mesh/Edifici/Container.fbx" id="1_b66m7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uis2l"]
+size = Vector3(0.062142827, 0.02613061, 0.026385218)
+
+[node name="Container" unique_id=1212513037 instance=ExtResource("1_b66m7")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Container" parent_id_path=PackedInt32Array(1486446823) index="0" unique_id=461583076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.9582835e-05, 0, 0.01308902)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Container/StaticBody3D" index="0" unique_id=2030465884]
+shape = SubResource("BoxShape3D_uis2l")
