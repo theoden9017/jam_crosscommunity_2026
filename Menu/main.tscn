@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dad4on8v64a37" path="res://Menu/main_menu.gd" id="1_q1two"]
 [ext_resource type="Texture2D" uid="uid://fk7olv4xsux4" path="res://Assets/Picture/title.jpg" id="2_7s0i6"]
 [ext_resource type="Texture2D" uid="uid://gse4qqqcap7j" path="res://Assets/Picture/female_business.png" id="3_a0fxe"]
+[ext_resource type="Texture2D" uid="uid://cx33oyj5xg4jc" path="res://Assets/Picture/male2_business.png" id="3_o1mnh"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_q1two"]
 
@@ -77,6 +78,11 @@ offset_right = 850.0
 offset_bottom = 968.0
 theme_override_font_sizes/font_size = 40
 text = "Uscita anticipata"
+
+[node name="Male2Business" type="Sprite2D" parent="." unique_id=1144463741]
+position = Vector2(1450, 750)
+scale = Vector2(0.15563153, 0.15563151)
+texture = ExtResource("3_o1mnh")
 
 [node name="FemaleBusiness" type="Sprite2D" parent="." unique_id=1376173546]
 position = Vector2(1700, 750)

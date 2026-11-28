@@ -4,6 +4,14 @@ extends Control
 var values: Array[float] = []
 
 @export var line_color := Color("#FF5555")
+@export var threshold_color := Color("#FFD166")
+
+## Valore (in %) della soglia da raggiungere; < 0 = nessuna linea.
+var threshold := -1.0
+## Fondo della scala verticale (in %): il grafico va da qui a 100.
+var floor_value := 0.0
+## Punti totali previsti (asse X fisso sulla giornata); 0 = si allarga coi punti.
+var capacity := 0
 
 func _draw() -> void:
 
@@ -20,12 +28,19 @@ func _draw() -> void:
 			1.0
 		)
 
+	# Soglia da raggiungere (linea tratteggiata).
+	if threshold >= 0.0:
+		var t_floor: float = minf(floor_value, threshold)
+		var t_range: float = maxf(100.0 - t_floor, 1.0)
+		var t_y: float = chart_size.y * (1.0 - (threshold - t_floor) / t_range)
+		draw_dashed_line(Vector2(0, t_y), Vector2(chart_size.x, t_y), threshold_color, 1.5, 6.0)
+
 	if values.size() < 2:
 		return
 
 	var points := PackedVector2Array()
 
-	var min_value = 0.0
+	var min_value = minf(floor_value, threshold) if threshold >= 0.0 else floor_value
 	var max_value = 100.0
 
 	for value in values:
@@ -36,7 +51,8 @@ func _draw() -> void:
 
 	for i in range(values.size()):
 
-		var x = float(i) / (values.size() - 1) * chart_size.x
+		var slots: int = maxi(capacity, values.size())
+		var x = float(i) / (slots - 1) * chart_size.x
 
 		var normalized = (
 			values[i] - min_value
@@ -54,7 +70,7 @@ func _draw() -> void:
 	for point in points:
 		polygon.append(point)
 
-	polygon.append(Vector2(chart_size.x, chart_size.y))
+	polygon.append(Vector2(points[-1].x, chart_size.y))
 
 	draw_colored_polygon(
 		polygon,
@@ -75,6 +91,14 @@ func _draw() -> void:
 		3.5,
 		line_color
 	)
+
+
+## Imposta soglia, fondo scala e numero di punti previsti.
+func configure(new_threshold: float, new_floor: float, new_capacity: int) -> void:
+	threshold = new_threshold
+	floor_value = new_floor
+	capacity = new_capacity
+	queue_redraw()
 
 
 func update_chart(new_values: Array[float]) -> void:

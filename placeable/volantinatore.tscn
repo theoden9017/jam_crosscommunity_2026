@@ -9,7 +9,7 @@ radius = 0.2265625
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_gs0tk"]
 height = 0.8536682
-radius = 4.3706055
+radius = 6.298828
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obwo7"]
 resource_name = "Material"
@@ -342,7 +342,6 @@ _data = {
 
 [node name="volantinatore" type="Node3D" unique_id=437267418]
 script = ExtResource("1_0pbwx")
-damage_per_second = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=805268489]
 shape = SubResource("CylinderShape3D_dnc73")

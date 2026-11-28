@@ -21,6 +21,11 @@ var _placement_is_valid := false
 # Quanti elementi di ogni tipo sono stati piazzati (chiave = nome in OBJECTS).
 var _placed_count := {}
 
+## Distanza (in metri, sul terreno) entro cui il mouse "passa sopra" un'unità.
+@export_range(0.2, 3.0, 0.1, "suffix:m") var hover_radius: float = 0.9
+# Unità sotto il mouse, di cui si sta mostrando l'area d'effetto.
+var _hovered: Node3D
+
 
 const OBJECTS = {
 	"STRILLONE": {
@@ -102,6 +107,45 @@ func begin_placement(obj: String) -> void:
 	_yaw = 0.0
 	_set_ghost_material()
 	_update_ghost_position()
+
+
+func _process(_delta: float) -> void:
+	update_hover(get_viewport().get_mouse_position())
+
+
+## Mostra l'area d'effetto dell'unità sotto questa posizione dello schermo.
+func update_hover(screen_position: Vector2) -> void:
+	var unit := _find_unit_at(screen_position)
+	if unit == _hovered:
+		return
+	if is_instance_valid(_hovered) and _hovered.is_inside_tree() and _hovered.has_meta("range_indicator"):
+		(_hovered.get_meta("range_indicator") as RangeIndicator).set_shown(false)
+	_hovered = unit
+	if unit:
+		(unit.get_meta("range_indicator") as RangeIndicator).set_shown(true)
+
+
+# Unità piazzata più vicina al raggio del mouse, entro hover_radius.
+# Il raggio si controlla a più altezze, così funziona anche puntando il corpo
+# o la testa dell'unità e non solo i suoi piedi.
+func _find_unit_at(screen_position: Vector2) -> Node3D:
+	var origin := camera.project_ray_origin(screen_position)
+	var direction := camera.project_ray_normal(screen_position)
+	var best: Node3D = null
+	var best_distance := hover_radius
+	for unit in get_tree().get_nodes_in_group("placeables"):
+		if not is_instance_valid(unit) or not unit.has_meta("range_indicator"):
+			continue
+		for height in [0.0, 0.8, 1.6]:
+			var hit: Variant = Plane(Vector3.UP, unit.global_position.y - 0.5 + height).intersects_ray(origin, direction)
+			if hit == null:
+				continue
+			var point: Vector3 = hit
+			var distance := Vector2(unit.global_position.x - point.x, unit.global_position.z - point.z).length()
+			if distance <= best_distance:
+				best_distance = distance
+				best = unit
+	return best
 
 
 # Consuma gli input durante il piazzamento, così non attivano il panning.
@@ -202,6 +246,10 @@ func add_block(world_position: Vector3, yaw: float) -> Node3D:
 		placed.remove_from_group("blocks")
 	placed.global_position = world_position
 	placed.rotation.y = yaw
+	# Area d'effetto visibile al passaggio del mouse (solo per chi ne ha una).
+	var indicator := RangeIndicator.attach_to(placed)
+	if indicator:
+		placed.set_meta("range_indicator", indicator)
 	_placed_count[_obj] = get_placed_count(_obj) + 1
 	# Se l'elemento viene rimosso, la sua unità torna disponibile.
 	placed.tree_exited.connect(_on_placed_removed.bind(_obj))

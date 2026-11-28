@@ -6,9 +6,9 @@
 script = ExtResource("1_stats")
 display_name = "Venditore"
 max_health = 60.0
-move_speed = 4.2
 acceleration = 16.0
 union_dues = 20
+productivity_per_second = 250.0
 tint = Color(1, 0.9, 0.55, 1)
 model_scale = 0.95
 endless_weight = 1.5

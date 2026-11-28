@@ -752,6 +752,7 @@ _data = {
 }
 
 [node name="Enemy" type="CharacterBody3D" unique_id=24202930]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1373569, 0)
 floor_stop_on_slope = false
 script = ExtResource("1_enemy_script")
 move_speed = 2.0
@@ -998,7 +999,6 @@ bones/32/rotation = Quaternion(5.030698e-17, 2.1684043e-18, -2.7755576e-17, 1)
 bones/32/scale = Vector3(1, 1, 1)
 
 [node name="Mesh" type="MeshInstance3D" parent="Skeleton3D" unique_id=172114678]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0, 0, 0)
 mesh = SubResource("ArrayMesh_4gyqm")
 skin = SubResource("Skin_qi2p4")
 

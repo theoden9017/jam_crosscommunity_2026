@@ -6,4 +6,5 @@
 script = ExtResource("1_stats")
 display_name = "Operaio"
 max_health = 80.0
+move_speed = 1.5
 endless_weight = 4.0

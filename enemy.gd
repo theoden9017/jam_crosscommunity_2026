@@ -2,6 +2,8 @@ extends CharacterBody3D
 
 # Emesso quando il lavoratore viene convinto (HP a zero), non quando arriva al target.
 signal defeated(enemy: Node, stats: EnemyStats)
+# Emesso quando il lavoratore entra in sede (target): da quel momento lavora.
+signal arrived(enemy: Node, stats: EnemyStats)
 
 ## Tipo di lavoratore. Se assegnato, sovrascrive vita, movimento e quota sindacale.
 @export var stats: EnemyStats
@@ -21,8 +23,14 @@ signal defeated(enemy: Node, stats: EnemyStats)
 @export var max_health: float = 100.0
 ## Usata solo se `stats` è vuoto.
 @export var union_dues: int = 10
+## Euro persi dall'azienda al secondo finché non è al lavoro. Usata solo se `stats` è vuoto.
+@export var productivity_per_second: float = 100.0
 
 var current_health: float
+# Rallentamenti attivi: id della sorgente -> frazione (0.25 = -25%).
+# Non si sommano: vale il più forte.
+var _slows := {}
+var _speed_multiplier := 1.0
 var _debug_health_bar_enabled := false
 var _health_bar_root: Node3D
 var _health_bar_fill: MeshInstance3D
@@ -72,6 +80,31 @@ func set_debug_health_bar_enabled(enabled: bool) -> void:
 	_update_health_bar()
 
 
+## Rallenta il nemico finché la sorgente non chiama remove_slow (es. Volantinatore).
+func apply_slow(source: Object, amount: float) -> void:
+	_slows[source.get_instance_id()] = clampf(amount, 0.0, 0.95)
+	_update_speed_multiplier()
+
+
+func remove_slow(source: Object) -> void:
+	_slows.erase(source.get_instance_id())
+	_update_speed_multiplier()
+
+
+func get_speed_multiplier() -> float:
+	return _speed_multiplier
+
+
+func _update_speed_multiplier() -> void:
+	var strongest := 0.0
+	for amount in _slows.values():
+		strongest = maxf(strongest, amount)
+	_speed_multiplier = 1.0 - strongest
+	# Anche la camminata rallenta, così l'effetto si vede.
+	if anim_player:
+		anim_player.speed_scale = _speed_multiplier
+
+
 # Applica danno e rimuove il nemico quando gli HP arrivano a zero.
 func take_damage(amount: float) -> void:
 	if amount <= 0.0 or current_health <= 0.0:
@@ -98,6 +131,7 @@ func _apply_stats() -> void:
 	acceleration = stats.acceleration
 	turn_speed_degrees = stats.turn_speed_degrees
 	union_dues = stats.union_dues
+	productivity_per_second = stats.productivity_per_second
 	var skeleton := get_node_or_null("Skeleton3D") as Node3D
 	if skeleton:
 		skeleton.scale *= stats.model_scale
@@ -177,6 +211,8 @@ func _physics_process(delta: float) -> void:
 		return
 	# Rimuove l'istanza non appena il centro entra nella forma del target.
 	if is_instance_valid(_target_shape) and _is_inside_target_shape():
+		set_physics_process(false)
+		arrived.emit(self, stats)
 		queue_free()
 		return
 
@@ -216,7 +252,7 @@ func _physics_process(delta: float) -> void:
 		_move_direction = Vector3(cos(smoothed_angle), 0.0, sin(smoothed_angle))
 
 	# Avvicina gradualmente la velocità attuale a quella desiderata.
-	var desired_velocity := _move_direction * move_speed * _speed_factor
+	var desired_velocity := _move_direction * move_speed * _speed_factor * _speed_multiplier
 	velocity.x = move_toward(velocity.x, desired_velocity.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, desired_velocity.z, acceleration * delta)
 	look_at(global_position + _move_direction, Vector3.UP)
@@ -246,7 +282,7 @@ func _begin_recovery(desired_direction: Vector3) -> void:
 
 # Muove il nemico nella direzione di recupero con velocità controllata.
 func _move_recovery_direction(delta: float) -> void:
-	var recovery_velocity := _recovery_direction * move_speed * 0.75
+	var recovery_velocity := _recovery_direction * move_speed * 0.75 * _speed_multiplier
 	velocity.x = move_toward(velocity.x, recovery_velocity.x, acceleration * delta)
 	velocity.z = move_toward(velocity.z, recovery_velocity.z, acceleration * delta)
 	if _recovery_direction.length_squared() > 0.0001:

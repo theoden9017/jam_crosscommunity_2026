@@ -48,6 +48,8 @@ func change_scene(path: String, fade_out_time := DEFAULT_FADE_OUT, fade_in_time 
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()
+	# Le dissolvenze durano uguale anche se il gioco è accelerato (Engine.time_scale).
+	_tween.set_ignore_time_scale(true)
 	_tween.tween_property(_veil, "color:a", 1.0, fade_out_time)
 	_tween.tween_callback(_swap_scene.bind(path))
 	# Un frame di margine perché la nuova scena sia nell'albero prima di schiarire.
@@ -66,12 +68,14 @@ func quit_game(fade_out_time := DEFAULT_FADE_OUT) -> void:
 	if _tween:
 		_tween.kill()
 	_tween = create_tween()
+	_tween.set_ignore_time_scale(true)
 	_tween.tween_property(_veil, "color:a", 1.0, fade_out_time)
 	_tween.tween_callback(get_tree().quit)
 
 
 func _swap_scene(path: String) -> void:
 	get_tree().paused = false
+	Engine.time_scale = 1.0
 	var error := get_tree().change_scene_to_file(path)
 	if error != OK:
 		push_error("SceneTransition: impossibile caricare '%s' (errore %d)." % [path, error])
