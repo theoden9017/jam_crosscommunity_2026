@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cku57w6ggp0ta"]
+
+[ext_resource type="PackedScene" uid="uid://dloyxd6c4mi60" path="res://Assets/Mesh/Edifici/Cassonetto.fbx" id="1_5ld81"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8gr58"]
+size = Vector3(0.013044081, 0.022190053, 0.016765099)
+
+[node name="Cassonetto" unique_id=1593181954 instance=ExtResource("1_5ld81")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cassonetto" parent_id_path=PackedInt32Array(403370787) index="0" unique_id=737700091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3969839e-09, 9.313226e-10, 0.0083825495)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cassonetto/StaticBody3D" index="0" unique_id=487838597]
+shape = SubResource("BoxShape3D_8gr58")
