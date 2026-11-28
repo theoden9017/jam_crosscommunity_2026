@@ -57,8 +57,7 @@ offset_top = 850.0
 offset_right = 850.0
 offset_bottom = 968.0
 theme_override_font_sizes/font_size = 40
-text = "Esci
-Richiesta approvazione HR"
+text = "Uscita anticipata"
 
 [node name="FemaleBusiness" type="Sprite2D" parent="." unique_id=1376173546]
 position = Vector2(1700, 750)
