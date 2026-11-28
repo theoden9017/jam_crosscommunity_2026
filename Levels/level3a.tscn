@@ -1,0 +1,723 @@
+[gd_scene format=3 uid="uid://b4icto1okycwg"]
+
+[ext_resource type="Script" uid="uid://b6tppg1fveuwk" path="res://Structure/input_controller.gd" id="1_f2qaa"]
+[ext_resource type="Texture2D" uid="uid://djgbxf6awj8q0" path="res://Assets/Mesh/Edifici/textures/TrimGroundPixel.png" id="2_pit0x"]
+[ext_resource type="PackedScene" uid="uid://cwhokmocas17i" path="res://Elementi_collisione/pilastri_cancello_coll.tscn" id="3_4fqvg"]
+[ext_resource type="PackedScene" uid="uid://c6mmujur8dbt3" path="res://Assets/Mesh/Edifici/TostopanSRL.blend" id="3_bc4qw"]
+[ext_resource type="PackedScene" uid="uid://cvu0phrvq6gex" path="res://Elementi_collisione/CancelloCollisione.tscn" id="4_715nh"]
+[ext_resource type="PackedScene" uid="uid://btsqcbfyy8kdx" path="res://Assets/Mesh/Edifici/Fabbrica.blend" id="5_7p1i8"]
+[ext_resource type="PackedScene" uid="uid://ch4m62yoxqhfj" path="res://Elementi_collisione/rimorchioColl.tscn" id="6_875hn"]
+[ext_resource type="PackedScene" uid="uid://c7i5mclg6tbu5" path="res://Assets/Mesh/Edifici/Capannoni.blend" id="7_v08y6"]
+[ext_resource type="PackedScene" uid="uid://dj2qthjq5mqpf" path="res://Assets/Mesh/Edifici/Orsolicchi.blend" id="8_r0kvl"]
+[ext_resource type="PackedScene" uid="uid://b2po2vbggdmkc" path="res://Assets/Mesh/Edifici/OrsolicchiShop.blend" id="9_715nh"]
+[ext_resource type="PackedScene" uid="uid://ccw3qx6lovde8" path="res://Assets/Mesh/Edifici/Magazzino.blend" id="10_r0kvl"]
+[ext_resource type="PackedScene" uid="uid://bc7pqn6rnroep" path="res://Assets/Mesh/Edifici/Fabbrica001.blend" id="11_715nh"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_npkn0"]
+albedo_texture = ExtResource("2_pit0x")
+uv1_scale = Vector3(1, 0.2, 1)
+
+[sub_resource type="QuadMesh" id="QuadMesh_bc4qw"]
+material = SubResource("StandardMaterial3D_npkn0")
+size = Vector2(10, 10)
+orientation = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7p1i8"]
+albedo_texture = ExtResource("2_pit0x")
+uv1_scale = Vector3(1, 0.2, 1)
+uv1_offset = Vector3(0, 0.2, 0)
+
+[sub_resource type="QuadMesh" id="QuadMesh_0qoc8"]
+material = SubResource("StandardMaterial3D_7p1i8")
+size = Vector2(10, 10)
+orientation = 1
+
+[node name="Node3D" type="Node3D" unique_id=2128376410]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=15028504]
+transform = Transform3D(0.54820997, -0.47326994, 0.6895516, -0.3728204, 0.5997452, 0.70803297, -0.74864596, -0.64522964, 0.1523416, 0.35186386, 20.110485, -9.568146)
+light_color = Color(1, 0.811765, 0.756863, 1)
+shadow_enabled = true
+
+[node name="InputController" type="Node" parent="." unique_id=1758953475 node_paths=PackedStringArray("camera")]
+script = ExtResource("1_f2qaa")
+camera = NodePath("../Camera3D")
+pan_limit_bottom = Vector2(5, 0)
+pan_limit_top = Vector2(25, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1187851555]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.6427876, 0.76604444, 0, -0.7660444, 0.64278764, 14.374546, 12.5, 5.260235)
+fov = 88.0
+
+[node name="Ground" type="Node3D" parent="." unique_id=1890430960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.014887, 0, -5.739765)
+
+[node name="MeshInstance3D10" type="MeshInstance3D" parent="Ground" unique_id=232820650]
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D17" type="MeshInstance3D" parent="Ground" unique_id=1954816817]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -10)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D24" type="MeshInstance3D" parent="Ground" unique_id=1875803799]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -20)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D25" type="MeshInstance3D" parent="Ground" unique_id=1242866953]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -30)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D26" type="MeshInstance3D" parent="Ground" unique_id=1860544235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -40)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D27" type="MeshInstance3D" parent="Ground" unique_id=894333132]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D28" type="MeshInstance3D" parent="Ground" unique_id=173660861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -60)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D29" type="MeshInstance3D" parent="Ground" unique_id=125561010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -70)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D30" type="MeshInstance3D" parent="Ground" unique_id=71544233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -80)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D31" type="MeshInstance3D" parent="Ground" unique_id=9728789]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -90)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D32" type="MeshInstance3D" parent="Ground" unique_id=646492059]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -100)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D33" type="MeshInstance3D" parent="Ground" unique_id=1968635554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -110)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D62" type="MeshInstance3D" parent="Ground" unique_id=465458089]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -50)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D63" type="MeshInstance3D" parent="Ground" unique_id=1271828306]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -60)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D64" type="MeshInstance3D" parent="Ground" unique_id=1103713843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -70)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D65" type="MeshInstance3D" parent="Ground" unique_id=255352896]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -80)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D66" type="MeshInstance3D" parent="Ground" unique_id=1391201517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -90)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D67" type="MeshInstance3D" parent="Ground" unique_id=229397831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -100)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D68" type="MeshInstance3D" parent="Ground" unique_id=1203713319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -110)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D69" type="MeshInstance3D" parent="Ground" unique_id=742918389]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -50)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D70" type="MeshInstance3D" parent="Ground" unique_id=1253109720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -60)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D71" type="MeshInstance3D" parent="Ground" unique_id=1466872397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -70)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D72" type="MeshInstance3D" parent="Ground" unique_id=1309601529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -80)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D73" type="MeshInstance3D" parent="Ground" unique_id=1745680721]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -90)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D74" type="MeshInstance3D" parent="Ground" unique_id=546887325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -100)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D75" type="MeshInstance3D" parent="Ground" unique_id=579590915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -110)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D18" type="MeshInstance3D" parent="Ground" unique_id=1786199392]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D22" type="MeshInstance3D" parent="Ground" unique_id=264662719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.043999, 0, -10)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D23" type="MeshInstance3D" parent="Ground" unique_id=1336477957]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.043999, 0, -10)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D19" type="MeshInstance3D" parent="Ground" unique_id=1416323509]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -10)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D20" type="MeshInstance3D" parent="Ground" unique_id=231429148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -10)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D21" type="MeshInstance3D" parent="Ground" unique_id=957866247]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -10)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D47" type="MeshInstance3D" parent="Ground" unique_id=734687783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.044, 0, -40)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D49" type="MeshInstance3D" parent="Ground" unique_id=513374539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -40)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D50" type="MeshInstance3D" parent="Ground" unique_id=515915947]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -40)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D51" type="MeshInstance3D" parent="Ground" unique_id=665766426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -40)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D11" type="MeshInstance3D" parent="Ground" unique_id=1921463943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D15" type="MeshInstance3D" parent="Ground" unique_id=74034554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 0)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D16" type="MeshInstance3D" parent="Ground" unique_id=584252731]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, 0)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D12" type="MeshInstance3D" parent="Ground" unique_id=1703509084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D13" type="MeshInstance3D" parent="Ground" unique_id=1594189403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 0)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D14" type="MeshInstance3D" parent="Ground" unique_id=2091884190]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 0)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D34" type="MeshInstance3D" parent="Ground" unique_id=1867529122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -20)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D35" type="MeshInstance3D" parent="Ground" unique_id=361216027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -20)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D36" type="MeshInstance3D" parent="Ground" unique_id=740030638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -20)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D37" type="MeshInstance3D" parent="Ground" unique_id=2089684913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -20)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D38" type="MeshInstance3D" parent="Ground" unique_id=1537339429]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -20)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D39" type="MeshInstance3D" parent="Ground" unique_id=704412215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -20)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D40" type="MeshInstance3D" parent="Ground" unique_id=1629105606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -30)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D41" type="MeshInstance3D" parent="Ground" unique_id=852083279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -30)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D42" type="MeshInstance3D" parent="Ground" unique_id=950277332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -30)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D43" type="MeshInstance3D" parent="Ground" unique_id=1465644417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -30)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D46" type="MeshInstance3D" parent="Ground" unique_id=624435446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -40)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D53" type="MeshInstance3D" parent="Ground" unique_id=1257305064]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -40)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D48" type="MeshInstance3D" parent="Ground" unique_id=211253183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -40)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D52" type="MeshInstance3D" parent="Ground" unique_id=1011575650]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -40)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D76" type="MeshInstance3D" parent="Ground" unique_id=263117403]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -50)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D77" type="MeshInstance3D" parent="Ground" unique_id=957925291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -60)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D78" type="MeshInstance3D" parent="Ground" unique_id=877302823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -70)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D79" type="MeshInstance3D" parent="Ground" unique_id=243191219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -80)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D80" type="MeshInstance3D" parent="Ground" unique_id=2036229498]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -90)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D81" type="MeshInstance3D" parent="Ground" unique_id=466215669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -100)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D82" type="MeshInstance3D" parent="Ground" unique_id=462711718]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -110)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D83" type="MeshInstance3D" parent="Ground" unique_id=1921487326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -50)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D84" type="MeshInstance3D" parent="Ground" unique_id=265762931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -60)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D85" type="MeshInstance3D" parent="Ground" unique_id=2049020652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -70)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D86" type="MeshInstance3D" parent="Ground" unique_id=858335329]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -80)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D87" type="MeshInstance3D" parent="Ground" unique_id=1530175739]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -90)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D88" type="MeshInstance3D" parent="Ground" unique_id=202411583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -100)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D89" type="MeshInstance3D" parent="Ground" unique_id=854968368]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -110)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D90" type="MeshInstance3D" parent="Ground" unique_id=522023850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -50)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D91" type="MeshInstance3D" parent="Ground" unique_id=1772299973]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -60)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D92" type="MeshInstance3D" parent="Ground" unique_id=1245611873]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -70)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D118" type="MeshInstance3D" parent="Ground" unique_id=1961611234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -74.0166)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D119" type="MeshInstance3D" parent="Ground" unique_id=1886547010]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -84.0166)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D120" type="MeshInstance3D" parent="Ground" unique_id=1117647786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -74.0166)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D121" type="MeshInstance3D" parent="Ground" unique_id=1266126374]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -84.0166)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D93" type="MeshInstance3D" parent="Ground" unique_id=285170724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -80)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D94" type="MeshInstance3D" parent="Ground" unique_id=1187246882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -90)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D95" type="MeshInstance3D" parent="Ground" unique_id=16556196]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -100)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D96" type="MeshInstance3D" parent="Ground" unique_id=846325784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, -110)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D97" type="MeshInstance3D" parent="Ground" unique_id=714665115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -50)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D98" type="MeshInstance3D" parent="Ground" unique_id=1854544561]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -60)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D99" type="MeshInstance3D" parent="Ground" unique_id=11292327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -70)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D100" type="MeshInstance3D" parent="Ground" unique_id=1989083627]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -80)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D101" type="MeshInstance3D" parent="Ground" unique_id=537534943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -90)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D102" type="MeshInstance3D" parent="Ground" unique_id=1047823820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -100)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D103" type="MeshInstance3D" parent="Ground" unique_id=1000003474]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -110)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D104" type="MeshInstance3D" parent="Ground" unique_id=506916019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -50)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D105" type="MeshInstance3D" parent="Ground" unique_id=1119828612]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -60)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D106" type="MeshInstance3D" parent="Ground" unique_id=18505120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -70)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D107" type="MeshInstance3D" parent="Ground" unique_id=354398599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -80)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D108" type="MeshInstance3D" parent="Ground" unique_id=1078678626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -90)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D109" type="MeshInstance3D" parent="Ground" unique_id=1068596289]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -100)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D110" type="MeshInstance3D" parent="Ground" unique_id=255205735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -110)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D111" type="MeshInstance3D" parent="Ground" unique_id=369504067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -50)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D112" type="MeshInstance3D" parent="Ground" unique_id=1222352274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -60)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D113" type="MeshInstance3D" parent="Ground" unique_id=1905182432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -70)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D114" type="MeshInstance3D" parent="Ground" unique_id=2058802035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -80)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D115" type="MeshInstance3D" parent="Ground" unique_id=1803834165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -90)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D116" type="MeshInstance3D" parent="Ground" unique_id=1622531980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -100)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D117" type="MeshInstance3D" parent="Ground" unique_id=11761398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -110)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D44" type="MeshInstance3D" parent="Ground" unique_id=2091215630]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, -30)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D45" type="MeshInstance3D" parent="Ground" unique_id=865430492]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -30)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D54" type="MeshInstance3D" parent="Ground" unique_id=77539447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -10)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D55" type="MeshInstance3D" parent="Ground" unique_id=1731016187]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, 0)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D56" type="MeshInstance3D" parent="Ground" unique_id=1222693261]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -20)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D57" type="MeshInstance3D" parent="Ground" unique_id=1270842382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -30)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D58" type="MeshInstance3D" parent="Ground" unique_id=1900521470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -10)
+mesh = SubResource("QuadMesh_bc4qw")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D59" type="MeshInstance3D" parent="Ground" unique_id=2040043318]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 0)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D60" type="MeshInstance3D" parent="Ground" unique_id=424862539]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -20)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="MeshInstance3D61" type="MeshInstance3D" parent="Ground" unique_id=745963331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, -30)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
+[node name="TostopanSRL" parent="Ground" unique_id=1505791850 instance=ExtResource("3_bc4qw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -111.90143)
+
+[node name="CancelloCarraio" parent="Ground" unique_id=1168000480 instance=ExtResource("4_715nh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.306407, -4.7683716e-07, -5.146549)
+
+[node name="CancelloCarraio2" parent="Ground" unique_id=438695183 instance=ExtResource("4_715nh")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -44.61653, -4.7683716e-07, -11.577524)
+
+[node name="CancelloCarraio3" parent="Ground" unique_id=842042729 instance=ExtResource("4_715nh")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 44.621506, -4.7683716e-07, -8.373627)
+
+[node name="PilastriCancello" parent="." unique_id=225375428 instance=ExtResource("3_4fqvg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.764, 0, -11.415168)
+
+[node name="PilastriCancello2" parent="." unique_id=1303063060 instance=ExtResource("3_4fqvg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -29.174538, 0, -17.219933)
+
+[node name="PilastriCancello3" parent="." unique_id=431599671 instance=ExtResource("3_4fqvg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 59.92768, 0, -17.219933)
+
+[node name="Fabbrica" parent="." unique_id=1324286774 instance=ExtResource("5_7p1i8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 45, 0, -115)
+
+[node name="Fabbrica2" parent="." unique_id=2080583439 instance=ExtResource("5_7p1i8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 0, -115)
+
+[node name="Rimorchio" parent="." unique_id=1928162494 instance=ExtResource("6_875hn")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.4821625, 0, -116.372345)
+
+[node name="Rimorchio2" parent="." unique_id=653638941 instance=ExtResource("6_875hn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5267396, 0, -116.372345)
+
+[node name="Rimorchio3" parent="." unique_id=732939993 instance=ExtResource("6_875hn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 31.103287, 0, -116.372345)
+
+[node name="Rimorchio5" parent="." unique_id=1237537823 instance=ExtResource("6_875hn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 34.86589, 0, -44.301582)
+
+[node name="Rimorchio7" parent="." unique_id=803426755 instance=ExtResource("6_875hn")]
+transform = Transform3D(0.9661047, 0, 0.25815046, 0, 1, 0, -0.25815046, 0, 0.9661047, 31.894333, 0, -25.00256)
+
+[node name="Rimorchio6" parent="." unique_id=507457440 instance=ExtResource("6_875hn")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 29.0178, 0, -37.245834)
+
+[node name="Rimorchio4" parent="." unique_id=1775292812 instance=ExtResource("6_875hn")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 36.11219, 0, -116.372345)
+
+[node name="Capannoni" parent="." unique_id=1011962913 instance=ExtResource("7_v08y6")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 31.266487, 0, -52.726906)
+
+[node name="Capannoni2" parent="." unique_id=900426076 instance=ExtResource("7_v08y6")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 49.423492, 0, -28.950853)
+
+[node name="Orsolicchi" parent="." unique_id=1158524933 instance=ExtResource("8_r0kvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.22052765, 0, -33.81565)
+
+[node name="Orsolicchi2" parent="." unique_id=305815882 instance=ExtResource("8_r0kvl")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 2.1669374, 0, -51.970398)
+
+[node name="OrsolicchiShop" parent="." unique_id=1522420714 instance=ExtResource("9_715nh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.080524, 0, -26.442978)
+
+[node name="Magazzino" parent="." unique_id=831035876 instance=ExtResource("10_r0kvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.105579, 0, -70.62796)
+
+[node name="Magazzino3" parent="." unique_id=1833554535 instance=ExtResource("10_r0kvl")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.0645056, 0, -72.22248)
+
+[node name="Magazzino2" parent="." unique_id=904527672 instance=ExtResource("10_r0kvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.105579, 0, -84.64456)
+
+[node name="Magazzino4" parent="." unique_id=1811530438 instance=ExtResource("10_r0kvl")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.0645056, 0, -86.239075)
+
+[node name="Magazzino5" parent="." unique_id=993777003 instance=ExtResource("10_r0kvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.706238, 0, -70.62796)
+
+[node name="Magazzino6" parent="." unique_id=270604595 instance=ExtResource("10_r0kvl")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24.536156, 0, -72.22248)
+
+[node name="Magazzino7" parent="." unique_id=781901711 instance=ExtResource("10_r0kvl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.706238, 0, -84.64456)
+
+[node name="Magazzino8" parent="." unique_id=822634823 instance=ExtResource("10_r0kvl")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 24.536156, 0, -86.239075)
+
+[node name="Fabbrica001" parent="." unique_id=209926512 instance=ExtResource("11_715nh")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25, 0, -61.715343)
+
+[node name="Fabbrica002" parent="." unique_id=888794443 instance=ExtResource("11_715nh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -71.20204)
+
+[node name="Fabbrica003" parent="." unique_id=312369153 instance=ExtResource("11_715nh")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25, 0, -88.17978)
+
+[node name="Fabbrica004" parent="." unique_id=961606406 instance=ExtResource("11_715nh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -97.66647)
+
+[node name="Fabbrica005" parent="." unique_id=1360047256 instance=ExtResource("11_715nh")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 55, 0, -61.715343)
+
+[node name="Fabbrica006" parent="." unique_id=1806338130 instance=ExtResource("11_715nh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, -71.20204)
+
+[node name="Fabbrica007" parent="." unique_id=912889426 instance=ExtResource("11_715nh")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 55, 0, -88.17978)
+
+[node name="Fabbrica008" parent="." unique_id=71842277 instance=ExtResource("11_715nh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, -97.66647)
