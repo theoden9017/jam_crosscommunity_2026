@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://we38sxepeimf"
-path="res://.godot/imported/sede_sindacato.png-ec768e44e1a4afe4a030f93e97d172ed.ctex"
+uid="uid://chhwk8k8mqpjp"
+path="res://.godot/imported/Logo_Jam.png-953dce25e1c8ee8d71e7d1b0e3d2e2bb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Dialogue/backgrounds/sede_sindacato.png"
-dest_files=["res://.godot/imported/sede_sindacato.png-ec768e44e1a4afe4a030f93e97d172ed.ctex"]
+source_file="res://Assets/Picture/Logo_Jam.png"
+dest_files=["res://.godot/imported/Logo_Jam.png-953dce25e1c8ee8d71e7d1b0e3d2e2bb.ctex"]
 
 [params]
 
