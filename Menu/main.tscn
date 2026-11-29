@@ -120,6 +120,7 @@ scale = Vector2(0.6666667, 0.6666667)
 texture = ExtResource("7_sypep")
 
 [node name="UISfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1088200845]
+bus = &"SFX"
 
 [connection signal="pressed" from="NewGame_btm" to="." method="_on_new_game_btm_pressed"]
 [connection signal="pressed" from="Settings_btm" to="." method="_on_settings_btm_pressed"]
