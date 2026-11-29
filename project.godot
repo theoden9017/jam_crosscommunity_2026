@@ -26,6 +26,7 @@ config/icon="res://icon.svg"
 
 GameController="*uid://vxmr73mhp8nf"
 SceneTransition="*res://AutoLoad/scene_transition.gd"
+MusicManager="*uid://bmjsp0g5kms6x"
 
 [display]
 

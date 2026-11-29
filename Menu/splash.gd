@@ -16,7 +16,11 @@ extends Control
 ## Se si salta tutto con Esc, tempo per scurire lo schermo prima del cambio scena.
 @export_range(0.0, 1.0, 0.05, "suffix:s") var skip_fade_out_time: float = 0.25
 
+## Suoni per slide (es. indice 0 = swish, indice 1 = ping).
+@export var slide_sounds: Array[AudioStream] = []
+
 @onready var _slides: Control = $Slides
+@onready var _sfx_player: AudioStreamPlayer = $SfxPlayer
 
 var _tween: Tween
 var _index := -1
@@ -46,10 +50,18 @@ func _show_next() -> void:
 	slide.modulate.a = 0.0
 	_tween = create_tween()
 	_tween.tween_interval(gap_time)
+	_tween.tween_callback(_play_slide_sound.bind(_index))
 	_tween.tween_property(slide, "modulate:a", 1.0, fade_in_time)
 	_tween.tween_interval(hold_time)
 	_tween.tween_property(slide, "modulate:a", 0.0, fade_out_time)
 	_tween.tween_callback(_end_slide.bind(slide))
+	
+func _play_slide_sound(slide_idx: int) -> void:
+	if _sfx_player == null:
+		return
+	if slide_idx >= 0 and slide_idx < slide_sounds.size() and slide_sounds[slide_idx] != null:
+		_sfx_player.stream = slide_sounds[slide_idx]
+		_sfx_player.play()
 
 func _end_slide(slide: CanvasItem) -> void:
 	slide.visible = false
@@ -62,6 +74,8 @@ func _skip_current() -> void:
 	var slide := _slides.get_child(_index) as CanvasItem
 	if _tween:
 		_tween.kill()
+	if _sfx_player and _sfx_player.playing:
+		_sfx_player.stop()
 	_tween = create_tween()
 	_tween.tween_property(slide, "modulate:a", 0.0, minf(0.2, fade_out_time) * slide.modulate.a)
 	_tween.tween_callback(_end_slide.bind(slide))
@@ -72,6 +86,8 @@ func _go_to_next_scene() -> void:
 	_finished = true
 	if _tween:
 		_tween.kill()
+	if _sfx_player and _sfx_player.playing:
+		_sfx_player.stop()
 	# Alla fine normale lo schermo è già nero: niente dissolvenza in uscita.
 	var current: CanvasItem = null
 	if _index >= 0 and _index < _slides.get_child_count():

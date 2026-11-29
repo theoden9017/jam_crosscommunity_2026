@@ -9,20 +9,56 @@ var quit_confirm := preload("res://Menu/quit_confirm.tscn")
 # Finestra di crediti o conferma uscita aperta (una alla volta).
 var _dialog: Node
 
+@export var menu_music_pool: Array[AudioStream] = []
+@export var hover_swish_sound: AudioStream
+@export var click_sfx_pool: Array[AudioStream] = []
+@export var hover_pitch_jitter: float = 0.08
+@export var click_pitch_jitter: float = 0.07
+
+@onready var _ui_sfx: AudioStreamPlayer = $UISfxPlayer
+
+var _last_click_index: int = -1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	MusicManager.start_pool(menu_music_pool)
+	_connect_button_sounds(self)
 	GameController._settings = GameController.load_settings(GameController._defaults)
 	GameController.load_settings(GameController._settings)
 	GameController._inGame = GameController.load_inGame(GameController._defaults_inGame)
 	GameController.load_inGame(GameController._inGame)
 	GameController._apply_settings()
 
+func _connect_button_sounds(root: Node) -> void:
+	for child in root.get_children():
+		if child is BaseButton:
+			child.mouse_entered.connect(_on_button_hover)
+			child.pressed.connect(_on_button_click)
+		_connect_button_sounds(child)
+
+func _on_button_hover() -> void:
+	if hover_swish_sound == null or _ui_sfx == null:
+		return
+	_ui_sfx.stream = hover_swish_sound
+	_ui_sfx.pitch_scale = randf_range(1.0 - hover_pitch_jitter, 1.0 + hover_pitch_jitter)
+	_ui_sfx.play()
+
+func _on_button_click() -> void:
+	if click_sfx_pool.is_empty() or _ui_sfx == null:
+		return
+
+	var next_index := randi() % click_sfx_pool.size()
+	if click_sfx_pool.size() > 1 and next_index == _last_click_index:
+		next_index = (next_index + 1) % click_sfx_pool.size()
+
+	_last_click_index = next_index
+	_ui_sfx.stream = click_sfx_pool[next_index]
+	_ui_sfx.pitch_scale = randf_range(1.0 - click_pitch_jitter, 1.0 + click_pitch_jitter)
+	_ui_sfx.play()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-
 
 func _on_new_game_btm_pressed() -> void:
 	GameController.start_new_game()

@@ -2,11 +2,23 @@
 
 [ext_resource type="Script" uid="uid://dad4on8v64a37" path="res://Menu/main_menu.gd" id="1_q1two"]
 [ext_resource type="Texture2D" uid="uid://fk7olv4xsux4" path="res://Assets/Picture/title.jpg" id="2_7s0i6"]
+[ext_resource type="AudioStream" uid="uid://bj5wmrp6dd4lp" path="res://Assets/Sounds/Musiche/atlasaudio-indie-rock-606263.mp3" id="2_juott"]
+[ext_resource type="AudioStream" uid="uid://d3ouxo8f3pbo7" path="res://Assets/Sounds/Musiche/jonasblakewood-rock-strings-619937.mp3" id="3_7a40a"]
 [ext_resource type="Texture2D" uid="uid://gse4qqqcap7j" path="res://Assets/Picture/female_business.png" id="3_a0fxe"]
 [ext_resource type="Texture2D" uid="uid://cx33oyj5xg4jc" path="res://Assets/Picture/male2_business.png" id="3_o1mnh"]
+[ext_resource type="AudioStream" uid="uid://bllkjlajnxla2" path="res://Assets/Sounds/Musiche/kulakovka-upbeat-energetic-rock-614902.mp3" id="4_maq25"]
 [ext_resource type="Texture2D" uid="uid://b6jld3c2d4hhc" path="res://Assets/Picture/male1_business.png" id="5_ig2d3"]
+[ext_resource type="AudioStream" uid="uid://1obosldnq4sn" path="res://Assets/Sounds/Musiche/octosound-garage-rock-563899.mp3" id="5_srxqk"]
+[ext_resource type="AudioStream" uid="uid://bvu2tajkpgaqe" path="res://Assets/Sounds/Musiche/studiokolomna-motor-sport-632661.mp3" id="6_iyg0i"]
 [ext_resource type="Texture2D" uid="uid://nkppugwiehxp" path="res://Assets/Picture/male3_business.png" id="6_n7sdw"]
+[ext_resource type="AudioStream" uid="uid://fprp68ol3bx8" path="res://Assets/Sounds/Musiche/vjgalaxy-garage-indie-rock-background-music-570902.mp3" id="7_nog26"]
 [ext_resource type="Texture2D" uid="uid://br315hnrv15v0" path="res://Assets/Picture/female2_business.png" id="7_sypep"]
+[ext_resource type="AudioStream" uid="uid://c6kvusbpdyofa" path="res://Assets/Sounds/SFX/Swish.mp3" id="8_sca1t"]
+[ext_resource type="AudioStream" uid="uid://7gqj3asar37g" path="res://Assets/Sounds/Versi/Verso1.mp3" id="9_svue6"]
+[ext_resource type="AudioStream" uid="uid://owqtrxlmnx8y" path="res://Assets/Sounds/Versi/Verso2.mp3" id="10_ftxq3"]
+[ext_resource type="AudioStream" uid="uid://p4l77mtcetuq" path="res://Assets/Sounds/Versi/Verso3.mp3" id="11_juk6t"]
+[ext_resource type="AudioStream" uid="uid://3oik1l682rre" path="res://Assets/Sounds/Versi/Verso5.mp3" id="12_rfg0h"]
+[ext_resource type="AudioStream" uid="uid://d16lb4u4upic0" path="res://Assets/Sounds/Versi/Verso7.mp3" id="13_iy766"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_q1two"]
 
@@ -18,6 +30,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_q1two")
+menu_music_pool = Array[AudioStream]([ExtResource("2_juott"), ExtResource("3_7a40a"), ExtResource("4_maq25"), ExtResource("5_srxqk"), ExtResource("6_iyg0i"), ExtResource("7_nog26")])
+hover_swish_sound = ExtResource("8_sca1t")
+click_sfx_pool = Array[AudioStream]([ExtResource("9_svue6"), ExtResource("10_ftxq3"), ExtResource("11_juk6t"), ExtResource("12_rfg0h"), ExtResource("13_iy766")])
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1197125522]
 layout_mode = 0
@@ -103,6 +118,8 @@ texture = ExtResource("6_n7sdw")
 position = Vector2(1500, 950)
 scale = Vector2(0.6666667, 0.6666667)
 texture = ExtResource("7_sypep")
+
+[node name="UISfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1088200845]
 
 [connection signal="pressed" from="NewGame_btm" to="." method="_on_new_game_btm_pressed"]
 [connection signal="pressed" from="Settings_btm" to="." method="_on_settings_btm_pressed"]
