@@ -16,10 +16,33 @@ var _last_sfx_index: int = -1
 #-----
 
 # Secondi accumulati nel cono per ogni corpo nell'area (danno a scatti di 1 secondo).
+@export_group("Upgrade 1")
+@export_range(0.0, 100.0, 0.5) var upgrade1_damage_per_second: float = 15.0
+@export_range(10.0, 360.0, 5.0, "suffix:°") var upgrade1_cone_angle_degrees: float = 120.0
+@export_group("Upgrade 2")
+@export_range(0.0, 100.0, 0.5) var upgrade2_damage_per_second: float = 22.0
+@export_range(10.0, 360.0, 5.0, "suffix:°") var upgrade2_cone_angle_degrees: float = 150.0
+@export_group("")
+
+## Skin per livello (nodi sotto Skeleton3D): 0 = base, 1 = upgrade, 2 = upgrade2.
+const SKIN_NODES: Array[String] = ["base", "upgrade", "upgrade2"]
+const MAX_UPGRADE_LEVEL := 2
+
+## Livello di upgrade attuale (0 = base). Si cambia con apply_upgrade_level().
+var upgrade_level := 0
+# Valori del livello base, presi dall'Inspector all'avvio.
+var _base_damage_per_second := 0.0
+var _base_cone_angle_degrees := 0.0
+
+# Secondi accumulati nel cono per ogni corpo nell'area (danno a scatti di 1 secondo,
+# più frequenti dentro l'area di un Gazebo).
 var _damage_timers: Dictionary = {}
 
 
 func _ready() -> void:
+	_base_damage_per_second = damage_per_second
+	_base_cone_angle_degrees = cone_angle_degrees
+	_show_skin(upgrade_level)
 	influence_area.body_entered.connect(_on_body_entered)
 	influence_area.body_exited.connect(_on_body_exited)
 	
@@ -30,10 +53,45 @@ func _ready() -> void:
 	_sfx_player.bus = sfx_bus_name
 
 
+# ----------------------------------------
+# UPGRADE (usato da BlockPlacing: menu contestuale e passaggio tra le giornate)
+# ----------------------------------------
+
+func get_max_upgrade_level() -> int:
+	return MAX_UPGRADE_LEVEL
+
+
+## Imposta il livello: valori di danno e cono, skin e indicatore dell'area.
+func apply_upgrade_level(level: int) -> void:
+	upgrade_level = clampi(level, 0, MAX_UPGRADE_LEVEL)
+	match upgrade_level:
+		0:
+			damage_per_second = _base_damage_per_second
+			cone_angle_degrees = _base_cone_angle_degrees
+		1:
+			damage_per_second = upgrade1_damage_per_second
+			cone_angle_degrees = upgrade1_cone_angle_degrees
+		2:
+			damage_per_second = upgrade2_damage_per_second
+			cone_angle_degrees = upgrade2_cone_angle_degrees
+	_show_skin(upgrade_level)
+	if has_meta("range_indicator"):
+		(get_meta("range_indicator") as RangeIndicator).set_sector_degrees(cone_angle_degrees)
+
+
+func _show_skin(level: int) -> void:
+	for i in SKIN_NODES.size():
+		var skin := get_node_or_null("Skeleton3D/" + SKIN_NODES[i]) as Node3D
+		if skin:
+			skin.visible = i == level
+
+
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
 	var dealt_tick_damage := false
 	
+	# Un colpo al secondo, più spesso dentro l'area di un Gazebo (bonus velocità d'attacco).
+	var attack_interval := 1.0 / Gazebo.get_attack_speed_multiplier(get_tree(), global_position)
 	for body_id in _damage_timers.keys():
 		var body := instance_from_id(body_id) as Node3D
 		if not is_instance_valid(body):
@@ -43,8 +101,8 @@ func _physics_process(delta: float) -> void:
 		if not is_in_cone(body.global_position):
 			continue
 		var elapsed: float = _damage_timers[body_id] + delta
-		while elapsed >= 1.0 and is_instance_valid(body):
-			elapsed -= 1.0
+		while elapsed >= attack_interval and is_instance_valid(body):
+			elapsed -= attack_interval
 			body.call("take_damage", damage_per_second)
 			dealt_tick_damage = true
 		_damage_timers[body_id] = elapsed

@@ -9,5 +9,6 @@ move_speed = 1.3
 acceleration = 10.0
 union_dues = 15
 productivity_per_second = 150.0
+models = 4
 tint = Color(0.75, 0.85, 1, 1)
 endless_weight = 3.0

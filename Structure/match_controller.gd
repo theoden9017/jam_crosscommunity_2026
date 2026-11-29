@@ -36,6 +36,9 @@ signal enemy_spawned(enemy: Node)
 enum State { IDLE, WAITING, SPAWNING, WAITING_CLEAR, DONE }
 
 var target_area_shape: CollisionShape3D
+# Con più target: tutti i nodi target e le loro forme (stesso ordine).
+var _targets: Array[Node3D] = []
+var _target_shapes: Array[CollisionShape3D] = []
 # Numero dell'ondata corrente, partendo da 0.
 var indexflow := 0
 
@@ -53,8 +56,16 @@ func _ready() -> void:
 
 
 ## Usato da LevelCore: i riferimenti alla mappa arrivano da fuori invece che dall'Inspector.
-func setup(p_target: Node3D, p_flowfield: FlowField3D, p_wave_table: WaveTable) -> void:
-	target = p_target
+## p_target: un nodo target oppure un Array di target.
+func setup(p_target, p_flowfield: FlowField3D, p_wave_table: WaveTable) -> void:
+	_targets.clear()
+	if p_target is Array:
+		for item in p_target:
+			if item is Node3D:
+				_targets.append(item)
+	elif p_target is Node3D:
+		_targets.append(p_target)
+	target = _targets[0] if not _targets.is_empty() else null
 	flowfield = p_flowfield
 	if p_wave_table:
 		wave_table = p_wave_table
@@ -67,9 +78,15 @@ func stop() -> void:
 
 
 func _cache_target_shape() -> void:
-	var n1 = target.get_children()
-	var n2 = n1[0].get_children()
-	target_area_shape = n2[0]
+	if _targets.is_empty() and target:
+		_targets.append(target)
+	_target_shapes.clear()
+	for single in _targets:
+		# Struttura: Target/TargetArea/CollisionShape3D
+		var shape := single.get_child(0).get_child(0) as CollisionShape3D
+		if shape:
+			_target_shapes.append(shape)
+	target_area_shape = _target_shapes[0] if not _target_shapes.is_empty() else null
 
 
 ## Avvia la sequenza delle ondate. Accetta un'area di spawn o un Array di aree.
@@ -175,9 +192,18 @@ func _spawn_enemy(enemy_stats: EnemyStats) -> void:
 	)
 	enemy.global_position = spawn_area.global_transform * local_offset
 	enemy.set_flow_field(flowfield, flowfield._field_revision)
-	enemy.set_target_position(target.global_position)
-	enemy.set_target_shape(target_area_shape)
+	enemy.set_target_position(_nearest_target_position(enemy.global_position))
+	enemy.set_target_shapes(_target_shapes)
 	enemy_spawned.emit(enemy)
+
+
+# Posizione del target più vicino in linea d'aria (serve solo come stima di riserva).
+func _nearest_target_position(from: Vector3) -> Vector3:
+	var best := target.global_position
+	for single in _targets:
+		if from.distance_squared_to(single.global_position) < from.distance_squared_to(best):
+			best = single.global_position
+	return best
 
 
 # Sceglie un tipo a caso, pesato su endless_weight.

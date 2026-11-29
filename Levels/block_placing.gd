@@ -33,22 +33,25 @@ var _placed_count := {}
 # Unità sotto il mouse, di cui si sta mostrando l'area d'effetto.
 var _hovered: Node3D
 
-@export_group("Vendita")
-## Secondi (reali) di tasto destro tenuto premuto per rimuovere un'unità.
-@export_range(0.5, 15.0, 0.5, "suffix:s") var sell_hold_time: float = 5.0
-## Parte del costo restituita alla vendita (0 = niente, 1 = tutto).
+@export_group("Upgrade e rimozione")
+## Costo di ogni upgrade rispetto al costo base dell'unità (1.3 = 130%).
+@export_range(0.0, 5.0, 0.05) var upgrade_cost_ratio: float = 1.3
+## Parte di quanto speso (unità + upgrade) restituita alla rimozione (0 = niente, 1 = tutto).
 @export_range(0.0, 1.0, 0.05) var sell_refund_ratio: float = 0.5
 @export_group("")
 
-## Falso durante i dialoghi e a giornata finita: niente selezione né vendita.
+## Falso durante i dialoghi e a giornata finita: niente selezione né menu.
 var interaction_enabled := true
 
-# Unità che si sta vendendo (tasto destro premuto) e da quanto.
-var _selling: Node3D
-var _sell_elapsed := 0.0
-var _sell_popup: PanelContainer
-var _sell_label: Label
-var _sell_bar: ProgressBar
+const MENU_UPGRADE := 0
+const MENU_REMOVE := 1
+
+# Menu contestuale (tasto destro su un'unità) e unità a cui si riferisce.
+var _menu: PopupMenu
+var _menu_unit: Node3D
+# Suggerimento sopra l'unità puntata.
+var _hint_popup: PanelContainer
+var _hint_label: Label
 
 
 const OBJECTS = {
@@ -142,12 +145,14 @@ func begin_placement(obj: String) -> void:
 
 
 func _ready() -> void:
-	_build_sell_popup()
+	_build_unit_ui()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	update_hover(get_viewport().get_mouse_position())
-	_update_selling(delta)
+	if not interaction_enabled and _menu.visible:
+		_menu.hide()
+	_update_hint()
 
 
 ## Mostra l'area d'effetto dell'unità sotto questa posizione dello schermo.
@@ -191,7 +196,7 @@ func _find_unit_at(screen_position: Vector2) -> Node3D:
 # Consuma gli input durante il piazzamento, così non attivano il panning.
 func _input(event: InputEvent) -> void:
 	if not is_instance_valid(_ghost):
-		_handle_sell_input(event)
+		_handle_unit_input(event)
 		return
 
 	if event is InputEventMouseMotion:
@@ -288,6 +293,8 @@ func add_block(world_position: Vector3, yaw: float) -> Node3D:
 	placed.add_to_group("placeables")
 	# Tipo dell'elemento, per salvarlo e ricrearlo nella giornata successiva.
 	placed.set_meta("placeable_id", _obj)
+	# Quote spese per questa unità (costo + upgrade): base del rimborso alla rimozione.
+	placed.set_meta("invested", get_cost(_obj))
 	add_child(placed)
 	if blocking:
 		placed.add_to_group("blocks")
@@ -308,50 +315,89 @@ func add_block(world_position: Vector3, yaw: float) -> Node3D:
 
 
 # ----------------------------------------
-# VENDITA (tasto destro tenuto premuto sull'unità)
+# MENU CONTESTUALE: UPGRADE E RIMOZIONE (tasto destro sull'unità)
 # ----------------------------------------
 
-func _handle_sell_input(event: InputEvent) -> void:
-	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT):
+func _handle_unit_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT \
+			and interaction_enabled and is_instance_valid(_hovered):
+		_open_menu(_hovered, event.position)
+		get_viewport().set_input_as_handled()
+
+
+func _open_menu(unit: Node3D, screen_position: Vector2) -> void:
+	_menu_unit = unit
+	_menu.clear()
+	var obj := _unit_id(unit)
+	var label: String = OBJECTS[obj]["label"] if OBJECTS.has(obj) else "Unità"
+	_menu.add_separator("%s · livello %d" % [label, get_upgrade_level(unit) + 1])
+	if get_max_upgrade_level(unit) > 0:
+		if get_upgrade_level(unit) >= get_max_upgrade_level(unit):
+			_menu.add_item("Upgrade: livello massimo", MENU_UPGRADE)
+			_menu.set_item_disabled(_menu.get_item_index(MENU_UPGRADE), true)
+		else:
+			var cost := get_upgrade_cost(obj)
+			_menu.add_item("Upgrade (%d quote)" % cost, MENU_UPGRADE)
+			if not GameController.can_afford(cost):
+				_menu.set_item_disabled(_menu.get_item_index(MENU_UPGRADE), true)
+				_menu.set_item_tooltip(_menu.get_item_index(MENU_UPGRADE), "Fondi insufficienti")
+	_menu.add_item("Rimuovi (+%d quote)" % get_sell_refund(unit), MENU_REMOVE)
+	_menu.reset_size()
+	_menu.popup(Rect2i(Vector2i(screen_position), Vector2i.ZERO))
+
+
+func _on_menu_id_pressed(id: int) -> void:
+	var unit := _menu_unit
+	_menu_unit = null
+	if not is_instance_valid(unit) or not interaction_enabled:
 		return
-	if event.pressed and interaction_enabled and is_instance_valid(_hovered):
-		_selling = _hovered
-		_sell_elapsed = 0.0
-		get_viewport().set_input_as_handled()
-	elif not event.pressed and is_instance_valid(_selling):
-		_stop_selling()
-		get_viewport().set_input_as_handled()
+	match id:
+		MENU_UPGRADE:
+			upgrade_unit(unit)
+		MENU_REMOVE:
+			_sell(unit)
 
 
-func _update_selling(delta: float) -> void:
-	if not is_instance_valid(_selling):
-		_stop_selling()
-	elif _selling != _hovered or not interaction_enabled \
-			or not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
-		_stop_selling()
-	if is_instance_valid(_selling):
-		# Tempo reale: la notte accelerata (Engine.time_scale) non accorcia la vendita.
-		_sell_elapsed += delta / Engine.time_scale if Engine.time_scale > 0.0 else delta
-		if _sell_elapsed >= sell_hold_time:
-			_sell(_selling)
-			_stop_selling()
-	_update_sell_popup()
+func _unit_id(unit: Node3D) -> String:
+	return String(unit.get_meta("placeable_id", ""))
 
 
-func _stop_selling() -> void:
-	_selling = null
-	_sell_elapsed = 0.0
+func get_upgrade_level(unit: Node3D) -> int:
+	var level: Variant = unit.get("upgrade_level")
+	return int(level) if level != null else 0
 
 
-func get_sell_refund(obj: String) -> int:
-	if not OBJECTS.has(obj):
-		return 0
-	return int(round(get_cost(obj) * sell_refund_ratio))
+func get_max_upgrade_level(unit: Node3D) -> int:
+	return unit.get_max_upgrade_level() if unit.has_method("get_max_upgrade_level") else 0
+
+
+func get_upgrade_cost(obj: String) -> int:
+	return int(round(get_cost(obj) * upgrade_cost_ratio)) if OBJECTS.has(obj) else 0
+
+
+## Porta l'unità al livello successivo pagando il costo. False se non è possibile.
+func upgrade_unit(unit: Node3D) -> bool:
+	var level := get_upgrade_level(unit)
+	if level >= get_max_upgrade_level(unit):
+		return false
+	var cost := get_upgrade_cost(_unit_id(unit))
+	if not GameController.spend_union_funds(cost):
+		return false
+	unit.apply_upgrade_level(level + 1)
+	unit.set_meta("invested", int(unit.get_meta("invested", 0)) + cost)
+	inventory_changed.emit()
+	return true
+
+
+## Quote restituite rimuovendo l'unità: parte di quanto speso, upgrade compresi.
+func get_sell_refund(unit: Node3D) -> int:
+	var invested := int(unit.get_meta("invested", get_cost(_unit_id(unit)) if OBJECTS.has(_unit_id(unit)) else 0))
+	return int(round(invested * sell_refund_ratio))
 
 
 func _sell(unit: Node3D) -> void:
-	var obj := String(unit.get_meta("placeable_id", ""))
 	var blocking := unit.is_in_group("blocks")
+	var refund := get_sell_refund(unit)
 	if unit == _hovered:
 		_hovered = null
 	# Fuori dai gruppi e dall'albero subito, così il flow field ricostruito non lo vede più.
@@ -360,51 +406,48 @@ func _sell(unit: Node3D) -> void:
 	unit.remove_from_group("placeables")
 	unit.get_parent().remove_child(unit)
 	unit.queue_free()
-	GameController.add_union_funds(get_sell_refund(obj))
+	GameController.add_union_funds(refund)
 	block_added.emit(blocking)
 
 
-func _build_sell_popup() -> void:
+func _build_unit_ui() -> void:
 	var layer := CanvasLayer.new()
-	layer.name = "SellPopupLayer"
+	layer.name = "UnitUILayer"
 	layer.layer = 5
 	add_child(layer)
-	_sell_popup = PanelContainer.new()
-	_sell_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_sell_popup.visible = false
-	layer.add_child(_sell_popup)
-	var box := VBoxContainer.new()
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_sell_popup.add_child(box)
-	_sell_label = Label.new()
-	_sell_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_sell_label.add_theme_font_size_override("font_size", 16)
-	box.add_child(_sell_label)
-	_sell_bar = ProgressBar.new()
-	_sell_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_sell_bar.max_value = 1.0
-	_sell_bar.step = 0.001
-	_sell_bar.show_percentage = false
-	_sell_bar.custom_minimum_size = Vector2(0, 10)
-	box.add_child(_sell_bar)
+	_hint_popup = PanelContainer.new()
+	_hint_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hint_popup.visible = false
+	layer.add_child(_hint_popup)
+	_hint_label = Label.new()
+	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint_label.add_theme_font_size_override("font_size", 16)
+	_hint_popup.add_child(_hint_label)
+	_menu = PopupMenu.new()
+	_menu.name = "UnitMenu"
+	_menu.add_theme_font_size_override("font_size", 18)
+	_menu.id_pressed.connect(_on_menu_id_pressed)
+	layer.add_child(_menu)
 
 
-# Popup sopra l'unità puntata: istruzioni, quote restituite e avanzamento.
-func _update_sell_popup() -> void:
-	var unit: Node3D = _selling if is_instance_valid(_selling) else _hovered
-	if not is_instance_valid(unit) or not interaction_enabled or is_instance_valid(_ghost) or camera == null:
-		_sell_popup.visible = false
+# Suggerimento sopra l'unità puntata (nascosto mentre il menu è aperto).
+func _update_hint() -> void:
+	var unit := _hovered
+	if not is_instance_valid(unit) or not interaction_enabled or is_instance_valid(_ghost) \
+			or _menu.visible or camera == null:
+		_hint_popup.visible = false
 		return
 	var anchor := unit.global_position + Vector3(0, 2.2, 0)
 	if camera.is_position_behind(anchor):
-		_sell_popup.visible = false
+		_hint_popup.visible = false
 		return
-	_sell_label.text = "Tieni premuto il tasto destro per rimuovere l'unità (+%d quote)" \
-			% get_sell_refund(String(unit.get_meta("placeable_id", "")))
-	_sell_bar.value = clampf(_sell_elapsed / sell_hold_time, 0.0, 1.0) if is_instance_valid(_selling) else 0.0
-	_sell_popup.visible = true
-	_sell_popup.reset_size()
-	_sell_popup.position = camera.unproject_position(anchor) - Vector2(_sell_popup.size.x * 0.5, _sell_popup.size.y)
+	var obj := _unit_id(unit)
+	var label: String = OBJECTS[obj]["label"] if OBJECTS.has(obj) else "Unità"
+	var actions := "upgrade / rimuovi" if get_max_upgrade_level(unit) > 0 else "rimuovi"
+	_hint_label.text = "%s · livello %d\nTasto destro: %s" % [label, get_upgrade_level(unit) + 1, actions]
+	_hint_popup.visible = true
+	_hint_popup.reset_size()
+	_hint_popup.position = camera.unproject_position(anchor) - Vector2(_hint_popup.size.x * 0.5, _hint_popup.size.y)
 
 
 # ----------------------------------------
@@ -421,6 +464,7 @@ func snapshot_structures() -> Array:
 				"obj": String(placed.get_meta("placeable_id")),
 				"position": placed.global_position,
 				"yaw": placed.rotation.y,
+				"level": get_upgrade_level(placed),
 			})
 	return saved
 
@@ -436,9 +480,13 @@ func restore_structures(saved: Array) -> int:
 			continue
 		if get_remaining(obj) > 0 and _can_restore(obj, entry["position"], entry["yaw"]):
 			_obj = obj
-			add_block(entry["position"], entry["yaw"])
+			var placed := add_block(entry["position"], entry["yaw"])
+			var level: int = entry.get("level", 0)
+			if level > 0 and placed.has_method("apply_upgrade_level"):
+				placed.apply_upgrade_level(level)
+				placed.set_meta("invested", get_cost(obj) + get_upgrade_cost(obj) * level)
 		else:
-			refund += get_cost(obj)
+			refund += get_cost(obj) + get_upgrade_cost(obj) * int(entry.get("level", 0))
 			push_warning("BlockPlacing: %s in %s non è più piazzabile, quote rimborsate." % [obj, entry["position"]])
 	_obj = ""
 	return refund

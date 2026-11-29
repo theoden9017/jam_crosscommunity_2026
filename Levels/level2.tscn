@@ -110,12 +110,12 @@ sky_material = SubResource("PanoramaSkyMaterial_m8ou3")
 background_mode = 2
 sky = SubResource("Sky_oaf1g")
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_vh8st"]
-size = Vector3(4.560547, 6.22839, 12.888672)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_odihm"]
 margin = 0.5
 size = Vector3(2.056, 0.01, 1.021)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vh8st"]
+size = Vector3(4.560547, 6.22839, 12.888672)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_m8ou3"]
 size = Vector3(124.42511, 1, 10.106598)
@@ -158,6 +158,9 @@ size = Vector3(22.407825, 1, 0.9716797)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sguyg"]
 size = Vector3(6.2973633, 7.519043, 10.151611)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7c4p0"]
+size = Vector3(2.40918, 1, 6.6557684)
 
 [node name="Node3D" type="Node3D" unique_id=498848251]
 
@@ -1559,6 +1562,18 @@ transform = Transform3D(-0.14193262, 0, 0.9898762, 0, 1, 0, -0.9898762, 0, -0.14
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1078759081]
 environment = SubResource("Environment_odihm")
 
+[node name="FlowFieldBounds" type="Node3D" parent="." unique_id=363953967]
+transform = Transform3D(64.697, 0, 0, 0, 1, 0, 0, 0, 35.0741, 11.161243, 0, 6.2748747)
+script = ExtResource("21_m8ou3")
+shape = SubResource("BoxShape3D_odihm")
+cell_size = 1.2
+show_flow_field = false
+flow_arrow_height = 0.5
+blocks_clearance = 0.8
+placed_blocks_clearance = 0.3
+preview_color = Color(0.909804, 0.72549, 0.180392, 0.0196078)
+metadata/_custom_type_script = "uid://5qa3vuou3frv"
+
 [node name="Target" type="Node3D" parent="." unique_id=725874002]
 transform = Transform3D(0.99995166, 0, -0.0034919668, 0, 1, 0, 0.009852602, 0, 0.35445136, 70.306, 0, 5.458872)
 
@@ -1571,18 +1586,6 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Target/TargetArea" unique_id=2045105318]
 transform = Transform3D(1.0000414, 0, -1.587905e-07, 0, 1, 0, 1.4901161e-08, 0, 1.0000001, 1.2584381, 2.1142, -2.346982)
 shape = SubResource("BoxShape3D_vh8st")
-
-[node name="FlowFieldBounds" type="Node3D" parent="." unique_id=363953967]
-transform = Transform3D(64.697, 0, 0, 0, 1, 0, 0, 0, 35.0741, 11.161243, 0, 6.2748747)
-script = ExtResource("21_m8ou3")
-shape = SubResource("BoxShape3D_odihm")
-cell_size = 1.2
-show_flow_field = false
-flow_arrow_height = 0.5
-blocks_clearance = 0.8
-placed_blocks_clearance = 0.3
-preview_color = Color(0.909804, 0.72549, 0.180392, 0.0196078)
-metadata/_custom_type_script = "uid://5qa3vuou3frv"
 
 [node name="Bounds" type="Node3D" parent="." unique_id=395219665]
 
@@ -1660,3 +1663,17 @@ default_wave_table = ExtResource("23_plkcr")
 default_intro_dialogue = "res://Dialogue/level2/day1_intro.txt"
 win_dialogue = "res://Dialogue/level2/win.txt"
 lose_dialogue = "res://Dialogue/level2/lose.txt"
+
+[node name="Spawn01" type="Node3D" parent="." unique_id=199440310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.29133, 0.5, 4.3210735)
+
+[node name="SpawnArea" type="Area3D" parent="Spawn01" unique_id=211653298]
+collision_layer = 0
+collision_mask = 0
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Spawn01/SpawnArea" unique_id=119834959]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30612183, 0, 0.1710167)
+shape = SubResource("BoxShape3D_7c4p0")
+debug_color = Color(0.6322232, 0.7820726, 0, 0.41960785)

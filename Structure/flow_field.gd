@@ -170,7 +170,9 @@ func _update_preview() -> void:
 # FLOWFIELD FUNCTIONS
 # ----------------------------------------
 
-func rebuild_flow_field(blocks: Array[Node3D], target: Node3D) -> void:
+## target: un nodo target oppure un Array di target (Target/TargetArea/CollisionShape3D).
+## Con più target ogni cella punta a quello raggiungibile più vicino.
+func rebuild_flow_field(blocks: Array[Node3D], target) -> void:
 	_blocked.fill(false)
 	for node in blocks:
 		_mark_blocked_cells(node)
@@ -420,32 +422,55 @@ func _get_target_cells(target: Node3D) -> Array[Vector2i]:
 	return goals
 
 
+# Accetta un nodo o un Array e restituisce solo i target validi.
+func _as_target_list(target) -> Array[Node3D]:
+	var list: Array[Node3D] = []
+	if target is Array:
+		for item in target:
+			if is_instance_valid(item) and item is Node3D:
+				list.append(item)
+	elif is_instance_valid(target) and target is Node3D:
+		list.append(target)
+	return list
+
+
+# Celle libere più vicine al centro del target (se la sua area è tutta coperta).
+func _nearest_free_cell(target: Node3D) -> Vector2i:
+	var target_cell := _clamp_cell(world_to_cell(target.global_position))
+	var best_cell := Vector2i(-1, -1)
+	var best_distance := INF
+	for z in range(grid_height):
+		for x in range(grid_width):
+			var candidate := Vector2i(x, z)
+			if _blocked[_index(candidate)]:
+				continue
+			var distance := candidate.distance_squared_to(target_cell)
+			if distance < best_distance:
+				best_distance = distance
+				best_cell = candidate
+	return best_cell
+
+
 # Calcola la distanza minima di ogni cella libera dal target con Dijkstra.
 
-func _calculate_distances_from_target(target: Node3D) -> void:
+func _calculate_distances_from_target(target) -> void:
 	var count := grid_width * grid_height
 	_distances.resize(count)
 	_distances.fill(INF)
 	_goal_indices.clear()
-	var goals := _get_target_cells(target)
+	# Tutte le celle di tutti i target partono da distanza 0 (Dijkstra multi-sorgente).
+	var goals: Array[Vector2i] = []
+	for single in _as_target_list(target):
+		var cells := _get_target_cells(single)
+		if cells.is_empty():
+			# Se l'area target è coperta, prova la cella libera più vicina al centro.
+			var best_cell := _nearest_free_cell(single)
+			if best_cell.x >= 0:
+				cells.append(best_cell)
+		goals.append_array(cells)
 	if goals.is_empty():
-		# Se l'area target è coperta, prova prima la cella più vicina al centro.
-		var target_cell := _clamp_cell(world_to_cell(target.global_position))
-		var best_cell := Vector2i(-1, -1)
-		var best_distance := INF
-		for z in range(grid_height):
-			for x in range(grid_width):
-				var candidate := Vector2i(x, z)
-				if _blocked[_index(candidate)]:
-					continue
-				var distance := candidate.distance_squared_to(target_cell)
-				if distance < best_distance:
-					best_distance = distance
-					best_cell = candidate
-		if best_cell.x < 0:
-			push_warning("Flow field: there are no free cells to reach the target.")
-			return
-		goals.append(best_cell)
+		push_warning("Flow field: there are no free cells to reach the target.")
+		return
 
 	var visited := PackedByteArray()
 	visited.resize(count)
