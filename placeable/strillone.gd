@@ -7,6 +7,15 @@ extends AimingUnit
 ## Ampiezza dell'area d'effetto davanti allo Strillone (360 = tutto intorno).
 @export_range(10.0, 360.0, 5.0, "suffix:°") var cone_angle_degrees: float = 90.0
 
+#SOUND
+@export var shout_sfx_pool: Array[AudioStream] = []
+@export var shout_pitch_jitter: float = 0.06
+@export var sfx_bus_name: String = "SFX"
+@onready var _sfx_player: AudioStreamPlayer3D = get_node_or_null("ShoutSfxPlayer3D")
+var _last_sfx_index: int = -1
+#-----
+
+# Secondi accumulati nel cono per ogni corpo nell'area (danno a scatti di 1 secondo).
 @export_group("Upgrade 1")
 @export_range(0.0, 100.0, 0.5) var upgrade1_damage_per_second: float = 15.0
 @export_range(10.0, 360.0, 5.0, "suffix:°") var upgrade1_cone_angle_degrees: float = 120.0
@@ -36,6 +45,12 @@ func _ready() -> void:
 	_show_skin(upgrade_level)
 	influence_area.body_entered.connect(_on_body_entered)
 	influence_area.body_exited.connect(_on_body_exited)
+	
+	if _sfx_player == null:
+		_sfx_player = AudioStreamPlayer3D.new()
+		_sfx_player.name = "ShoutSfxPlayer3D"
+		add_child(_sfx_player)
+	_sfx_player.bus = sfx_bus_name
 
 
 # ----------------------------------------
@@ -73,6 +88,8 @@ func _show_skin(level: int) -> void:
 
 func _physics_process(delta: float) -> void:
 	super._physics_process(delta)
+	var dealt_tick_damage := false
+	
 	# Un colpo al secondo, più spesso dentro l'area di un Gazebo (bonus velocità d'attacco).
 	var attack_interval := 1.0 / Gazebo.get_attack_speed_multiplier(get_tree(), global_position)
 	for body_id in _damage_timers.keys():
@@ -87,7 +104,24 @@ func _physics_process(delta: float) -> void:
 		while elapsed >= attack_interval and is_instance_valid(body):
 			elapsed -= attack_interval
 			body.call("take_damage", damage_per_second)
+			dealt_tick_damage = true
 		_damage_timers[body_id] = elapsed
+	
+	if dealt_tick_damage and damage_per_second > 0.0:
+		_play_shout_sfx()
+
+func _play_shout_sfx() -> void:
+	if shout_sfx_pool.is_empty() or _sfx_player == null:
+		return
+
+	var next_index := randi() % shout_sfx_pool.size()
+	if shout_sfx_pool.size() > 1 and next_index == _last_sfx_index:
+		next_index = (next_index + 1) % shout_sfx_pool.size()
+
+	_last_sfx_index = next_index
+	_sfx_player.stream = shout_sfx_pool[next_index]
+	_sfx_player.pitch_scale = randf_range(1.0 - shout_pitch_jitter, 1.0 + shout_pitch_jitter)
+	_sfx_player.play()
 
 
 ## Vero se il punto sta nel cono davanti allo Strillone (distanza esclusa: la decide l'area).
