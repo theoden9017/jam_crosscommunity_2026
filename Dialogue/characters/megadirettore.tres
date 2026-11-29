@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://db5kuma80k1x5"]
+
+[ext_resource type="Texture2D" uid="uid://iqgyjyt1qfbl" path="res://Assets/Picture/megaceo.png" id="1_dcmst"]
+[ext_resource type="Script" uid="uid://c0yba4e8aburs" path="res://Dialogue/dialogue_character.gd" id="2_b2cek"]
+
+[resource]
+script = ExtResource("2_b2cek")
+id = "megadirettore"
+display_name = "Il Mega-Direttore"
+portrait = ExtResource("1_dcmst")
+name_color = Color(0, 0.37650973, 0.96760374, 1)
