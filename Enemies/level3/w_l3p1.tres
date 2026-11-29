@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="WaveTable" format=3 uid="uid://hpd7dsmctm4d"]
+
+[ext_resource type="Script" uid="uid://b13eh07ws5wen" path="res://Enemies/wave_table.gd" id="1_poo6r"]
+[ext_resource type="Script" uid="uid://cw5qfxoid2rvg" path="res://Enemies/wave_data.gd" id="2_erdap"]
+[ext_resource type="Script" uid="uid://c4pi04vyrm6y5" path="res://Enemies/enemy_stats.gd" id="3_6yhqp"]
+[ext_resource type="Resource" uid="uid://dktapc7kby6wj" path="res://Enemies/operaio.tres" id="4_34hqv"]
+[ext_resource type="Resource" uid="uid://dhuxfnxmfhio7" path="res://Enemies/impiegato.tres" id="5_l1mlf"]
+[ext_resource type="Resource" uid="uid://bnlac8hdf2yo" path="res://Enemies/venditore.tres" id="6_h2uqf"]
+[ext_resource type="Resource" uid="uid://dtp74sxcf7v5t" path="res://Enemies/dirigente.tres" id="7_2fsys"]
+
+[sub_resource type="Resource" id="Resource_l0142"]
+script = ExtResource("2_erdap")
+enemies = Dictionary[ExtResource("3_6yhqp"), int]({
+ExtResource("4_34hqv"): 20
+})
+pause_before = 4.0
+
+[sub_resource type="Resource" id="Resource_aq6su"]
+script = ExtResource("2_erdap")
+enemies = Dictionary[ExtResource("3_6yhqp"), int]({
+ExtResource("4_34hqv"): 18,
+ExtResource("5_l1mlf"): 8,
+ExtResource("6_h2uqf"): 4
+})
+pause_before = 15.0
+
+[sub_resource type="Resource" id="Resource_nudjt"]
+script = ExtResource("2_erdap")
+enemies = Dictionary[ExtResource("3_6yhqp"), int]({
+ExtResource("4_34hqv"): 15,
+ExtResource("5_l1mlf"): 20,
+ExtResource("6_h2uqf"): 5
+})
+pause_before = 15.0
+
+[sub_resource type="Resource" id="Resource_1bafl"]
+script = ExtResource("2_erdap")
+enemies = Dictionary[ExtResource("3_6yhqp"), int]({
+ExtResource("4_34hqv"): 20,
+ExtResource("5_l1mlf"): 20,
+ExtResource("6_h2uqf"): 10
+})
+pause_before = 15.0
+
+[sub_resource type="Resource" id="Resource_4hao7"]
+script = ExtResource("2_erdap")
+enemies = Dictionary[ExtResource("3_6yhqp"), int]({
+ExtResource("4_34hqv"): 24,
+ExtResource("5_l1mlf"): 24,
+ExtResource("6_h2uqf"): 9,
+ExtResource("7_2fsys"): 1
+})
+pause_before = 15.0
+
+[resource]
+script = ExtResource("1_poo6r")
+waves = Array[ExtResource("2_erdap")]([SubResource("Resource_l0142"), SubResource("Resource_aq6su"), SubResource("Resource_nudjt"), SubResource("Resource_1bafl"), SubResource("Resource_4hao7")])

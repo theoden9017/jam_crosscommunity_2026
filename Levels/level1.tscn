@@ -180,6 +180,9 @@ size = Vector3(0.481155, 1, 23.211365)
 [sub_resource type="BoxShape3D" id="BoxShape3D_2oha0"]
 size = Vector3(0.481155, 1, 5.582764)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_y525r"]
+size = Vector3(27.16697, 7.519043, 29.00534)
+
 [node name="Node3D" type="Node3D" unique_id=1064973547]
 
 [node name="LevelCore" parent="." unique_id=1128870191 node_paths=PackedStringArray("camera", "sun", "flow_field", "target") instance=ExtResource("1_eaymk")]
@@ -1003,6 +1006,10 @@ shape = SubResource("BoxShape3D_sqs0x")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.313126, 0, -5.7393856)
 shape = SubResource("BoxShape3D_8n8es")
 
+[node name="CollisionShape3D8" type="CollisionShape3D" parent="Bounds" unique_id=1547439963 groups=["blocks"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.313126, 0, -5.7393856)
+shape = SubResource("BoxShape3D_8n8es")
+
 [node name="CollisionShape3D5" type="CollisionShape3D" parent="Bounds" unique_id=1229268056 groups=["blocks"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.732869, 0, -8.485926)
 shape = SubResource("BoxShape3D_esoy3")
@@ -1038,3 +1045,11 @@ shape = SubResource("BoxShape3D_41rou")
 [node name="CancelloSud" type="CollisionShape3D" parent="Bounds" unique_id=1864706500 groups=["blocks"]]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -42.82933, 0, 20.338528)
 shape = SubResource("BoxShape3D_2oha0")
+
+[node name="UnBuildableAreas" type="Node3D" parent="." unique_id=1214747818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.88781, 0, 9.431704)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UnBuildableAreas" unique_id=542288541 groups=["unbuildable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.503174, -0.9938965, -3.8854322)
+shape = SubResource("BoxShape3D_y525r")
+debug_color = Color(0.99008757, 0, 0.28825969, 0.41960785)
