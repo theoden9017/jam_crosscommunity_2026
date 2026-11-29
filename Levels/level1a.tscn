@@ -104,6 +104,15 @@ camera = NodePath("../Camera3D")
 pan_limit_bottom = Vector2(-50, 12)
 pan_limit_top = Vector2(5, 16)
 
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1737000343]
+transform = Transform3D(0.9848078, -0.15788719, 0.07228641, 0, 0.41628087, 0.90923613, -0.17364818, -0.8954228, 0.4099566, 0, 12.5, 11)
+fov = 88.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1218848809]
+transform = Transform3D(0.54820997, -0.47326994, 0.6895516, -0.3728204, 0.5997452, 0.70803297, -0.74864596, -0.64522964, 0.1523416, 0.35186386, 20.110485, -9.568146)
+light_color = Color(1, 0.811765, 0.756863, 1)
+shadow_enabled = true
+
 [node name="Ground" type="Node3D" parent="." unique_id=1551168083]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -5)
 
@@ -503,334 +512,331 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20.04561)
 mesh = SubResource("QuadMesh_b0ixl")
 skeleton = NodePath("../..")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1737000343]
-transform = Transform3D(0.9848078, -0.15788719, 0.07228641, 0, 0.41628087, 0.90923613, -0.17364818, -0.8954228, 0.4099566, 0, 12.5, 11)
-fov = 88.0
+[node name="Perimetro" type="Node3D" parent="." unique_id=1879580951]
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1218848809]
-transform = Transform3D(0.54820997, -0.47326994, 0.6895516, -0.3728204, 0.5997452, 0.70803297, -0.74864596, -0.64522964, 0.15234163, 0.35186386, 20.110485, -9.568146)
-light_color = Color(1, 0.811765, 0.756863, 1)
-shadow_enabled = true
-
-[node name="Rimorchio" parent="." unique_id=1116052971 instance=ExtResource("4_mu7li")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -30.399164, 1.9073486e-06, -6.8499575)
-
-[node name="Rimorchio2" parent="." unique_id=1546640878 instance=ExtResource("4_mu7li")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -27.225138, 1.9073486e-06, -6.4485607)
-
-[node name="OrsolicchiShop" parent="." unique_id=128162978 instance=ExtResource("5_athjg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.42999, 0, -5.8295994)
-
-[node name="OrsolicchiShop2" parent="." unique_id=154101326 instance=ExtResource("5_athjg")]
-transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.822596, 0, 18.986757)
-
-[node name="Orsolicchi" parent="." unique_id=2032088873 instance=ExtResource("6_hjjke")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.05247, 0, -5.520111)
-
-[node name="Fabbrica001" parent="." unique_id=507848433 instance=ExtResource("7_stpb1")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -22.542912, 0, 18.721054)
-
-[node name="Fabbrica002" parent="." unique_id=1826001466 instance=ExtResource("7_stpb1")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -60, 0, -2.385)
-
-[node name="Capannoni" parent="." unique_id=1944645317 instance=ExtResource("8_hgb7i")]
-transform = Transform3D(0.9998903, 0, 0.014812643, 0, 1, 0, -0.014812643, 0, 0.9998903, -3.133111, 0, -10.604319)
-
-[node name="Capannoni2" parent="." unique_id=764928864 instance=ExtResource("8_hgb7i")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -52.16427, 0, 25.013914)
-
-[node name="Ringhiera2M" parent="." unique_id=119138401 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M" parent="Perimetro" unique_id=119138401 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.8985777, 0, -9.956356)
 
-[node name="Ringhiera2M13" parent="." unique_id=663040263 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M13" parent="Perimetro" unique_id=663040263 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.038242, 0, -9.956356)
 
-[node name="Ringhiera2M17" parent="." unique_id=1445349595 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M17" parent="Perimetro" unique_id=1445349595 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.415874, 0, -9.956356)
 
-[node name="Ringhiera2M18" parent="." unique_id=1461212893 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M18" parent="Perimetro" unique_id=1461212893 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.38683, 0, -9.956356)
 
-[node name="Ringhiera2M19" parent="." unique_id=896829830 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M19" parent="Perimetro" unique_id=896829830 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.370205, 0, -9.956356)
 
-[node name="Ringhiera2M20" parent="." unique_id=440897639 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M20" parent="Perimetro" unique_id=440897639 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.34116, 0, -9.956356)
 
-[node name="Ringhiera2M21" parent="." unique_id=1994252362 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M21" parent="Perimetro" unique_id=1994252362 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -52.312023, 0, -9.956356)
 
-[node name="Ringhiera2M22" parent="." unique_id=222562591 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M22" parent="Perimetro" unique_id=222562591 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -54.282978, 0, -9.956356)
 
-[node name="Ringhiera2M23" parent="." unique_id=1730324824 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M23" parent="Perimetro" unique_id=1730324824 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.266354, 0, -9.956356)
 
-[node name="Ringhiera2M24" parent="." unique_id=2066980898 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M24" parent="Perimetro" unique_id=2066980898 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.23731, 0, -9.956356)
 
-[node name="Ringhiera2M29" parent="." unique_id=991674798 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M29" parent="Perimetro" unique_id=991674798 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51.078884, 0, -9.956356)
 
-[node name="Ringhiera2M30" parent="." unique_id=422253154 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M30" parent="Perimetro" unique_id=422253154 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.049747, 0, -9.956356)
 
-[node name="Ringhiera2M31" parent="." unique_id=470703260 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M31" parent="Perimetro" unique_id=470703260 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.020702, 0, -9.956356)
 
-[node name="Ringhiera2M32" parent="." unique_id=659485374 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M32" parent="Perimetro" unique_id=659485374 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.004078, 0, -9.956356)
 
-[node name="Ringhiera2M33" parent="." unique_id=2110279619 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M33" parent="Perimetro" unique_id=2110279619 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -58.975033, 0, -9.956356)
 
-[node name="Ringhiera2M25" parent="." unique_id=1826097399 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M25" parent="Perimetro" unique_id=1826097399 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -60.968216, 0, -9.956356)
 
-[node name="Ringhiera2M26" parent="." unique_id=1577518497 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M26" parent="Perimetro" unique_id=1577518497 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.93917, 0, -9.956356)
 
-[node name="Ringhiera2M27" parent="." unique_id=1934278273 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M27" parent="Perimetro" unique_id=1934278273 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.92255, 0, -9.956356)
 
-[node name="Ringhiera2M28" parent="." unique_id=249679120 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M28" parent="Perimetro" unique_id=249679120 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -66.8935, 0, -9.956356)
 
-[node name="Ringhiera2M34" parent="." unique_id=1589765334 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M34" parent="Perimetro" unique_id=1589765334 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, -7.981496)
 
-[node name="Ringhiera2M35" parent="." unique_id=942097517 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M35" parent="Perimetro" unique_id=942097517 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, -5.9879746)
 
-[node name="Ringhiera2M36" parent="." unique_id=465472722 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M36" parent="Perimetro" unique_id=465472722 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, -3.9848485)
 
-[node name="Ringhiera2M37" parent="." unique_id=2143012621 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M37" parent="Perimetro" unique_id=2143012621 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, -1.9913273)
 
-[node name="Ringhiera2M38" parent="." unique_id=1274925866 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M38" parent="Perimetro" unique_id=1274925866 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, 1.0100913)
 
-[node name="Ringhiera2M39" parent="." unique_id=1851005993 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M39" parent="Perimetro" unique_id=1851005993 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, 3.0036125)
 
-[node name="Ringhiera2M40" parent="." unique_id=1664598080 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M40" parent="Perimetro" unique_id=1664598080 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, 14.963789)
 
-[node name="Ringhiera2M41" parent="." unique_id=788835547 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M41" parent="Perimetro" unique_id=788835547 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, 16.95731)
 
-[node name="Ringhiera2M42" parent="." unique_id=1926626368 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M42" parent="Perimetro" unique_id=1926626368 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, 18.937277)
 
-[node name="Ringhiera2M43" parent="." unique_id=1377171224 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M43" parent="Perimetro" unique_id=1377171224 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, 20.930798)
 
-[node name="Ringhiera2M44" parent="." unique_id=640134427 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M44" parent="Perimetro" unique_id=640134427 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, 22.891138)
 
-[node name="Ringhiera2M45" parent="." unique_id=1410857211 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M45" parent="Perimetro" unique_id=1410857211 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.8935, 0, 24.884659)
 
-[node name="Ringhiera2M14" parent="." unique_id=1750837825 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M14" parent="Perimetro" unique_id=1750837825 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.07717, 0, -9.956356)
 
-[node name="Ringhiera2M15" parent="." unique_id=1547446132 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M15" parent="Perimetro" unique_id=1547446132 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.083921, 0, -9.956356)
 
-[node name="Ringhiera2M16" parent="." unique_id=109340329 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M16" parent="Perimetro" unique_id=109340329 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.12285, 0, -9.956356)
 
-[node name="Ringhiera2M2" parent="." unique_id=591445256 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M2" parent="Perimetro" unique_id=591445256 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.903524, 0, -9.956356)
 
-[node name="Ringhiera2M3" parent="." unique_id=590863969 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M3" parent="Perimetro" unique_id=590863969 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.901619, 0, -9.956356)
 
-[node name="Ringhiera2M4" parent="." unique_id=1768955257 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M4" parent="Perimetro" unique_id=1768955257 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.906566, 0, -9.956356)
 
-[node name="Ringhiera2M5" parent="." unique_id=308136003 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M5" parent="Perimetro" unique_id=308136003 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.854953, 0, -9.956356)
 
-[node name="Ringhiera2M6" parent="." unique_id=1568902410 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M6" parent="Perimetro" unique_id=1568902410 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.8599, 0, -9.956356)
 
-[node name="Ringhiera2M7" parent="." unique_id=1886558067 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M7" parent="Perimetro" unique_id=1886558067 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.857994, 0, -9.956356)
 
-[node name="Ringhiera2M8" parent="." unique_id=1845384166 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M8" parent="Perimetro" unique_id=1845384166 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.862942, 0, -9.956356)
 
-[node name="Ringhiera2M9" parent="." unique_id=1575103188 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M9" parent="Perimetro" unique_id=1575103188 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.845345, 0, -7.9470387)
 
-[node name="Ringhiera2M10" parent="." unique_id=628556318 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M10" parent="Perimetro" unique_id=628556318 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.845345, 0, -5.9894094)
 
-[node name="Ringhiera2M11" parent="." unique_id=1218170589 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M11" parent="Perimetro" unique_id=1218170589 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.845345, 0, -4.0160556)
 
-[node name="Ringhiera2M46" parent="." unique_id=870167135 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M46" parent="Perimetro" unique_id=870167135 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.845345, 0, 16.062124)
 
-[node name="Ringhiera2M53" parent="." unique_id=1846061258 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M53" parent="Perimetro" unique_id=1846061258 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.845345, 0, 14.069178)
 
-[node name="Ringhiera2M54" parent="." unique_id=578484661 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M54" parent="Perimetro" unique_id=578484661 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.845345, 0, 12.08707)
 
-[node name="Ringhiera2M47" parent="." unique_id=97850060 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M47" parent="Perimetro" unique_id=97850060 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.845345, 0, 18.019754)
 
-[node name="Ringhiera2M48" parent="." unique_id=1384298921 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M48" parent="Perimetro" unique_id=1384298921 instance=ExtResource("9_hjjke")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 22.845345, 0, 19.993107)
 
-[node name="Ringhiera2M49" parent="." unique_id=602039158 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M49" parent="Perimetro" unique_id=602039158 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.936909, 0, 19.993107)
 
-[node name="Ringhiera2M50" parent="." unique_id=657313498 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M50" parent="Perimetro" unique_id=657313498 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.150071, 0, 19.993107)
 
-[node name="Ringhiera2M51" parent="." unique_id=659549034 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M51" parent="Perimetro" unique_id=659549034 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.1436486, 0, 19.993107)
 
-[node name="Ringhiera2M52" parent="." unique_id=651730418 instance=ExtResource("9_hjjke")]
+[node name="Ringhiera2M52" parent="Perimetro" unique_id=651730418 instance=ExtResource("9_hjjke")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.11738, 0, 19.993107)
 
-[node name="sezioneringhiera" parent="." unique_id=1451621177 instance=ExtResource("10_stpb1")]
+[node name="sezioneringhiera" parent="Perimetro" unique_id=1451621177 instance=ExtResource("10_stpb1")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.88899, 0, -1.0689313)
 
-[node name="sezioneringhiera2" parent="." unique_id=469861846 instance=ExtResource("10_stpb1")]
+[node name="sezioneringhiera2" parent="Perimetro" unique_id=469861846 instance=ExtResource("10_stpb1")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.88899, 0, -1.2646668)
 
-[node name="sezioneringhiera3" parent="." unique_id=1411161270 instance=ExtResource("10_stpb1")]
+[node name="sezioneringhiera3" parent="Perimetro" unique_id=1411161270 instance=ExtResource("10_stpb1")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.88899, 0, -1.4482807)
 
-[node name="sezioneringhiera4" parent="." unique_id=1239170533 instance=ExtResource("10_stpb1")]
+[node name="sezioneringhiera4" parent="Perimetro" unique_id=1239170533 instance=ExtResource("10_stpb1")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.88899, 0, -1.6440161)
 
-[node name="sezioneringhiera5" parent="." unique_id=589843809 instance=ExtResource("10_stpb1")]
+[node name="sezioneringhiera5" parent="Perimetro" unique_id=589843809 instance=ExtResource("10_stpb1")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.88899, 0, -1.7682896)
 
-[node name="sezioneringhiera6" parent="." unique_id=1200504700 instance=ExtResource("10_stpb1")]
+[node name="sezioneringhiera6" parent="Perimetro" unique_id=1200504700 instance=ExtResource("10_stpb1")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.88899, 0, -1.964025)
 
-[node name="CancelloCarraio2" parent="." unique_id=188347755 instance=ExtResource("13_cabs4")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -67.31982, 0, 12.661932)
-
-[node name="PilastriCancello" parent="." unique_id=225375428 instance=ExtResource("12_22lxn")]
+[node name="PilastriCancello" parent="Perimetro" unique_id=225375428 instance=ExtResource("12_22lxn")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -67.46385, 0, 9.450069)
 
-[node name="PilastriCancello2" parent="." unique_id=1931413295 instance=ExtResource("12_22lxn")]
+[node name="PilastriCancello2" parent="Perimetro" unique_id=1931413295 instance=ExtResource("12_22lxn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.638397, 0, 19.932428)
 
-[node name="sezioneringhiera7" parent="." unique_id=1430389034 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera7" parent="Perimetro" unique_id=1430389034 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 3.0994902)
 
-[node name="sezioneringhiera8" parent="." unique_id=802161332 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera8" parent="Perimetro" unique_id=802161332 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 3.2931466)
 
-[node name="sezioneringhiera9" parent="." unique_id=773598991 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera9" parent="Perimetro" unique_id=773598991 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 3.482161)
 
-[node name="sezioneringhiera10" parent="." unique_id=919788215 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera10" parent="Perimetro" unique_id=919788215 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 3.6758175)
 
-[node name="sezioneringhiera11" parent="." unique_id=280160553 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera11" parent="Perimetro" unique_id=280160553 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 3.8685555)
 
-[node name="sezioneringhiera12" parent="." unique_id=337377687 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera12" parent="Perimetro" unique_id=337377687 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 4.062212)
 
-[node name="sezioneringhiera13" parent="." unique_id=1694508837 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera13" parent="Perimetro" unique_id=1694508837 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 4.2614746)
 
-[node name="sezioneringhiera14" parent="." unique_id=1054028971 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera14" parent="Perimetro" unique_id=1054028971 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 4.4284134)
 
-[node name="sezioneringhiera15" parent="." unique_id=1839642233 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera15" parent="Perimetro" unique_id=1839642233 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 3.0994902)
 
-[node name="sezioneringhiera16" parent="." unique_id=1336756825 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera16" parent="Perimetro" unique_id=1336756825 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 3.2931466)
 
-[node name="sezioneringhiera17" parent="." unique_id=1923026658 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera17" parent="Perimetro" unique_id=1923026658 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 3.482161)
 
-[node name="sezioneringhiera18" parent="." unique_id=243627095 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera18" parent="Perimetro" unique_id=243627095 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 3.6758175)
 
-[node name="sezioneringhiera19" parent="." unique_id=1270305444 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera19" parent="Perimetro" unique_id=1270305444 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 3.8685555)
 
-[node name="sezioneringhiera20" parent="." unique_id=883957865 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera20" parent="Perimetro" unique_id=883957865 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 4.062212)
 
-[node name="sezioneringhiera21" parent="." unique_id=1078533429 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera21" parent="Perimetro" unique_id=1078533429 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 4.2614746)
 
-[node name="sezioneringhiera22" parent="." unique_id=853975840 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera22" parent="Perimetro" unique_id=853975840 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 4.4284134)
 
-[node name="sezioneringhiera23" parent="." unique_id=278457359 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera23" parent="Perimetro" unique_id=278457359 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 11.543211)
 
-[node name="sezioneringhiera24" parent="." unique_id=1456259740 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera24" parent="Perimetro" unique_id=1456259740 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 11.736867)
 
-[node name="sezioneringhiera25" parent="." unique_id=1830935840 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera25" parent="Perimetro" unique_id=1830935840 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 11.925881)
 
-[node name="sezioneringhiera26" parent="." unique_id=1293885154 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera26" parent="Perimetro" unique_id=1293885154 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 12.119537)
 
-[node name="sezioneringhiera27" parent="." unique_id=1854765485 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera27" parent="Perimetro" unique_id=1854765485 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 12.312276)
 
-[node name="sezioneringhiera28" parent="." unique_id=102720035 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera28" parent="Perimetro" unique_id=102720035 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 12.505932)
 
-[node name="sezioneringhiera29" parent="." unique_id=1240246805 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera29" parent="Perimetro" unique_id=1240246805 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 12.705194)
 
-[node name="sezioneringhiera30" parent="." unique_id=604581358 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera30" parent="Perimetro" unique_id=604581358 instance=ExtResource("14_cabs4")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -66.894554, 0, 12.872133)
 
-[node name="sezioneringhiera31" parent="." unique_id=1825035153 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera31" parent="Perimetro" unique_id=1825035153 instance=ExtResource("14_cabs4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.339508, 0, 20.090164)
 
-[node name="sezioneringhiera32" parent="." unique_id=2123208782 instance=ExtResource("14_cabs4")]
+[node name="sezioneringhiera32" parent="Perimetro" unique_id=2123208782 instance=ExtResource("14_cabs4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.534367, 0, 20.090164)
 
-[node name="Cassonetto" parent="." unique_id=1593181954 instance=ExtResource("15_xbsys")]
+[node name="Edifici" type="Node3D" parent="." unique_id=783690064]
+
+[node name="OrsolicchiShop" parent="Edifici" unique_id=128162978 instance=ExtResource("5_athjg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.42999, 0, -5.8295994)
+
+[node name="OrsolicchiShop2" parent="Edifici" unique_id=154101326 instance=ExtResource("5_athjg")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.822596, 0, 18.986757)
+
+[node name="Orsolicchi" parent="Edifici" unique_id=2032088873 instance=ExtResource("6_hjjke")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -19.05247, 0, -5.520111)
+
+[node name="Fabbrica001" parent="Edifici" unique_id=507848433 instance=ExtResource("7_stpb1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -22.542912, 0, 18.721054)
+
+[node name="Fabbrica002" parent="Edifici" unique_id=1826001466 instance=ExtResource("7_stpb1")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -60, 0, -2.385)
+
+[node name="Capannoni" parent="Edifici" unique_id=1944645317 instance=ExtResource("8_hgb7i")]
+transform = Transform3D(0.9998903, 0, 0.014812643, 0, 1, 0, -0.014812643, 0, 0.9998903, -3.133111, 0, -10.604319)
+
+[node name="Capannoni2" parent="Edifici" unique_id=764928864 instance=ExtResource("8_hgb7i")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -52.16427, 0, 25.013914)
+
+[node name="Elementi" type="Node3D" parent="." unique_id=1847518045]
+
+[node name="Rimorchio" parent="Elementi" unique_id=1116052971 instance=ExtResource("4_mu7li")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -30.399164, 1.9073486e-06, -6.8499575)
+
+[node name="Rimorchio2" parent="Elementi" unique_id=1546640878 instance=ExtResource("4_mu7li")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -27.225138, 1.9073486e-06, -6.4485607)
+
+[node name="CancelloFrontA" parent="Elementi" unique_id=188347755 instance=ExtResource("13_cabs4")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -67.31982, 0, 12.661932)
+
+[node name="Cassonetto" parent="Elementi" unique_id=1593181954 instance=ExtResource("15_xbsys")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -44.218872, 0, -1.9974957)
 
-[node name="Container01" parent="." unique_id=1420640966 instance=ExtResource("16_g27wr")]
+[node name="Container01" parent="Elementi" unique_id=1420640966 instance=ExtResource("16_g27wr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.271181, 0, -7.3076053)
 
-[node name="Container" parent="." unique_id=1212513037 instance=ExtResource("17_atcat")]
+[node name="Container" parent="Elementi" unique_id=1212513037 instance=ExtResource("17_atcat")]
 transform = Transform3D(0.9409471, 0, -0.33855358, 0, 1, 0, 0.33855358, 0, 0.9409471, 10.43806, 0, 17.008438)
 
-[node name="Container03" parent="." unique_id=973033541 instance=ExtResource("16_g27wr")]
+[node name="Container03" parent="Elementi" unique_id=973033541 instance=ExtResource("16_g27wr")]
 transform = Transform3D(0.93996143, 0, -0.34128064, 0, 1, 0, 0.34128064, 0, 0.93996143, 17.692696, 0, 16.59938)
 
-[node name="Container04" parent="." unique_id=930614071 instance=ExtResource("16_g27wr")]
+[node name="Container04" parent="Elementi" unique_id=930614071 instance=ExtResource("16_g27wr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.707052, 2.6385217, 17.00235)
 
-[node name="Cassonetto2" parent="." unique_id=250706717 instance=ExtResource("15_xbsys")]
+[node name="Cassonetto2" parent="Elementi" unique_id=250706717 instance=ExtResource("15_xbsys")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.94232, 0, 18.959343)
 
-[node name="Cassonetto3" parent="." unique_id=1698623339 instance=ExtResource("15_xbsys")]
+[node name="Cassonetto3" parent="Elementi" unique_id=1698623339 instance=ExtResource("15_xbsys")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -31.654018, 0, 18.976278)
 
 [node name="Parte1" type="Node3D" parent="." unique_id=1202061470]
 
-[node name="CancelloCarraio3" parent="Parte1" unique_id=1168000480 instance=ExtResource("13_cabs4")]
+[node name="CancelloDxC" parent="Parte1" unique_id=1168000480 instance=ExtResource("13_cabs4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.620274, 0, 20.412325)
-
-[node name="CancelloCarraio4" parent="Parte1" unique_id=1910053568 instance=ExtResource("13_cabs4")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.317734, 0, 20.412325)
 
 [node name="Parte2" type="Node3D" parent="." unique_id=2056748203]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -72.00353, -0.03557968, 7.9722166)
+
+[node name="CancelloDxA" parent="Parte2" unique_id=1910053568 instance=ExtResource("13_cabs4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.6858, 0.03557968, 12.440108)
