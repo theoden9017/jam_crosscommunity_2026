@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="DialogueLocation" format=3 uid="uid://di12sfeimdh3u"]
 
-[ext_resource type="Texture2D" uid="uid://bvr6kophb2xdn" path="res://Dialogue/backgrounds/outside.png" id="1_48o1u"]
+[ext_resource type="Texture2D" uid="uid://cj2a70arcjxtg" path="res://Dialogue/backgrounds/cancello.png" id="1_7s86v"]
 [ext_resource type="Script" uid="uid://dfaf6806wyqxf" path="res://Dialogue/dialogue_location.gd" id="1_loc"]
 
 [resource]
 script = ExtResource("1_loc")
 id = "cancello_esterno"
 display_name = "Cancello della fabbrica"
-background = ExtResource("1_48o1u")
+background = ExtResource("1_7s86v")
