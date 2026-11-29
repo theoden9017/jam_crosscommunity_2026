@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b53ad0csyeqlu"]
 
 [ext_resource type="PackedScene" uid="uid://cxxiyynu683da" path="res://Assets/Mesh/Torrette/Striscione.fbx" id="1_lmuyu"]
+[ext_resource type="Script" uid="uid://cnk6qylmepy7p" path="res://placeable/striscione.gd" id="2_striscione"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_im0tn"]
 albedo_color = Color(2.815649e-06, 0.46330518, 0.25399244, 1)
@@ -12,7 +13,11 @@ size = Vector3(4.0915527, 1, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_xfwl5"]
 size = Vector3(3.9974976, 1, 1)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_edpw3"]
+size = Vector3(5.548828, 1, 3.069336)
+
 [node name="striscione" type="Node3D" unique_id=437267418 groups=["blocks"]]
+script = ExtResource("2_striscione")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1045992139]
 visible = false
@@ -24,3 +29,9 @@ shape = SubResource("BoxShape3D_xfwl5")
 
 [node name="Striscione" parent="." unique_id=1069635664 instance=ExtResource("1_lmuyu")]
 transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, -0.021331787, -0.48653036, 0)
+
+[node name="AreaInfluence" type="Area3D" parent="." unique_id=36789689]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AreaInfluence" unique_id=1303914664]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.008956909, 0)
+shape = SubResource("BoxShape3D_edpw3")

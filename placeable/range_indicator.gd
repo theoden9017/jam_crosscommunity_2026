@@ -66,6 +66,14 @@ func set_shown(shown: bool) -> void:
 		_tween.tween_callback(hide)
 
 
+## Aggiorna l'ampiezza dello spicchio (es. dopo un upgrade che allarga il cono).
+func set_sector_degrees(degrees: float) -> void:
+	_is_sector = degrees < 360.0
+	_material.set_shader_parameter("sector_angle", deg_to_rad(degrees) if _is_sector else TAU)
+	if is_instance_valid(_unit):
+		_follow(_unit)
+
+
 func is_shown() -> bool:
 	return _shown
 
