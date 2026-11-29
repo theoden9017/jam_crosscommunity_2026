@@ -629,3 +629,4 @@ libraries/ = SubResource("AnimationLibrary_vedim")
 autoplay = &"mixamo_com"
 
 [node name="FlyerSfxPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=2129132171]
+bus = &"SFX"
