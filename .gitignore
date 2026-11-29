@@ -2,3 +2,5 @@
 .godot/
 /android/
 /prototype
+# Build per itch.io
+/export_web/
