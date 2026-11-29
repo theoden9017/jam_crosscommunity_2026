@@ -167,7 +167,13 @@ func _apply_stats() -> void:
 	var skeleton := get_node_or_null("Skeleton3D") as Node3D
 	if skeleton:
 		skeleton.scale *= stats.model_scale
-	var mesh := get_node_or_null("Skeleton3D/Mesh") as MeshInstance3D
+	# Mostra solo il modello scelto dalla risorsa (Aspetto -> Models).
+	var chosen := stats.pick_model_node()
+	for model_name in EnemyStats.MODEL_NODES:
+		var model := get_node_or_null("Skeleton3D/" + model_name) as MeshInstance3D
+		if model:
+			model.visible = model_name == chosen
+	var mesh := get_node_or_null("Skeleton3D/" + chosen) as MeshInstance3D
 	if mesh and stats.tint != Color.WHITE:
 		var base := mesh.get_active_material(0) as StandardMaterial3D
 		if base:
