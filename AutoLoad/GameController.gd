@@ -1,9 +1,8 @@
 extends Node
 
-const map1 := "res://Levels/stage01.tscn"
-const map2 := "res://Levels/stage01.tscn"
-const map3 := "res://Levels/stage01.tscn"
-const map4 := "res://Levels/stage01.tscn"
+const map1 := "res://Levels/level1.tscn"
+const map2 := "res://Levels/level2.tscn"
+const map3 := "res://Levels/level3.tscn"
 const PATH_SETTINGS := "user://ccjam_settings.cfg"
 const PATH_GAME := "user://ccjam_game.cfg"
 

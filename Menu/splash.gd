@@ -51,11 +51,9 @@ func _show_next() -> void:
 	_tween.tween_property(slide, "modulate:a", 0.0, fade_out_time)
 	_tween.tween_callback(_end_slide.bind(slide))
 
-
 func _end_slide(slide: CanvasItem) -> void:
 	slide.visible = false
 	_show_next()
-
 
 # Salta la schermata corrente con una dissolvenza in uscita veloce.
 func _skip_current() -> void:
@@ -67,7 +65,6 @@ func _skip_current() -> void:
 	_tween = create_tween()
 	_tween.tween_property(slide, "modulate:a", 0.0, minf(0.2, fade_out_time) * slide.modulate.a)
 	_tween.tween_callback(_end_slide.bind(slide))
-
 
 func _go_to_next_scene() -> void:
 	if _finished:
@@ -81,7 +78,6 @@ func _go_to_next_scene() -> void:
 		current = _slides.get_child(_index) as CanvasItem
 	var already_black := current == null or not current.visible or current.modulate.a <= 0.0
 	SceneTransition.change_scene(next_scene, 0.0 if already_black else skip_fade_out_time, next_scene_fade_in_time)
-
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _finished:

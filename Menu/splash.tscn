@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bh4wtrndiaqel" path="res://Menu/splash.gd" id="1_splash"]
 [ext_resource type="Texture2D" uid="uid://cshs4c3jxyy7y" path="res://Assets/Picture/CGL.png" id="2_fu3ui"]
 [ext_resource type="Texture2D" uid="uid://cprnjlo2q58na" path="res://Assets/Picture/original-outline-vertical-light.svg" id="3_ibb0m"]
+[ext_resource type="Texture2D" uid="uid://chhwk8k8mqpjp" path="res://Assets/Picture/Logo_Jam.png" id="4_ibb0m"]
 
 [node name="Splash" type="Control" unique_id=207864733]
 layout_mode = 3
@@ -32,6 +33,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="GroupLogo" type="CenterContainer" parent="Slides" unique_id=1575629858]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -54,6 +56,7 @@ expand_mode = 5
 stretch_mode = 5
 
 [node name="GodotLogo" type="CenterContainer" parent="Slides" unique_id=1797914407]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -69,7 +72,47 @@ alignment = 1
 
 [node name="Logo" type="TextureRect" parent="Slides/GodotLogo/VBox" unique_id=1539899973]
 custom_minimum_size = Vector2(350, 0)
+custom_maximum_size = Vector2(350, -1)
 layout_mode = 2
+size_flags_horizontal = 4
 texture = ExtResource("3_ibb0m")
 expand_mode = 5
 stretch_mode = 5
+
+[node name="Jam" type="TextureRect" parent="Slides/GodotLogo/VBox" unique_id=991966092]
+custom_maximum_size = Vector2(1000, -1)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("4_ibb0m")
+stretch_mode = 4
+
+[node name="Advise" type="CenterContainer" parent="Slides" unique_id=1559346353]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="Slides/Advise" unique_id=259582339]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Label" type="Label" parent="Slides/Advise/VBox" unique_id=1141969394]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.93966323, 0, 0.059140705, 1)
+theme_override_font_sizes/font_size = 151
+text = "AVVISO"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Slides/Advise/VBox" unique_id=1164903521]
+custom_minimum_size = Vector2(1600, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 73
+text = "Fatti, eventi, luoghi e persone presenti nel gioco sono frutto di pura fantasia. Ogni somiglianza con la realtà è puramente casuale. Le loro azioni non rappresentano né riflettono comportamenti reali."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
