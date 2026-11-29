@@ -1,0 +1,7 @@
+# level1 - win
+
+@ cancello_esterno: Cancello esterno alla Sede Cittadina, Fronte Sindacale
+marcs: Ce l'abbiamo fatta! Cancelli sbarrati e oggi qui non si produce nulla!
+direttore: Vi sentite furbi, eh? Avete bloccato la sede cittadina, e con ciò? Non cambierà assolutamente nulla!!!
+marcs: Hai perfettamente ragione.
+marcs: [shake rate=20 level=5][font_size=28]COMPAGNI! CON ME! SI PARTE ALLA VOLTA DELLA SEDE REGIONALE!!!!![/font_size][/shake]

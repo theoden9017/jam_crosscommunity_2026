@@ -4,6 +4,14 @@ signal strillone_selected
 signal volantinatore_selected
 signal stricioni_selected
 signal gazebo_selected
+signal transenna_selected
+## Premuto il pulsante del pannello di fine giornata (vedi show_result).
+signal result_confirmed
+## Il giocatore ha scelto una nuova velocità con il pulsante avanti veloce.
+signal speed_requested(speed: float)
+
+## Velocità selezionabili con il pulsante avanti veloce (un clic passa alla successiva).
+const PLAYER_SPEEDS: Array[float] = [1.0, 2.0, 3.0]
 
 @onready var days_of_strike: Label = $TopPanel/daysOfStrike
 @onready var union_funds: Label = $TopPanel/unionFunds
@@ -14,6 +22,7 @@ signal gazebo_selected
 @onready var loss_bar: ProgressBar = $TopPanel/lossBar
 @onready var panel_result: Panel = $TempPanel
 @onready var day_result: Label = $TempPanel/dayResult
+@onready var speed_button: Button = $TopPanel/SpeedButton
 
 # Pulsante dell'HUD per ogni elemento piazzabile (chiavi = nomi in BlockPlacing.OBJECTS).
 @onready var _build_buttons := {
@@ -21,12 +30,15 @@ signal gazebo_selected
 	"VOLANTINATORE": $BottomPanel2/Volantinatore,
 	"GAZEBO": $BottomPanel2/Gazebo,
 	"STRISCIONE": $BottomPanel2/Striscioni,
+	"TRANSENNA": $BottomPanel2/Transenna,
 }
 
 var _block_placing: Node
 var _workday: Workday
 # Moltiplicatore del tempo mostrato accanto all'orologio (1 = velocità normale).
 var _time_speed := 1.0
+# Posizione corrente in PLAYER_SPEEDS.
+var _speed_index := 0
 var _match_controller: Node
 var _wave_number := 0
 var _total_waves := -1
@@ -57,15 +69,29 @@ func _on_loss_changed(total_loss: float, loss_target: float) -> void:
 	loss_label.text = "Perdite azienda: %s / %s €" % [_format_euro(total_loss), _format_euro(loss_target)]
 	loss_bar.value = clampf(total_loss / maxf(loss_target, 1.0), 0.0, 1.0)
 	day_clock.text = _workday.get_clock_text() if _workday else ""
-	if _time_speed > 1.0:
-		day_clock.text += "  ▶▶ ×%d" % int(_time_speed)
 
 
-## Mostra (o toglie) l'indicatore di tempo accelerato accanto all'orologio.
+## Velocità effettiva del tempo, mostrata sul pulsante avanti veloce.
+## Lo chiama il livello (anche per la notte accelerata e a fine giornata).
 func set_time_speed(speed: float) -> void:
 	_time_speed = speed
+	var index := PLAYER_SPEEDS.find(speed)
+	if index >= 0:
+		_speed_index = index
+	var arrows := "▶" if speed <= 1.0 else ("▶▶" if speed <= 2.0 else "▶▶▶")
+	speed_button.text = "%s ×%d" % [arrows, int(speed)]
 	if _workday:
 		_on_loss_changed(_workday.total_loss, _workday.loss_target)
+
+
+## Attiva o disattiva il pulsante avanti veloce (spento durante intro, notte e fine giornata).
+func set_speed_control_enabled(enabled: bool) -> void:
+	speed_button.disabled = not enabled
+
+
+func _on_speed_button_pressed() -> void:
+	_speed_index = (_speed_index + 1) % PLAYER_SPEEDS.size()
+	speed_requested.emit(PLAYER_SPEEDS[_speed_index])
 
 
 ## Mostra il pannello del risultato. Lo chiama il livello, dopo l'eventuale dialogo di fine.
@@ -76,6 +102,33 @@ func show_day_result(won: bool, total_loss: float) -> void:
 		day_result.text = "Fine turno: obiettivo mancato (%s €)" % _format_euro(total_loss)
 	day_result.visible = true
 	panel_result.visible = true
+
+
+## Pannello di fine giornata con un pulsante (es. "Giorno successivo", "Riprova").
+## Quando viene premuto emette result_confirmed.
+func show_result(message: String, button_text: String) -> void:
+	day_result.text = message
+	day_result.visible = true
+	panel_result.visible = true
+	var button := panel_result.get_node_or_null("ResultButton") as Button
+	if button == null:
+		button = Button.new()
+		button.name = "ResultButton"
+		button.custom_minimum_size = Vector2(220, 44)
+		button.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
+		button.position.y -= 56
+		button.pressed.connect(func():
+			button.disabled = true
+			result_confirmed.emit())
+		panel_result.add_child(button)
+	button.text = button_text
+	button.disabled = false
+	button.visible = true
+	button.grab_focus()
+
+
+func format_euro(value: float) -> String:
+	return _format_euro(value)
 
 
 # 1234567.8 -> "1.234.568"
@@ -176,6 +229,8 @@ func _on_index_button_pressed() -> void:
 func _on_market_widget_closed() -> void:
 	market_widget.visible= false
 
-
 func _on_gazebo_pressed() -> void:
 	gazebo_selected.emit()
+
+func _on_transenna_pressed() -> void:
+	transenna_selected.emit()
