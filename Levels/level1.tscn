@@ -195,6 +195,7 @@ lose_dialogue = "res://Dialogue/lose.txt"
 [node name="InputController" type="Node" parent="." unique_id=1673638727 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_jjjjw")
 camera = NodePath("../Camera3D")
+pan_sensitivity = 0.02
 pan_limit_bottom = Vector2(-50, 12)
 pan_limit_top = Vector2(5, 18)
 

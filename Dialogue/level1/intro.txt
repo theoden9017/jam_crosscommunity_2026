@@ -11,7 +11,7 @@ marcs: [outline_size=5][outline_color=#b30000][b]Volantini[/b][/outline_color][/
 marcs: [outline_size=5][outline_color=#b30000][b]Megafoni[/b][/outline_color][/outline_size] per farci sentire da lontano.
 marcs: [outline_size=5][outline_color=#b30000][b]Gazebi[/b][/outline_color][/outline_size] per rifocillare e spronare i nosti.
 marcs: [outline_size=5][outline_color=#b30000][b]Stricioni[/b][/outline_color][/outline_size] per rallentare il tragitto verso l'ingresso.
-delegato: E chi li paga i volantini, i megafoni e gli stricioni?
+delegato: E chi li paga i Volantini, i Megafoni i Gazebi e gli Stricioni?
 marcs: Le [color=#b30000][b]quote sindacali[/b][/color] di chi si unisce. Più ne convinciamo, più possiamo organizzarci. Ogni lavoratore che convinciamo è uno in più con noi.
 
 @ ufficio_direzione: Ufficio direzione della Sede Cittadina
