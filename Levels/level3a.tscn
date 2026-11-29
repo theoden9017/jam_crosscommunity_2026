@@ -51,11 +51,11 @@ shadow_enabled = true
 [node name="InputController" type="Node" parent="." unique_id=1758953475 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_f2qaa")
 camera = NodePath("../Camera3D")
-pan_limit_bottom = Vector2(5, 0)
-pan_limit_top = Vector2(25, 0)
+pan_limit_bottom = Vector2(-10, -100)
+pan_limit_top = Vector2(42, -8)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1187851555]
-transform = Transform3D(0.99999994, 0, 0, 0, 0.6427876, 0.76604444, 0, -0.7660444, 0.64278764, 14.374546, 12.5, 5.260235)
+transform = Transform3D(0.99991435, -0.010349604, 0.0080135465, 0, 0.61221856, 0.7906886, -0.013089356, -0.79062086, 0.6121661, 14.374549, 12.500023, -7.35503)
 fov = 88.0
 
 [node name="Ground" type="Node3D" parent="." unique_id=1890430960]
