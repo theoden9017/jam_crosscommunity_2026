@@ -193,9 +193,9 @@ lose_dialogue = "res://Dialogue/level1/lose.txt"
 [node name="InputController" type="Node" parent="." unique_id=1673638727 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_jjjjw")
 camera = NodePath("../Camera3D")
-pan_sensitivity = 0.02
-pan_limit_bottom = Vector2(-50, 12)
-pan_limit_top = Vector2(5, 18)
+pan_sensitivity = 0.03
+pan_limit_bottom = Vector2(-47, 12)
+pan_limit_top = Vector2(0, 20)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1737000343]
 transform = Transform3D(0.9961947, -0.07924514, 0.03628126, 0, 0.41628084, 0.9092361, -0.08715574, -0.9057762, 0.41469678, 0, 12.5, 11)
@@ -380,58 +380,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -43.525097, 0, 29.994053)
 mesh = SubResource("QuadMesh_22lxn")
 skeleton = NodePath("../..")
 
-[node name="MeshInstance3D48" type="MeshInstance3D" parent="Ground" unique_id=2069438222]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.02387, 0, 22.958672)
-mesh = SubResource("QuadMesh_hgb7i")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D49" type="MeshInstance3D" parent="Ground" unique_id=2014785000]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.01908, 0, 22.958672)
-mesh = SubResource("QuadMesh_hgb7i")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D50" type="MeshInstance3D" parent="Ground" unique_id=1547958618]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.02387, 0, 3.0017529)
-mesh = SubResource("QuadMesh_hgb7i")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D51" type="MeshInstance3D" parent="Ground" unique_id=1689517361]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100.01908, 0, 3.0017529)
-mesh = SubResource("QuadMesh_hgb7i")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D52" type="MeshInstance3D" parent="Ground" unique_id=322281639]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.993866, 0, -6.95)
-mesh = SubResource("QuadMesh_hgb7i")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D53" type="MeshInstance3D" parent="Ground" unique_id=1818387496]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -99.98886, 0, -6.95)
-mesh = SubResource("QuadMesh_hgb7i")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D54" type="MeshInstance3D" parent="Ground" unique_id=179470028]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89.993866, 0, -16.930065)
-mesh = SubResource("QuadMesh_hgb7i")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D55" type="MeshInstance3D" parent="Ground" unique_id=983203106]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -99.98886, 0, -16.930065)
-mesh = SubResource("QuadMesh_hgb7i")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D56" type="MeshInstance3D" parent="Ground" unique_id=1439412619]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.95271, 0, 3.0017529)
-mesh = SubResource("QuadMesh_hgb7i")
-skeleton = NodePath("../..")
-
-[node name="MeshInstance3D57" type="MeshInstance3D" parent="Ground" unique_id=1287509960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.92249, 0, -6.95)
-mesh = SubResource("QuadMesh_hgb7i")
-skeleton = NodePath("../..")
-
 [node name="MeshInstance3D58" type="MeshInstance3D" parent="Ground" unique_id=1784374548]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -109.92249, 0, -16.930065)
+transform = Transform3D(17.416359, 0, 0, 0, 1.1147814, 0, 0, 0, 17.850325, -27.751274, -0.1, 4.0584736)
 mesh = SubResource("QuadMesh_hgb7i")
 skeleton = NodePath("../..")
 
