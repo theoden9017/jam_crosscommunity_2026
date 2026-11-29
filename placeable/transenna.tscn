@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cclnfue454ipg"]
+
+[ext_resource type="PackedScene" uid="uid://c5aatmindlbsa" path="res://Assets/Mesh/Edifici/Transenna.fbx" id="1_oi3nq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xfwl5"]
+size = Vector3(1.5185547, 1, 0.4658203)
+
+[node name="transenna" type="Node3D" unique_id=437267418 groups=["blocks"]]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=805268489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.021331787, 0, 0)
+shape = SubResource("BoxShape3D_xfwl5")
+
+[node name="Transenna" parent="." unique_id=1571403823 instance=ExtResource("1_oi3nq")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.49202198, 0)

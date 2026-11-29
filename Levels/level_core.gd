@@ -83,6 +83,7 @@ func _ready() -> void:
 	hud.volantinatore_selected.connect(func(): block_placing.begin_placement("VOLANTINATORE"))
 	hud.stricioni_selected.connect(func(): block_placing.begin_placement("STRISCIONE"))
 	hud.gazebo_selected.connect(func(): block_placing.begin_placement("GAZEBO"))
+	hud.transenna_selected.connect(func(): block_placing.begin_placement("TRANSENNA"))
 
 	# Flow field: le Parti degli altri giorni sono già state eliminate.
 	_flow_debug_root = Node3D.new()

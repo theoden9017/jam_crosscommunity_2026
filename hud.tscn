@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://joo333cd6t2l" path="res://hud.gd" id="1_37p78"]
 [ext_resource type="PackedScene" uid="uid://caodoq45s2gau" path="res://market_widget/MarketWidget.tscn" id="2_64ctp"]
+[ext_resource type="Texture2D" uid="uid://dlrc7w4fhkiov" path="res://Assets/Picture/Icone/megaphone.png" id="2_rftc2"]
+[ext_resource type="Texture2D" uid="uid://can1a23t1fdo1" path="res://Assets/Picture/Icone/flyer.png" id="3_61f8s"]
+[ext_resource type="Texture2D" uid="uid://dlpeh8klomofs" path="res://Assets/Picture/Icone/gazebo.png" id="4_g10ll"]
+[ext_resource type="Texture2D" uid="uid://dwlml8p6o7k1q" path="res://Assets/Picture/Icone/barrier32.png" id="5_gpiub"]
+[ext_resource type="Texture2D" uid="uid://up1h4xq4ylh2" path="res://Assets/Picture/Icone/folded-ribbon.png" id="6_amv7k"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sq4i"]
 bg_color = Color(0, 0, 0, 1)
@@ -150,53 +155,61 @@ grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_640wx")
 
 [node name="Strillone" type="Button" parent="BottomPanel2" unique_id=145469946]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 0
-offset_left = 477.0
-offset_top = 25.0
-offset_right = 677.0
-offset_bottom = 81.0
+offset_left = 35.0
+offset_top = 20.0
+offset_right = 285.0
+offset_bottom = 92.0
 theme_override_font_sizes/font_size = 21
 text = "Strillone
 "
+icon = ExtResource("2_rftc2")
 
 [node name="Volantinatore" type="Button" parent="BottomPanel2" unique_id=1831330704]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 0
-offset_left = 681.0
-offset_top = 25.0
-offset_right = 881.0
-offset_bottom = 81.0
+offset_left = 318.0
+offset_top = 20.0
+offset_right = 568.0
+offset_bottom = 92.0
 theme_override_font_sizes/font_size = 21
 text = "Volantinatore"
-
-[node name="Label" type="Label" parent="BottomPanel2" unique_id=924537347]
-custom_minimum_size = Vector2(150, 0)
-layout_mode = 0
-offset_left = 885.0
-offset_top = 41.0
-offset_right = 1035.0
-offset_bottom = 64.0
+icon = ExtResource("3_61f8s")
 
 [node name="Gazebo" type="Button" parent="BottomPanel2" unique_id=1747166189]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 0
-offset_left = 1039.0
-offset_top = 25.0
-offset_right = 1239.0
-offset_bottom = 81.0
+offset_left = 605.0
+offset_top = 20.0
+offset_right = 855.0
+offset_bottom = 92.0
 theme_override_font_sizes/font_size = 21
 text = "Gazebo"
+icon = ExtResource("4_g10ll")
+
+[node name="Transenna" type="Button" parent="BottomPanel2" unique_id=1247037617]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 0
+offset_left = 1333.0
+offset_top = 20.0
+offset_right = 1583.0
+offset_bottom = 92.0
+theme_override_font_sizes/font_size = 21
+text = "Transenna
+"
+icon = ExtResource("5_gpiub")
 
 [node name="Striscioni" type="Button" parent="BottomPanel2" unique_id=1944587850]
-custom_minimum_size = Vector2(200, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 0
-offset_left = 1243.0
-offset_top = 25.0
-offset_right = 1443.0
-offset_bottom = 81.0
+offset_left = 1631.0
+offset_top = 20.0
+offset_right = 1881.0
+offset_bottom = 92.0
 theme_override_font_sizes/font_size = 21
 text = "Striscione"
+icon = ExtResource("6_amv7k")
 
 [node name="MarketWidget" parent="." unique_id=693103681 instance=ExtResource("2_64ctp")]
 visible = false
@@ -233,5 +246,6 @@ vertical_alignment = 1
 [connection signal="pressed" from="BottomPanel2/Strillone" to="." method="_on_strillone_pressed"]
 [connection signal="pressed" from="BottomPanel2/Volantinatore" to="." method="_on_volantinatore_pressed"]
 [connection signal="pressed" from="BottomPanel2/Gazebo" to="." method="_on_gazebo_pressed"]
+[connection signal="pressed" from="BottomPanel2/Transenna" to="." method="_on_transenna_pressed"]
 [connection signal="pressed" from="BottomPanel2/Striscioni" to="." method="_on_striscioni_pressed"]
 [connection signal="closed" from="MarketWidget" to="." method="_on_market_widget_closed"]
