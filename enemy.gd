@@ -26,6 +26,16 @@ signal arrived(enemy: Node, stats: EnemyStats)
 ## Euro persi dall'azienda al secondo finché non è al lavoro. Usata solo se `stats` è vuoto.
 @export var productivity_per_second: float = 100.0
 
+#SOUNDS
+@export var damage_sfx_pool: Array[AudioStream] = []
+@export var damage_sfx_cooldown: float = 0.08
+@export var damage_pitch_jitter: float = 0.08
+@export var sfx_bus_name: String = "SFX"
+@onready var _damage_sfx_player: AudioStreamPlayer3D = get_node_or_null("DamageSfxPlayer3D")
+var _last_damage_sfx_index: int = -1
+var _damage_sfx_timer: float = 0.0
+#--------
+
 var current_health: float
 # Rallentamenti attivi: id della sorgente -> frazione (0.25 = -25%).
 # Non si sommano: vale il più forte.
@@ -68,6 +78,12 @@ func _ready() -> void:
 	var random_offset = randf_range(0.0, 1.1)
 	anim_player.seek(random_offset, true)
 	_update_health_bar()
+	
+	if _damage_sfx_player == null:
+		_damage_sfx_player = AudioStreamPlayer3D.new()
+		_damage_sfx_player.name = "DamageSfxPlayer3D"
+		add_child(_damage_sfx_player)
+	_damage_sfx_player.bus = sfx_bus_name
 
 
 # Consente al MatchController di attivare la visualizzazione sugli enemy generati.
@@ -110,10 +126,26 @@ func take_damage(amount: float) -> void:
 	if amount <= 0.0 or current_health <= 0.0:
 		return
 	current_health = maxf(0.0, current_health - amount)
+	_play_damage_sound()
 	_update_health_bar()
 	if current_health <= 0.0:
 		_die()
 
+func _play_damage_sound() -> void:
+	if damage_sfx_pool.is_empty() or _damage_sfx_player == null:
+		return
+	if _damage_sfx_timer > 0.0:
+		return
+
+	var next_index := randi() % damage_sfx_pool.size()
+	if damage_sfx_pool.size() > 1 and next_index == _last_damage_sfx_index:
+		next_index = (next_index + 1) % damage_sfx_pool.size()
+
+	_last_damage_sfx_index = next_index
+	_damage_sfx_player.stream = damage_sfx_pool[next_index]
+	_damage_sfx_player.pitch_scale = randf_range(1.0 - damage_pitch_jitter, 1.0 + damage_pitch_jitter)
+	_damage_sfx_player.play()
+	_damage_sfx_timer = damage_sfx_cooldown
 
 # Il lavoratore è convinto: versa la quota sindacale ed esce di scena.
 func _die() -> void:
@@ -215,6 +247,10 @@ func _physics_process(delta: float) -> void:
 		arrived.emit(self, stats)
 		queue_free()
 		return
+	
+	#cooldown timer per sfx
+	if _damage_sfx_timer > 0.0:
+		_damage_sfx_timer = maxf(0.0, _damage_sfx_timer - delta)
 
 	# Se il campo non è disponibile, rallenta dolcemente fino a fermarsi.
 	if not is_instance_valid(_flow_field):
