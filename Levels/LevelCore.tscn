@@ -19,7 +19,6 @@ enemy_scene = ExtResource("3_enemy")
 [node name="BlockPlacing" type="Node" parent="." unique_id=2040781680]
 script = ExtResource("4_place")
 hover_radius = null
-sell_hold_time = null
 sell_refund_ratio = null
 
 [node name="Workday" type="Node" parent="." unique_id=687273743]
@@ -31,3 +30,5 @@ mouse_filter = 2
 [node name="PauseMenu" parent="." unique_id=1796538095 instance=ExtResource("7_pause")]
 
 [node name="DialogueBox" parent="." unique_id=935931320 instance=ExtResource("8_dialogue")]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=886853946]

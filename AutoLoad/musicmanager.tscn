@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b571o6hf3hwyy"]
+
+[ext_resource type="Script" uid="uid://bmjsp0g5kms6x" path="res://AutoLoad/music_manager.gd" id="1_gss4y"]
+[ext_resource type="AudioStream" uid="uid://bj5wmrp6dd4lp" path="res://Assets/Sounds/Musiche/atlasaudio-indie-rock-606263.mp3" id="2_qv6wh"]
+[ext_resource type="AudioStream" uid="uid://d3ouxo8f3pbo7" path="res://Assets/Sounds/Musiche/jonasblakewood-rock-strings-619937.mp3" id="3_aq7jm"]
+[ext_resource type="AudioStream" uid="uid://bllkjlajnxla2" path="res://Assets/Sounds/Musiche/kulakovka-upbeat-energetic-rock-614902.mp3" id="4_7j1h0"]
+[ext_resource type="AudioStream" uid="uid://1obosldnq4sn" path="res://Assets/Sounds/Musiche/octosound-garage-rock-563899.mp3" id="5_x3r2p"]
+[ext_resource type="AudioStream" uid="uid://bvu2tajkpgaqe" path="res://Assets/Sounds/Musiche/studiokolomna-motor-sport-632661.mp3" id="6_x214w"]
+[ext_resource type="AudioStream" uid="uid://fprp68ol3bx8" path="res://Assets/Sounds/Musiche/vjgalaxy-garage-indie-rock-background-music-570902.mp3" id="7_xs4ya"]
+[ext_resource type="AudioStream" uid="uid://coq2s5qxlhdi5" path="res://Assets/Sounds/Cori/Protesta.mp3" id="8_7j1h0"]
+[ext_resource type="AudioStream" uid="uid://dimnv8b0612ic" path="res://Assets/Sounds/Cori/Sciopero.mp3" id="9_x3r2p"]
+
+[node name="Control" type="Control" unique_id=1500015519]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gss4y")
+tracks = Array[AudioStream]([ExtResource("2_qv6wh"), ExtResource("3_aq7jm"), ExtResource("4_7j1h0"), ExtResource("5_x3r2p"), ExtResource("6_x214w"), ExtResource("7_xs4ya")])
+ambience_pool = Array[AudioStream]([ExtResource("8_7j1h0"), ExtResource("9_x3r2p")])
