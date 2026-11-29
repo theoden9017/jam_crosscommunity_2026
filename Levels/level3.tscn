@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://borneycfecxwi"]
 
+[ext_resource type="Script" uid="uid://d2mwenvcjjfq3" path="res://Levels/strike_day.gd" id="strike_day_script"]
 [ext_resource type="Script" uid="uid://b6tppg1fveuwk" path="res://Structure/input_controller.gd" id="1_f2qaa"]
 [ext_resource type="Texture2D" uid="uid://bjb5j86e0c37g" path="res://Assets/Picture/HDR/green_point_park_4k.hdr" id="1_rh8u4"]
 [ext_resource type="Texture2D" uid="uid://djgbxf6awj8q0" path="res://Assets/Mesh/Edifici/textures/TrimGroundPixel.png" id="2_pit0x"]
@@ -2342,6 +2343,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.06925, 0, -129.22678)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.266617, 0, -129.22678)
 
 [node name="Parte1" type="Node3D" parent="." unique_id=1912889925]
+script = ExtResource("strike_day_script")
+intro_dialogue = "res://Dialogue/level3/day1_intro.txt"
 
 [node name="CancelloFrontA" parent="Parte1" unique_id=794626503 instance=ExtResource("4_715nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.034126, -4.7683716e-07, -10.886314)
@@ -2401,6 +2404,8 @@ shape = SubResource("BoxShape3D_mltr5")
 debug_color = Color(0.6322232, 0.7820726, 0, 0.41960785)
 
 [node name="Parte2" type="Node3D" parent="." unique_id=244089992]
+script = ExtResource("strike_day_script")
+intro_dialogue = "res://Dialogue/level3/day2_intro.txt"
 
 [node name="CancelloFrontC" parent="Parte2" unique_id=852954621 instance=ExtResource("4_715nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.70848, -4.7683716e-07, -10.886314)
@@ -2446,6 +2451,8 @@ shape = SubResource("BoxShape3D_mltr5")
 debug_color = Color(0.6322232, 0.7820726, 0, 0.41960785)
 
 [node name="Parte3" type="Node3D" parent="." unique_id=276748658]
+script = ExtResource("strike_day_script")
+intro_dialogue = "res://Dialogue/level3/day3_intro.txt"
 
 [node name="CancelloFrontA2" parent="Parte3" unique_id=1099818720 instance=ExtResource("4_715nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.034126, -4.7683716e-07, -10.886314)

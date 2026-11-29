@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://d04wr4osaln8h"]
 
+[ext_resource type="Script" uid="uid://d2mwenvcjjfq3" path="res://Levels/strike_day.gd" id="strike_day_script"]
 [ext_resource type="Texture2D" uid="uid://djgbxf6awj8q0" path="res://Assets/Mesh/Edifici/textures/TrimGroundPixel.png" id="1_gf2qj"]
 [ext_resource type="Script" uid="uid://b6tppg1fveuwk" path="res://Structure/input_controller.gd" id="2_qiy8d"]
 [ext_resource type="PackedScene" uid="uid://hvssy8m7f4vj" path="res://Assets/Mesh/Edifici/Fabbrica.fbx" id="3_4lt66"]
@@ -1526,6 +1527,8 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 59.1
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 75.02286, 0, -4.6668777)
 
 [node name="Parte1" type="Node3D" parent="." unique_id=866202481]
+script = ExtResource("strike_day_script")
+intro_dialogue = "res://Dialogue/level2/day1_intro.txt"
 
 [node name="Rimorchio5" parent="Parte1" unique_id=197920301 instance=ExtResource("5_bom5k")]
 transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, -11.653, 0, 22)
@@ -1534,6 +1537,8 @@ transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 44.83712, 0, 24.81)
 
 [node name="Parte2" type="Node3D" parent="." unique_id=678546035]
+script = ExtResource("strike_day_script")
+intro_dialogue = "res://Dialogue/level2/day2_intro.txt"
 visible = false
 
 [node name="Rimorchio2" parent="Parte2" unique_id=1650499303 instance=ExtResource("5_bom5k")]
@@ -1551,6 +1556,8 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 42.343
 shape = SubResource("BoxShape3D_u5i6r")
 
 [node name="Parte3" type="Node3D" parent="." unique_id=1573107612]
+script = ExtResource("strike_day_script")
+intro_dialogue = "res://Dialogue/level2/day3_intro.txt"
 visible = false
 
 [node name="Rimorchio6" parent="Parte3" unique_id=150558139 instance=ExtResource("5_bom5k")]

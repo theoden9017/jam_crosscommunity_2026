@@ -221,7 +221,7 @@ func _on_day_ended(total_loss: float, won: bool) -> void:
 	var loss_text: String = hud.format_euro(total_loss)
 	if not won:
 		await _play_dialogue(lose_dialogue)
-		hud.show_result("Fine turno: obiettivo mancato (%s €)" % loss_text, "Riprova")
+		hud.show_result("Fine turno: obiettivo mancato (%sK €)" % roundf(total_loss/1000), "Riprova")
 		await hud.result_confirmed
 		GameController.retry_day()
 	elif not GameController.is_last_day():
