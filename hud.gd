@@ -50,8 +50,6 @@ func bind_workday(workday: Workday) -> void:
 	market_widget.setup(workday.company_capital, workday.loss_target, workday.get_sample_count())
 	workday.loss_changed.connect(_on_loss_changed)
 	workday.company_value_sampled.connect(market_widget.update_money)
-	workday.day_won.connect(_on_day_won)
-	workday.day_lost.connect(_on_day_lost)
 	_on_loss_changed(workday.total_loss, workday.loss_target)
 
 
@@ -70,14 +68,12 @@ func set_time_speed(speed: float) -> void:
 		_on_loss_changed(_workday.total_loss, _workday.loss_target)
 
 
-func _on_day_won(total_loss: float) -> void:
-	day_result.text = "Sciopero riuscito! L'azienda ha perso %s €" % _format_euro(total_loss)
-	day_result.visible = true
-	panel_result.visible = true
-
-
-func _on_day_lost(total_loss: float) -> void:
-	day_result.text = "Fine turno: obiettivo mancato (%s €)" % _format_euro(total_loss)
+## Mostra il pannello del risultato. Lo chiama il livello, dopo l'eventuale dialogo di fine.
+func show_day_result(won: bool, total_loss: float) -> void:
+	if won:
+		day_result.text = "Sciopero riuscito! L'azienda ha perso %s €" % _format_euro(total_loss)
+	else:
+		day_result.text = "Fine turno: obiettivo mancato (%s €)" % _format_euro(total_loss)
 	day_result.visible = true
 	panel_result.visible = true
 

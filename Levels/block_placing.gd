@@ -230,6 +230,12 @@ func _confirm_placement() -> void:
 
 
 # Annulla la modalità costruzione con il tasto destro.
+## Annulla il piazzamento in corso, se c'è (es. quando parte un dialogo).
+func cancel_placement() -> void:
+	if is_instance_valid(_ghost):
+		_cancel_placement()
+
+
 func _cancel_placement() -> void:
 	_ghost.queue_free()
 	_ghost = null

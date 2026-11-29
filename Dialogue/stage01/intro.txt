@@ -1,0 +1,18 @@
+# Stage 01 - prima dell'inizio della giornata
+
+@ sede_sindacato: Sede del sindacato, ore 6:30
+delegato: Ci siamo, Marco. Oggi si sciopera!
+marcs: Sciopero? Ma metà dei colleghi sta già andando a timbrare...
+delegato: Appunto. Li fermiamo prima del cancello: [b]volantini, striscioni, megafono[/b]. Ognuno che convinciamo è uno in più con noi.
+marcs: E chi li paga i volantini?
+delegato: Le [color=#ffd24a]quote sindacali[/color] di chi si unisce. Più ne convinciamo, più possiamo organizzarci.
+
+@ ufficio_direzione: Ufficio della direzione, ore 6:45
+vicedirettore: Direttore, il sindacato ha annunciato lo sciopero per oggi.
+direttore: Sciocchezze. Nessuno rinuncia a una giornata di paga.
+vicedirettore: E se invece si fermassero in tanti?
+direttore: Allora vedremo quanto ci costa. [b]Ma non succederà.[/b]
+
+@ cancello_esterno: Cancello esterno, ore 6:50
+marcs: Allora, qual è l'obiettivo?
+delegato: Far perdere all'azienda abbastanza profitti [b]entro le 17:00[/b]. Allora sì che ci ascolteranno. [wave]Forza, si comincia![/wave]

@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://cqj7i53wq3pbt"]
+
+[ext_resource type="Script" uid="uid://c0yba4e8aburs" path="res://Dialogue/dialogue_character.gd" id="1_char"]
+[ext_resource type="Texture2D" uid="uid://nw1jjsvvr7a3" path="res://Assets/Picture/marcs.png" id="1_evew4"]
+
+[resource]
+script = ExtResource("1_char")
+id = "marcs"
+display_name = "Marcs"
+portrait = ExtResource("1_evew4")
+name_color = Color(0.7882353, 0, 0.039215688, 1)
+on_right = true

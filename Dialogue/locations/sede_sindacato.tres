@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLocation" format=3 uid="uid://b5u58c86uetas"]
+
+[ext_resource type="Texture2D" uid="uid://bvr6kophb2xdn" path="res://Dialogue/backgrounds/outside.png" id="1_fslsu"]
+[ext_resource type="Script" uid="uid://dfaf6806wyqxf" path="res://Dialogue/dialogue_location.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = "sede_sindacato"
+display_name = "Sede del sindacato"
+background = ExtResource("1_fslsu")

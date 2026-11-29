@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="DialogueCast" format=3 uid="uid://2m0r1jmnsbet"]
+
+[ext_resource type="Script" uid="uid://q1lrgqyegilq" path="res://Dialogue/dialogue_cast.gd" id="1_cast"]
+[ext_resource type="Script" uid="uid://c0yba4e8aburs" path="res://Dialogue/dialogue_character.gd" id="2_char"]
+[ext_resource type="Resource" uid="uid://cqj7i53wq3pbt" path="res://Dialogue/characters/marcs.tres" id="2_n8lsc"]
+[ext_resource type="Resource" uid="uid://de5oq2f3x4gg7" path="res://Dialogue/characters/delegato.tres" id="3_jwda2"]
+[ext_resource type="Script" uid="uid://dfaf6806wyqxf" path="res://Dialogue/dialogue_location.gd" id="3_loc"]
+[ext_resource type="Resource" uid="uid://bcul73w5axxrl" path="res://Dialogue/characters/vicedirettore.tres" id="4_qo2my"]
+[ext_resource type="Resource" uid="uid://wxflu24cfa4u" path="res://Dialogue/characters/direttore.tres" id="6_direttore"]
+[ext_resource type="Resource" uid="uid://b5u58c86uetas" path="res://Dialogue/locations/sede_sindacato.tres" id="8_sede"]
+[ext_resource type="Resource" uid="uid://di12sfeimdh3u" path="res://Dialogue/locations/cancello_esterno.tres" id="9_rjuqs"]
+[ext_resource type="Resource" uid="uid://duh2143uo2chb" path="res://Dialogue/locations/ufficio_direzione.tres" id="9_ufficio"]
+
+[resource]
+script = ExtResource("1_cast")
+characters = Array[ExtResource("2_char")]([ExtResource("2_n8lsc"), ExtResource("3_jwda2"), ExtResource("4_qo2my"), ExtResource("6_direttore")])
+locations = Array[ExtResource("3_loc")]([ExtResource("8_sede"), ExtResource("9_ufficio"), ExtResource("9_rjuqs")])
