@@ -18,9 +18,6 @@ enemy_scene = ExtResource("3_enemy")
 
 [node name="BlockPlacing" type="Node" parent="." unique_id=2040781680]
 script = ExtResource("4_place")
-hover_radius = null
-sell_hold_time = null
-sell_refund_ratio = null
 
 [node name="Workday" type="Node" parent="." unique_id=687273743]
 script = ExtResource("5_work")

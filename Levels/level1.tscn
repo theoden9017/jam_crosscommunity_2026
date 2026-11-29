@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dwe0hulyv4pwn"]
 
+[ext_resource type="Script" uid="uid://d2mwenvcjjfq3" path="res://Levels/strike_day.gd" id="strike_day_script"]
 [ext_resource type="PackedScene" uid="uid://yq8ewaxclqmg" path="res://Levels/LevelCore.tscn" id="1_eaymk"]
 [ext_resource type="Script" uid="uid://b6tppg1fveuwk" path="res://Structure/input_controller.gd" id="1_jjjjw"]
 [ext_resource type="Resource" uid="uid://cu1a3ygcc8rio" path="res://Enemies/waves_stage01.tres" id="2_8n8es"]
@@ -919,6 +920,8 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -28.
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -31.654018, 0, 18.976278)
 
 [node name="Parte1" type="Node3D" parent="." unique_id=1202061470]
+script = ExtResource("strike_day_script")
+intro_dialogue = "res://Dialogue/level1/day1_intro.txt"
 
 [node name="CancelloDxC" parent="Parte1" unique_id=1168000480 instance=ExtResource("13_cabs4")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -38.620274, 0, 20.412325)
@@ -928,6 +931,8 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -37.13
 shape = SubResource("BoxShape3D_eaymk")
 
 [node name="Parte2" type="Node3D" parent="." unique_id=2056748203]
+script = ExtResource("strike_day_script")
+intro_dialogue = "res://Dialogue/level1/day2_intro.txt"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.38889, -0.03557968, 20.469788)
 
 [node name="CancelloDxA" parent="Parte2" unique_id=1910053568 instance=ExtResource("13_cabs4")]
