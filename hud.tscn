@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://joo333cd6t2l" path="res://hud.gd" id="1_37p78"]
 [ext_resource type="PackedScene" uid="uid://caodoq45s2gau" path="res://market_widget/MarketWidget.tscn" id="2_64ctp"]
+[ext_resource type="AudioStream" uid="uid://c1po5lc3fg6qo" path="res://Assets/Sounds/Cori/Buuuu.mp3" id="2_g10ll"]
 [ext_resource type="Texture2D" uid="uid://dlrc7w4fhkiov" path="res://Assets/Picture/Icone/megaphone.png" id="2_rftc2"]
 [ext_resource type="Texture2D" uid="uid://can1a23t1fdo1" path="res://Assets/Picture/Icone/flyer.png" id="3_61f8s"]
+[ext_resource type="AudioStream" uid="uid://bye5f81caajua" path="res://Assets/Sounds/Cori/Vittoria.mp3" id="3_gpiub"]
 [ext_resource type="Texture2D" uid="uid://dlpeh8klomofs" path="res://Assets/Picture/Icone/gazebo.png" id="4_g10ll"]
 [ext_resource type="Texture2D" uid="uid://dwlml8p6o7k1q" path="res://Assets/Picture/Icone/barrier32.png" id="5_gpiub"]
 [ext_resource type="Texture2D" uid="uid://up1h4xq4ylh2" path="res://Assets/Picture/Icone/folded-ribbon.png" id="6_amv7k"]
@@ -22,6 +24,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_37p78")
+victory_sound = ExtResource("3_gpiub")
+defeat_sound = ExtResource("2_g10ll")
 
 [node name="TopPanel" type="Panel" parent="." unique_id=2052896296]
 layout_mode = 0
@@ -240,6 +244,9 @@ grow_horizontal = 2
 grow_vertical = 2
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ResultSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=2098072339]
+process_mode = 3
 
 [connection signal="pressed" from="TopPanel/IndexButton" to="." method="_on_index_button_pressed"]
 [connection signal="pressed" from="TopPanel/SpeedButton" to="." method="_on_speed_button_pressed"]

@@ -24,6 +24,13 @@ const PLAYER_SPEEDS: Array[float] = [1.0, 2.0, 3.0]
 @onready var day_result: Label = $TempPanel/dayResult
 @onready var speed_button: Button = $TopPanel/SpeedButton
 
+#SOUND 
+@export var victory_sound: AudioStream
+@export var defeat_sound: AudioStream
+@export var sfx_bus_name: String = "SFX"
+@onready var _sfx_player: AudioStreamPlayer = get_node_or_null("ResultSfxPlayer")
+#-----
+
 # Pulsante dell'HUD per ogni elemento piazzabile (chiavi = nomi in BlockPlacing.OBJECTS).
 @onready var _build_buttons := {
 	"STRILLONE": $BottomPanel2/Strillone,
@@ -45,6 +52,12 @@ var _total_waves := -1
 
 
 func _ready() -> void:
+	if _sfx_player == null:
+		_sfx_player = AudioStreamPlayer.new()
+		_sfx_player.name = "ResultSfxPlayer"
+		add_child(_sfx_player)
+	_sfx_player.bus = sfx_bus_name
+	_sfx_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	GameController.union_funds_changed.connect(_on_union_funds_changed)
 	_on_union_funds_changed(GameController.UnionFunds)
 
@@ -103,10 +116,22 @@ func show_day_result(won: bool, total_loss: float) -> void:
 	day_result.visible = true
 	panel_result.visible = true
 
+func _play_result_sound(stream: AudioStream) -> void:
+	print("Result SFX: ", stream, " | bus: ", _sfx_player.bus)
+	if stream == null or _sfx_player == null:
+		return
+	_sfx_player.stream = stream
+	_sfx_player.pitch_scale = 1.0
+	_sfx_player.play()
 
 ## Pannello di fine giornata con un pulsante (es. "Giorno successivo", "Riprova").
 ## Quando viene premuto emette result_confirmed.
-func show_result(message: String, button_text: String) -> void:
+func show_result(won: bool, message: String, button_text: String) -> void:
+	if won:
+		_play_result_sound(victory_sound)
+	else:
+		_play_result_sound(defeat_sound)
+
 	day_result.text = message
 	day_result.visible = true
 	panel_result.visible = true
