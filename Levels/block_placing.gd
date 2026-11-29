@@ -1,14 +1,21 @@
 extends Node
 
-# blocking = true se l'elemento piazzato modifica il flow field.
+# Un elemento è stato piazzato o venduto: blocking = true se cambia il flow field.
 signal block_added(blocking: bool)
 # Cambia il numero di elementi piazzati: l'HUD aggiorna i pulsanti.
 signal inventory_changed
 # Gestisce anteprima e conferma del piazzamento degli elementi.
 
 @onready var world: Node3D = get_parent()
-@onready var camera: Camera3D = world.get_node("Camera3D")
-@onready var flow_field_bounds: FlowField3D = $"../FlowFieldBounds"
+@onready var camera: Camera3D = world.get_node_or_null("Camera3D")
+@onready var flow_field_bounds: FlowField3D = get_node_or_null("../FlowFieldBounds")
+
+
+## Usato da LevelCore: mondo, camera e flow field arrivano dalla mappa.
+func setup(p_world: Node3D, p_camera: Camera3D, p_flow_field: FlowField3D) -> void:
+	world = p_world
+	camera = p_camera
+	flow_field_bounds = p_flow_field
 
 const COLOR_VALID := Color(0.2, 0.9, 0.35, 0.42)
 const COLOR_INVALID := Color(1.0, 0.15, 0.12, 0.48)
@@ -25,6 +32,23 @@ var _placed_count := {}
 @export_range(0.2, 3.0, 0.1, "suffix:m") var hover_radius: float = 0.9
 # Unità sotto il mouse, di cui si sta mostrando l'area d'effetto.
 var _hovered: Node3D
+
+@export_group("Vendita")
+## Secondi (reali) di tasto destro tenuto premuto per rimuovere un'unità.
+@export_range(0.5, 15.0, 0.5, "suffix:s") var sell_hold_time: float = 5.0
+## Parte del costo restituita alla vendita (0 = niente, 1 = tutto).
+@export_range(0.0, 1.0, 0.05) var sell_refund_ratio: float = 0.5
+@export_group("")
+
+## Falso durante i dialoghi e a giornata finita: niente selezione né vendita.
+var interaction_enabled := true
+
+# Unità che si sta vendendo (tasto destro premuto) e da quanto.
+var _selling: Node3D
+var _sell_elapsed := 0.0
+var _sell_popup: PanelContainer
+var _sell_label: Label
+var _sell_bar: ProgressBar
 
 
 const OBJECTS = {
@@ -43,23 +67,31 @@ const OBJECTS = {
 		"ghostname": "VolantGhost",
 		"blocking": false,
 		"cost": 60,
-		"max": 4
+		"max": 3
 	},
 	"STRISCIONE": {
 		"label": "Striscione",
 		"scene": preload("res://placeable/stricione.tscn"),
 		"ghostname": "StriscGhost",
 		"blocking": true,
-		"cost": 25,
-		"max": 10
+		"cost": 40,
+		"max": 4
 	},
 	"GAZEBO": {
 		"label": "Gazebo",
 		"scene": preload("res://placeable/gazebo.tscn"),
 		"ghostname": "GazebGhost",
 		"blocking": true,
-		"cost": 80,
+		"cost": 120,
 		"max": 2
+	},
+	"TRANSENNA": {
+		"label": "Transenna",
+		"scene": preload("res://placeable/transenna.tscn"),
+		"ghostname": "TransennabGhost",
+		"blocking": true,
+		"cost": 15,
+		"max": 8
 	}
 }
 
@@ -109,19 +141,26 @@ func begin_placement(obj: String) -> void:
 	_update_ghost_position()
 
 
-func _process(_delta: float) -> void:
+func _ready() -> void:
+	_build_sell_popup()
+
+
+func _process(delta: float) -> void:
 	update_hover(get_viewport().get_mouse_position())
+	_update_selling(delta)
 
 
 ## Mostra l'area d'effetto dell'unità sotto questa posizione dello schermo.
 func update_hover(screen_position: Vector2) -> void:
-	var unit := _find_unit_at(screen_position)
+	var unit: Node3D = null
+	if interaction_enabled and camera:
+		unit = _find_unit_at(screen_position)
 	if unit == _hovered:
 		return
 	if is_instance_valid(_hovered) and _hovered.is_inside_tree() and _hovered.has_meta("range_indicator"):
 		(_hovered.get_meta("range_indicator") as RangeIndicator).set_shown(false)
 	_hovered = unit
-	if unit:
+	if unit and unit.has_meta("range_indicator"):
 		(unit.get_meta("range_indicator") as RangeIndicator).set_shown(true)
 
 
@@ -133,8 +172,9 @@ func _find_unit_at(screen_position: Vector2) -> Node3D:
 	var direction := camera.project_ray_normal(screen_position)
 	var best: Node3D = null
 	var best_distance := hover_radius
+	# Tutte le unità piazzate (anche quelle senza area d'effetto, es. striscioni e gazebo).
 	for unit in get_tree().get_nodes_in_group("placeables"):
-		if not is_instance_valid(unit) or not unit.has_meta("range_indicator"):
+		if not is_instance_valid(unit) or not unit is Node3D:
 			continue
 		for height in [0.0, 0.8, 1.6]:
 			var hit: Variant = Plane(Vector3.UP, unit.global_position.y - 0.5 + height).intersects_ray(origin, direction)
@@ -151,6 +191,7 @@ func _find_unit_at(screen_position: Vector2) -> Node3D:
 # Consuma gli input durante il piazzamento, così non attivano il panning.
 func _input(event: InputEvent) -> void:
 	if not is_instance_valid(_ghost):
+		_handle_sell_input(event)
 		return
 
 	if event is InputEventMouseMotion:
@@ -245,6 +286,8 @@ func add_block(world_position: Vector3, yaw: float) -> Node3D:
 	var blocking: bool = OBJECTS[_obj]["blocking"]
 	var placed: Node3D = OBJECTS[_obj]["scene"].instantiate()
 	placed.add_to_group("placeables")
+	# Tipo dell'elemento, per salvarlo e ricrearlo nella giornata successiva.
+	placed.set_meta("placeable_id", _obj)
 	add_child(placed)
 	if blocking:
 		placed.add_to_group("blocks")
@@ -262,6 +305,158 @@ func add_block(world_position: Vector3, yaw: float) -> Node3D:
 	block_added.emit(blocking)
 	inventory_changed.emit()
 	return placed
+
+
+# ----------------------------------------
+# VENDITA (tasto destro tenuto premuto sull'unità)
+# ----------------------------------------
+
+func _handle_sell_input(event: InputEvent) -> void:
+	if not (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT):
+		return
+	if event.pressed and interaction_enabled and is_instance_valid(_hovered):
+		_selling = _hovered
+		_sell_elapsed = 0.0
+		get_viewport().set_input_as_handled()
+	elif not event.pressed and is_instance_valid(_selling):
+		_stop_selling()
+		get_viewport().set_input_as_handled()
+
+
+func _update_selling(delta: float) -> void:
+	if not is_instance_valid(_selling):
+		_stop_selling()
+	elif _selling != _hovered or not interaction_enabled \
+			or not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+		_stop_selling()
+	if is_instance_valid(_selling):
+		# Tempo reale: la notte accelerata (Engine.time_scale) non accorcia la vendita.
+		_sell_elapsed += delta / Engine.time_scale if Engine.time_scale > 0.0 else delta
+		if _sell_elapsed >= sell_hold_time:
+			_sell(_selling)
+			_stop_selling()
+	_update_sell_popup()
+
+
+func _stop_selling() -> void:
+	_selling = null
+	_sell_elapsed = 0.0
+
+
+func get_sell_refund(obj: String) -> int:
+	if not OBJECTS.has(obj):
+		return 0
+	return int(round(get_cost(obj) * sell_refund_ratio))
+
+
+func _sell(unit: Node3D) -> void:
+	var obj := String(unit.get_meta("placeable_id", ""))
+	var blocking := unit.is_in_group("blocks")
+	if unit == _hovered:
+		_hovered = null
+	# Fuori dai gruppi e dall'albero subito, così il flow field ricostruito non lo vede più.
+	# tree_exited -> _on_placed_removed: l'unità torna disponibile e l'HUD si aggiorna.
+	unit.remove_from_group("blocks")
+	unit.remove_from_group("placeables")
+	unit.get_parent().remove_child(unit)
+	unit.queue_free()
+	GameController.add_union_funds(get_sell_refund(obj))
+	block_added.emit(blocking)
+
+
+func _build_sell_popup() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "SellPopupLayer"
+	layer.layer = 5
+	add_child(layer)
+	_sell_popup = PanelContainer.new()
+	_sell_popup.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sell_popup.visible = false
+	layer.add_child(_sell_popup)
+	var box := VBoxContainer.new()
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sell_popup.add_child(box)
+	_sell_label = Label.new()
+	_sell_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_sell_label.add_theme_font_size_override("font_size", 16)
+	box.add_child(_sell_label)
+	_sell_bar = ProgressBar.new()
+	_sell_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sell_bar.max_value = 1.0
+	_sell_bar.step = 0.001
+	_sell_bar.show_percentage = false
+	_sell_bar.custom_minimum_size = Vector2(0, 10)
+	box.add_child(_sell_bar)
+
+
+# Popup sopra l'unità puntata: istruzioni, quote restituite e avanzamento.
+func _update_sell_popup() -> void:
+	var unit: Node3D = _selling if is_instance_valid(_selling) else _hovered
+	if not is_instance_valid(unit) or not interaction_enabled or is_instance_valid(_ghost) or camera == null:
+		_sell_popup.visible = false
+		return
+	var anchor := unit.global_position + Vector3(0, 2.2, 0)
+	if camera.is_position_behind(anchor):
+		_sell_popup.visible = false
+		return
+	_sell_label.text = "Tieni premuto il tasto destro per rimuovere l'unità (+%d quote)" \
+			% get_sell_refund(String(unit.get_meta("placeable_id", "")))
+	_sell_bar.value = clampf(_sell_elapsed / sell_hold_time, 0.0, 1.0) if is_instance_valid(_selling) else 0.0
+	_sell_popup.visible = true
+	_sell_popup.reset_size()
+	_sell_popup.position = camera.unproject_position(anchor) - Vector2(_sell_popup.size.x * 0.5, _sell_popup.size.y)
+
+
+# ----------------------------------------
+# STRUTTURE TRA LE GIORNATE
+# ----------------------------------------
+
+## Strutture presenti ora: [{obj, position, yaw}, ...]. Si salva a fine giornata.
+func snapshot_structures() -> Array:
+	var saved := []
+	for placed in get_children():
+		if placed is Node3D and placed.is_in_group("placeables") and placed.has_meta("placeable_id") \
+				and not placed.is_queued_for_deletion():
+			saved.append({
+				"obj": String(placed.get_meta("placeable_id")),
+				"position": placed.global_position,
+				"yaw": placed.rotation.y,
+			})
+	return saved
+
+
+## Ricrea le strutture salvate, senza scalare fondi. Ognuna viene ricontrollata con le
+## regole del piazzamento (la nuova Parte può aver aggiunto ostacoli o spawn):
+## quelle non più valide non vengono ricreate. Restituisce le quote da rimborsare.
+func restore_structures(saved: Array) -> int:
+	var refund := 0
+	for entry in saved:
+		var obj: String = entry.get("obj", "")
+		if not OBJECTS.has(obj):
+			continue
+		if get_remaining(obj) > 0 and _can_restore(obj, entry["position"], entry["yaw"]):
+			_obj = obj
+			add_block(entry["position"], entry["yaw"])
+		else:
+			refund += get_cost(obj)
+			push_warning("BlockPlacing: %s in %s non è più piazzabile, quote rimborsate." % [obj, entry["position"]])
+	_obj = ""
+	return refund
+
+
+# Prova l'elemento fuori dai gruppi, come il fantasma dell'anteprima.
+func _can_restore(obj: String, world_position: Vector3, yaw: float) -> bool:
+	var probe: Node3D = OBJECTS[obj]["scene"].instantiate()
+	probe.process_mode = Node.PROCESS_MODE_DISABLED
+	world.add_child(probe)
+	probe.remove_from_group("blocks")
+	probe.remove_from_group("placeables")
+	probe.global_position = world_position
+	probe.rotation.y = yaw
+	var valid := flow_field_bounds.can_place_placeable(probe, OBJECTS[obj]["blocking"])
+	world.remove_child(probe)
+	probe.free()
+	return valid
 
 
 func _on_placed_removed(obj: String) -> void:

@@ -14,7 +14,7 @@ enemies = Dictionary[ExtResource("3_8uuuk"), int]({
 ExtResource("4_110vv"): 10,
 ExtResource("5_qlcv3"): 10
 })
-pause_before = 15.0
+pause_before = 4.0
 
 [sub_resource type="Resource" id="Resource_aq6su"]
 script = ExtResource("2_cb544")
