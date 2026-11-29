@@ -4,8 +4,10 @@
 [ext_resource type="Script" uid="uid://joo333cd6t2l" path="res://hud.gd" id="1_37p78"]
 [ext_resource type="StyleBox" uid="uid://bwysysslkdlxk" path="res://Styles/new_style_box_flat.tres" id="2_61f8s"]
 [ext_resource type="PackedScene" uid="uid://caodoq45s2gau" path="res://market_widget/MarketWidget.tscn" id="2_64ctp"]
+[ext_resource type="AudioStream" uid="uid://c1po5lc3fg6qo" path="res://Assets/Sounds/Cori/Buuuu.mp3" id="2_g10ll"]
 [ext_resource type="Texture2D" uid="uid://dlrc7w4fhkiov" path="res://Assets/Picture/Icone/megaphone.png" id="2_rftc2"]
 [ext_resource type="Texture2D" uid="uid://can1a23t1fdo1" path="res://Assets/Picture/Icone/flyer.png" id="3_61f8s"]
+[ext_resource type="AudioStream" uid="uid://bye5f81caajua" path="res://Assets/Sounds/Cori/Vittoria.mp3" id="3_gpiub"]
 [ext_resource type="StyleBox" uid="uid://cyd6tt5jsdskj" path="res://Styles/new_style_box_flat_hover.tres" id="3_g10ll"]
 [ext_resource type="Texture2D" uid="uid://dlpeh8klomofs" path="res://Assets/Picture/Icone/gazebo.png" id="4_g10ll"]
 [ext_resource type="StyleBox" uid="uid://7mhi38bdeof8" path="res://Styles/new_style_box_flat_disabled.tres" id="4_gpiub"]
@@ -39,6 +41,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_37p78")
+victory_sound = ExtResource("3_gpiub")
+defeat_sound = ExtResource("2_g10ll")
 
 [node name="TopPanel" type="Panel" parent="." unique_id=2052896296]
 layout_mode = 0
@@ -321,25 +325,8 @@ theme_override_styles/normal = ExtResource("10_amv7k")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ResultButton" type="Button" parent="TempPanel" unique_id=1187663874]
-visible = false
-custom_minimum_size = Vector2(220, 44)
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -110.0
-offset_top = 10.0
-offset_right = 110.0
-offset_bottom = 54.0
-grow_horizontal = 2
-grow_vertical = 0
-theme_override_font_sizes/font_size = 21
-theme_override_styles/normal = ExtResource("12_4u2vk")
-theme_override_styles/hover = ExtResource("13_4q17s")
-text = "Giorno successivo"
+[node name="ResultSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=2098072339]
+process_mode = 3
 
 [connection signal="pressed" from="TopPanel/IndexButton" to="." method="_on_index_button_pressed"]
 [connection signal="pressed" from="TopPanel/SpeedButton" to="." method="_on_speed_button_pressed"]

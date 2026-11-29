@@ -225,13 +225,13 @@ func _on_day_ended(total_loss: float, won: bool) -> void:
 		await hud.result_confirmed
 		GameController.retry_day()
 	elif not GameController.is_last_day():
-		hud.show_result("Giorno %d di sciopero riuscito! L'azienda ha perso %s €" \
+		hud.show_result(true, "Giorno %d di sciopero riuscito! L'azienda ha perso %s €" \
 				% [GameController.day_index + 1, loss_text], "Giorno successivo")
 		await hud.result_confirmed
 		GameController.complete_day(block_placing.snapshot_structures())
 	else:
 		await _play_dialogue(win_dialogue)
-		hud.show_result("Sciopero vinto! L'azienda ha perso %s €" % loss_text, "Continua")
+		hud.show_result(true, "Sciopero vinto! L'azienda ha perso %s €" % loss_text, "Continua")
 		await hud.result_confirmed
 		GameController.complete_day()
 

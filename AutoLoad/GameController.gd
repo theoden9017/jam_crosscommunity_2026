@@ -185,7 +185,7 @@ func _apply_settings() -> void:
 		
 	_update_volume("Master", _settings["master_volume"])
 	_update_volume("Music", _settings["music_volume"])
-	_update_volume("Effect", _settings["effects_volume"])
+	_update_volume("SFX", _settings["effects_volume"])
 
 func _update_volume(bus_name: String,  linear_value: float):
 	var bus := AudioServer.get_bus_index(bus_name) 

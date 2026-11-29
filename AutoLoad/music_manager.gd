@@ -8,7 +8,7 @@ extends Node
 @export var ambience_bus_name: String = "SFX"
 @export var ambience_min_interval: float = 50.0
 @export var ambience_max_interval: float = 80.0
-@export var ambience_volume_db: float = -8.0
+@export var ambience_volume_db: float = -1.0
 @export var ambience_fade_in: float = 1.0
 
 var _player: AudioStreamPlayer
