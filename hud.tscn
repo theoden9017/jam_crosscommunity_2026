@@ -1,14 +1,13 @@
 [gd_scene format=3 uid="uid://dgyvayripghul"]
 
-[ext_resource type="StyleBox" path="res://Styles/new_style_box_flat_selected.tres" id="selected_style"]
 [ext_resource type="Script" uid="uid://joo333cd6t2l" path="res://hud.gd" id="1_37p78"]
 [ext_resource type="StyleBox" uid="uid://bwysysslkdlxk" path="res://Styles/new_style_box_flat.tres" id="2_61f8s"]
 [ext_resource type="PackedScene" uid="uid://caodoq45s2gau" path="res://market_widget/MarketWidget.tscn" id="2_64ctp"]
 [ext_resource type="AudioStream" uid="uid://c1po5lc3fg6qo" path="res://Assets/Sounds/Cori/Buuuu.mp3" id="2_g10ll"]
 [ext_resource type="Texture2D" uid="uid://dlrc7w4fhkiov" path="res://Assets/Picture/Icone/megaphone.png" id="2_rftc2"]
 [ext_resource type="Texture2D" uid="uid://can1a23t1fdo1" path="res://Assets/Picture/Icone/flyer.png" id="3_61f8s"]
-[ext_resource type="AudioStream" uid="uid://bye5f81caajua" path="res://Assets/Sounds/Cori/Vittoria.mp3" id="3_gpiub"]
 [ext_resource type="StyleBox" uid="uid://cyd6tt5jsdskj" path="res://Styles/new_style_box_flat_hover.tres" id="3_g10ll"]
+[ext_resource type="AudioStream" uid="uid://bye5f81caajua" path="res://Assets/Sounds/Cori/Vittoria.mp3" id="3_gpiub"]
 [ext_resource type="Texture2D" uid="uid://dlpeh8klomofs" path="res://Assets/Picture/Icone/gazebo.png" id="4_g10ll"]
 [ext_resource type="StyleBox" uid="uid://7mhi38bdeof8" path="res://Styles/new_style_box_flat_disabled.tres" id="4_gpiub"]
 [ext_resource type="Texture2D" uid="uid://dwlml8p6o7k1q" path="res://Assets/Picture/Icone/barrier32.png" id="5_gpiub"]
@@ -16,6 +15,7 @@
 [ext_resource type="StyleBox" uid="uid://cofb7equlsxi2" path="res://Styles/simple_flat.tres" id="10_amv7k"]
 [ext_resource type="StyleBox" uid="uid://dbeetrfa80v7x" path="res://Styles/new_style_box_flat_double.tres" id="12_4u2vk"]
 [ext_resource type="StyleBox" uid="uid://sr7cyfpw8272" path="res://Styles/new_style_box_flat_double_hover.tres" id="13_4q17s"]
+[ext_resource type="StyleBox" path="res://Styles/new_style_box_flat_selected.tres" id="selected_style"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sq4i"]
 bg_color = Color(0, 0, 0, 1)
@@ -119,6 +119,8 @@ offset_left = 1637.0
 offset_right = 1887.0
 offset_bottom = 40.0
 theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = ExtResource("2_61f8s")
+theme_override_styles/hover = ExtResource("12_4u2vk")
 text = "Profitti"
 
 [node name="lossLabel" type="Label" parent="TopPanel" unique_id=1587330254]
@@ -186,10 +188,10 @@ offset_right = 285.0
 offset_bottom = 92.0
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = ExtResource("2_61f8s")
-theme_override_styles/hover = ExtResource("3_g10ll")
-theme_override_styles/disabled = ExtResource("4_gpiub")
 theme_override_styles/pressed = ExtResource("selected_style")
+theme_override_styles/hover = ExtResource("3_g10ll")
 theme_override_styles/hover_pressed = ExtResource("selected_style")
+theme_override_styles/disabled = ExtResource("4_gpiub")
 toggle_mode = true
 text = "Strillone
 "
@@ -204,10 +206,10 @@ offset_right = 568.0
 offset_bottom = 92.0
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = ExtResource("2_61f8s")
-theme_override_styles/hover = ExtResource("3_g10ll")
-theme_override_styles/disabled = ExtResource("4_gpiub")
 theme_override_styles/pressed = ExtResource("selected_style")
+theme_override_styles/hover = ExtResource("3_g10ll")
 theme_override_styles/hover_pressed = ExtResource("selected_style")
+theme_override_styles/disabled = ExtResource("4_gpiub")
 toggle_mode = true
 text = "Volantinatore"
 icon = ExtResource("3_61f8s")
@@ -221,10 +223,10 @@ offset_right = 855.0
 offset_bottom = 92.0
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = ExtResource("2_61f8s")
-theme_override_styles/hover = ExtResource("3_g10ll")
-theme_override_styles/disabled = ExtResource("4_gpiub")
 theme_override_styles/pressed = ExtResource("selected_style")
+theme_override_styles/hover = ExtResource("3_g10ll")
 theme_override_styles/hover_pressed = ExtResource("selected_style")
+theme_override_styles/disabled = ExtResource("4_gpiub")
 toggle_mode = true
 text = "Gazebo"
 icon = ExtResource("4_g10ll")
@@ -238,10 +240,10 @@ offset_right = 1583.0
 offset_bottom = 92.0
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = ExtResource("2_61f8s")
-theme_override_styles/hover = ExtResource("3_g10ll")
-theme_override_styles/disabled = ExtResource("4_gpiub")
 theme_override_styles/pressed = ExtResource("selected_style")
+theme_override_styles/hover = ExtResource("3_g10ll")
 theme_override_styles/hover_pressed = ExtResource("selected_style")
+theme_override_styles/disabled = ExtResource("4_gpiub")
 toggle_mode = true
 text = "Transenna
 "
@@ -256,10 +258,10 @@ offset_right = 1881.0
 offset_bottom = 92.0
 theme_override_font_sizes/font_size = 21
 theme_override_styles/normal = ExtResource("2_61f8s")
-theme_override_styles/hover = ExtResource("3_g10ll")
-theme_override_styles/disabled = ExtResource("4_gpiub")
 theme_override_styles/pressed = ExtResource("selected_style")
+theme_override_styles/hover = ExtResource("3_g10ll")
 theme_override_styles/hover_pressed = ExtResource("selected_style")
+theme_override_styles/disabled = ExtResource("4_gpiub")
 toggle_mode = true
 text = "Striscione"
 icon = ExtResource("6_amv7k")
@@ -288,7 +290,7 @@ offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/normal = ExtResource("10_amv7k")
-text = "Ricorda che puoi upgradare le unità per renderle più efficaci!"
+text = "Ricorda che premendo il tasto destro su un unità puoi potenziarla o rimuoverla!"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -325,6 +327,23 @@ theme_override_styles/normal = ExtResource("10_amv7k")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ResultButton" type="Button" parent="TempPanel" unique_id=413059877]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 64.0
+offset_right = 125.0
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = ExtResource("12_4u2vk")
+theme_override_styles/hover = ExtResource("13_4q17s")
+
 [node name="ResultSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=2098072339]
 process_mode = 3
 
@@ -336,4 +355,3 @@ process_mode = 3
 [connection signal="pressed" from="BottomPanel2/Transenna" to="." method="_on_transenna_pressed"]
 [connection signal="pressed" from="BottomPanel2/Striscioni" to="." method="_on_striscioni_pressed"]
 [connection signal="closed" from="MarketWidget" to="." method="_on_market_widget_closed"]
-[connection signal="pressed" from="TempPanel/ResultButton" to="." method="_on_result_button_pressed"]

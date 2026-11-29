@@ -115,8 +115,18 @@ func get_cost(obj: String) -> int:
 	return OBJECTS[obj]["cost"]
 
 
+## Limiti del livello (impostati da LevelCore); se manca un elemento vale "max" di OBJECTS.
+var _max_counts := {}
+
+
+## Imposta il numero massimo piazzabile per elemento (chiavi = nomi in OBJECTS).
+func set_max_counts(max_counts: Dictionary) -> void:
+	_max_counts = max_counts.duplicate()
+	inventory_changed.emit()
+
+
 func get_max_count(obj: String) -> int:
-	return OBJECTS[obj]["max"]
+	return _max_counts.get(obj, OBJECTS[obj]["max"])
 
 
 func get_placed_count(obj: String) -> int:

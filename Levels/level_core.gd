@@ -44,6 +44,16 @@ extends Node3D
 @export_file("*.txt") var lose_dialogue: String
 @export_group("")
 
+@export_group("Unità massime")
+## Numero massimo di elementi piazzabili in questo livello (vale per tutte le sue giornate:
+## le strutture restano tra le Parti, quindi contano anche quelle dei giorni precedenti).
+@export_range(0, 50) var max_strillone: int = 6
+@export_range(0, 50) var max_volantinatore: int = 3
+@export_range(0, 50) var max_gazebo: int = 2
+@export_range(0, 50) var max_transenna: int = 8
+@export_range(0, 50) var max_striscione: int = 4
+@export_group("")
+
 @export_group("Notte")
 ## Velocità del tempo dopo l'ultima ondata, quando il campo è vuoto.
 @export_range(1.0, 100.0, 1.0) var night_time_scale: float = 30.0
@@ -83,6 +93,13 @@ func _ready() -> void:
 	GameController.reset_union_funds()
 
 	block_placing.setup(_level_root, camera, flow_field)
+	block_placing.set_max_counts({
+		"STRILLONE": max_strillone,
+		"VOLANTINATORE": max_volantinatore,
+		"GAZEBO": max_gazebo,
+		"TRANSENNA": max_transenna,
+		"STRISCIONE": max_striscione,
+	})
 	match_controller.setup(_targets, flow_field, _today_wave_table())
 	block_placing.block_added.connect(_on_block_added)
 	hud.strillone_selected.connect(func(): block_placing.begin_placement("STRILLONE"))
