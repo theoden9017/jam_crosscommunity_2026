@@ -1,7 +1,7 @@
 extends Node
 
 @export var tracks: Array[AudioStream] = []
-@export var bus_name: String = "Master"
+@export var bus_name: String = "Music"
 @export var fade_in_duration: float = 0.6
 
 var _player: AudioStreamPlayer
@@ -33,7 +33,9 @@ func _play_random_track() -> void:
 	var next_index := randi() % tracks.size()
 	if tracks.size() > 1 and next_index == _last_index:
 		next_index = (next_index + 1) % tracks.size()
-
+	
+	_player.bus = "Music"
+	_player.pitch_scale = 1.0
 	_last_index = next_index
 	_player.stream = tracks[next_index]
 	_player.volume_db = -24.0 if fade_in_duration > 0.0 else 0.0

@@ -2,6 +2,12 @@
 
 [ext_resource type="Script" uid="uid://3123r6yfci0h" path="res://enemy.gd" id="1_enemy_script"]
 [ext_resource type="Texture2D" uid="uid://dfbrfu7jnx6w2" path="res://Assets/Mesh/Textures/TrimCharacter.png" id="2_4gyqm"]
+[ext_resource type="AudioStream" uid="uid://ckakp2j01hmb4" path="res://Assets/Sounds/Danno/Danno01.mp3" id="2_hb8ge"]
+[ext_resource type="AudioStream" uid="uid://dnve5nh700r4m" path="res://Assets/Sounds/Danno/Danno02.mp3" id="3_e1ltt"]
+[ext_resource type="AudioStream" uid="uid://lsabpbkj6utg" path="res://Assets/Sounds/Danno/Colpo+Danno.mp3" id="4_dxifv"]
+[ext_resource type="AudioStream" uid="uid://7gqj3asar37g" path="res://Assets/Sounds/Versi/Verso1.mp3" id="5_pwjut"]
+[ext_resource type="AudioStream" uid="uid://owqtrxlmnx8y" path="res://Assets/Sounds/Versi/Verso2.mp3" id="6_n0g06"]
+[ext_resource type="AudioStream" uid="uid://p4l77mtcetuq" path="res://Assets/Sounds/Versi/Verso3.mp3" id="7_ar8e5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_7k104"]
 radius = 0.3145752
@@ -759,6 +765,7 @@ move_speed = 2.0
 crowd_variation = 0.5
 crowd_variation_frequency = 1.15
 recovery_duration = 3.0
+damage_sfx_pool = Array[AudioStream]([ExtResource("2_hb8ge"), ExtResource("3_e1ltt"), ExtResource("4_dxifv"), ExtResource("5_pwjut"), ExtResource("6_n0g06"), ExtResource("7_ar8e5")])
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=931793990]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16077614, 0)
@@ -1005,3 +1012,5 @@ skin = SubResource("Skin_qi2p4")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1581969937]
 libraries/ = SubResource("AnimationLibrary_iifgy")
 autoplay = &"walking"
+
+[node name="DamageSfxPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=32497312]
