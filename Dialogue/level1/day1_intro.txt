@@ -7,11 +7,11 @@ delegato: Che si fa? I ragazzi ai cancelli sono già furiosi.
 marcs: Raduna tutti gli iscritti! Oggi si blocca la [i]Sede Cittadina[/i] e nessuno entra finché non pagano il dovuto!
 delegato: Sciopero? Ma metà dei colleghi sta già andando a timbrare...
 marcs: Appunto. Li fermiamo prima del cancello.
-marcs: [color=#b30000][b]Volantini[/b][/color] per convincere i nostri colleghi con un approccio diretto.
-marcs: [color=#b30000][b]Megafoni[/b][/color] per farci sentire da lontano.
-marcs: [color=#b30000][b]Gazebi[/b][/color] per rifocillare e spronare i nosti.
-marcs: [color=#b30000][b]Stricioni[/b][/color] per rallentare il tragitto verso l'ingresso.
-delegato: E chi li paga i volantini, i megafoni e gli stricioni?
+marcs: [outline_size=5][outline_color=#b30000][b]Volantini[/b][/outline_color][/outline_size] che verranno sparsi ad area per rallentare l'avanzata dei nostri colleghi che si fermeranno a leggere.
+marcs: [outline_size=5][outline_color=#b30000][b]Megafoni[/b][/outline_color][/outline_size] per convincere i lavoratori a sposare la nostra causa e smettere di avanzare.
+marcs: [outline_size=5][outline_color=#b30000][b]Gazebi[/b][/outline_color][/outline_size] per rifocillare e spronare i nostri, potenziandoli.
+marcs: [outline_size=5][outline_color=#b30000][b]Stricioni[/b][/outline_color][/outline_size] per bloccare parzialmente il tragitto verso l'ingresso.
+delegato: E chi li paga i Volantini, i Megafoni i Gazebi e gli Stricioni?
 marcs: Le [color=#b30000][b]quote sindacali[/b][/color] di chi si unisce. Più ne convinciamo, più possiamo organizzarci. Ogni lavoratore che convinciamo è uno in più con noi.
 
 @ ufficio_direzione: Ufficio direzione della Sede Cittadina
@@ -21,5 +21,5 @@ vicedirettore: Forse non hanno colto il lato motivazionale della cosa...
 direttore: Ma sì, saranno quattro gatti con un megafono. Spalancate il cancello principale: chi ha vera voglia di lavorare passerà senza problemi!
 
 @ cancello_esterno: Cancello esterno alla Sede Cittadina, Fronte Sindacale
-delegato: Capo Sindacalista Marcs, è tutto pronto. Allora, quale'è il nostro [i]obiettivo[/i]?
+delegato: Capo Sindacalista Marcs, è tutto pronto. Allora, qual è il nostro [i]obiettivo[/i]?
 marcs: L'obiettivo? Sempice! Far perdere all'azienda abbastanza [b][color=#b30000]profitti[/color][/b]. Allora non potranno fare a meno di ascoltarci. [wave]Forza, si comincia![/wave]
