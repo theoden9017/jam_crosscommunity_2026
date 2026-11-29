@@ -778,6 +778,15 @@ func can_place_placeable(placement_node: Node3D, blocking: bool) -> bool:
 	return _placement_cache_result
 
 
+## Vero se l'ingombro del nodo tocca un'area non edificabile (gruppo "unbuildable").
+## Serve per spiegare al giocatore perché il piazzamento è rifiutato.
+func overlaps_unbuildable_area(placement_node: Node3D) -> bool:
+	var footprints := _get_node_footprints(placement_node)
+	if footprints.is_empty():
+		return false
+	return _overlaps_unbuildable(footprints, _footprints_rect(footprints))
+
+
 # Raccoglie le CollisionShape3D nel gruppo "unbuildable" (o figlie di un nodo del gruppo).
 # Qui le Area3D non vengono saltate: un'area non edificabile può essere anche un Area3D.
 func _collect_unbuildable_areas() -> void:
