@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://fk7olv4xsux4" path="res://Assets/Picture/title.jpg" id="2_7s0i6"]
 [ext_resource type="Texture2D" uid="uid://gse4qqqcap7j" path="res://Assets/Picture/female_business.png" id="3_a0fxe"]
 [ext_resource type="Texture2D" uid="uid://cx33oyj5xg4jc" path="res://Assets/Picture/male2_business.png" id="3_o1mnh"]
+[ext_resource type="Texture2D" uid="uid://b6jld3c2d4hhc" path="res://Assets/Picture/male1_business.png" id="5_ig2d3"]
+[ext_resource type="Texture2D" uid="uid://nkppugwiehxp" path="res://Assets/Picture/male3_business.png" id="6_n7sdw"]
+[ext_resource type="Texture2D" uid="uid://br315hnrv15v0" path="res://Assets/Picture/female2_business.png" id="7_sypep"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_q1two"]
 
@@ -80,13 +83,27 @@ theme_override_font_sizes/font_size = 40
 text = "Uscita anticipata"
 
 [node name="Male2Business" type="Sprite2D" parent="." unique_id=1144463741]
-position = Vector2(1450, 750)
+position = Vector2(1500, 700.00006)
 scale = Vector2(0.15563153, 0.15563151)
 texture = ExtResource("3_o1mnh")
 
 [node name="FemaleBusiness" type="Sprite2D" parent="." unique_id=1376173546]
-position = Vector2(1700, 750)
+position = Vector2(1700, 650)
 texture = ExtResource("3_a0fxe")
+
+[node name="Male1Business" type="Sprite2D" parent="." unique_id=50971388]
+position = Vector2(1250, 950)
+texture = ExtResource("5_ig2d3")
+
+[node name="Male3Business" type="Sprite2D" parent="." unique_id=1026900294]
+position = Vector2(1800, 900.00006)
+scale = Vector2(0.16011234, 0.16011234)
+texture = ExtResource("6_n7sdw")
+
+[node name="Female2Business" type="Sprite2D" parent="." unique_id=1835134600]
+position = Vector2(1550, 950)
+scale = Vector2(0.15499471, 0.15499474)
+texture = ExtResource("7_sypep")
 
 [connection signal="pressed" from="NewGame_btm" to="." method="_on_new_game_btm_pressed"]
 [connection signal="pressed" from="Settings_btm" to="." method="_on_settings_btm_pressed"]
