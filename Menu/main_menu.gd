@@ -2,7 +2,6 @@ extends Control
 
 
 
-var livello := "res://Levels/stage01.tscn"
 var settings := preload("res://Menu/settings.tscn")
 var credits := preload("res://Menu/credits.tscn")
 var quit_confirm := preload("res://Menu/quit_confirm.tscn")
@@ -26,7 +25,7 @@ func _process(delta: float) -> void:
 
 
 func _on_new_game_btm_pressed() -> void:
-	SceneTransition.change_scene(livello)
+	GameController.start_new_game()
 
 
 func _on_settings_btm_pressed() -> void:

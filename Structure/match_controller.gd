@@ -40,21 +40,50 @@ var target_area_shape: CollisionShape3D
 var indexflow := 0
 
 var _state := State.IDLE
-var _spawn_area: Node3D
+# Aree di spawn attive: ogni lavoratore esce da una di queste, scelta a caso.
+var _spawn_areas: Array[Node3D] = []
 var _current_wave: WaveData
 var _spawn_queue: Array[EnemyStats] = []
 var _timer := 0.0
 
 
 func _ready() -> void:
+	if target:
+		_cache_target_shape()
+
+
+## Usato da LevelCore: i riferimenti alla mappa arrivano da fuori invece che dall'Inspector.
+func setup(p_target: Node3D, p_flowfield: FlowField3D, p_wave_table: WaveTable) -> void:
+	target = p_target
+	flowfield = p_flowfield
+	if p_wave_table:
+		wave_table = p_wave_table
+	_cache_target_shape()
+
+
+## Ferma le ondate (fine giornata): nessun nuovo lavoratore entra in campo.
+func stop() -> void:
+	_state = State.DONE
+
+
+func _cache_target_shape() -> void:
 	var n1 = target.get_children()
 	var n2 = n1[0].get_children()
 	target_area_shape = n2[0]
 
 
-## Avvia la sequenza delle ondate dall'area di spawn indicata.
-func start_waves(spawn_area: Node3D) -> void:
-	_spawn_area = spawn_area
+## Avvia la sequenza delle ondate. Accetta un'area di spawn o un Array di aree.
+func start_waves(spawn_areas) -> void:
+	_spawn_areas.clear()
+	if spawn_areas is Array:
+		for area in spawn_areas:
+			if area is Node3D:
+				_spawn_areas.append(area)
+	elif spawn_areas is Node3D:
+		_spawn_areas.append(spawn_areas)
+	if _spawn_areas.is_empty():
+		push_error("MatchController: nessuna area di spawn.")
+		return
 	indexflow = 0
 	_prepare_wave()
 
@@ -137,13 +166,14 @@ func _spawn_enemy(enemy_stats: EnemyStats) -> void:
 	add_child(enemy)
 	enemy.set_debug_health_bar_enabled(debug_enemy_health_bars)
 	GameController.CurrentWorkers += 1
-	var area_extents := _get_spawn_area_extents(_spawn_area)
+	var spawn_area: Node3D = _spawn_areas.pick_random()
+	var area_extents := _get_spawn_area_extents(spawn_area)
 	var local_offset := Vector3(
 		randf_range(-area_extents.x, area_extents.x),
 		0,
 		randf_range(-area_extents.z, area_extents.z)
 	)
-	enemy.global_position = _spawn_area.global_transform * local_offset
+	enemy.global_position = spawn_area.global_transform * local_offset
 	enemy.set_flow_field(flowfield, flowfield._field_revision)
 	enemy.set_target_position(target.global_position)
 	enemy.set_target_shape(target_area_shape)

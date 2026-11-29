@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://yq8ewaxclqmg"]
+
+[ext_resource type="Script" uid="uid://dwixud2mtxdwm" path="res://Levels/level_core.gd" id="1_core"]
+[ext_resource type="Script" uid="uid://15mxbxv5bxcc" path="res://Structure/match_controller.gd" id="2_match"]
+[ext_resource type="PackedScene" uid="uid://bc3qwpkmfy5ok" path="res://enemy.tscn" id="3_enemy"]
+[ext_resource type="Script" uid="uid://b8mfqebestmn8" path="res://Levels/block_placing.gd" id="4_place"]
+[ext_resource type="Script" uid="uid://ny32ssbe02r1" path="res://Structure/workday.gd" id="5_work"]
+[ext_resource type="PackedScene" uid="uid://dgyvayripghul" path="res://hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://Menu/pause_menu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" uid="uid://cq85w0c5nuy40" path="res://Dialogue/dialogue_box.tscn" id="8_dialogue"]
+
+[node name="LevelCore" type="Node3D" unique_id=1128870191]
+script = ExtResource("1_core")
+
+[node name="MatchController" type="Node" parent="." unique_id=679062867]
+script = ExtResource("2_match")
+enemy_scene = ExtResource("3_enemy")
+
+[node name="BlockPlacing" type="Node" parent="." unique_id=2040781680]
+script = ExtResource("4_place")
+
+[node name="Workday" type="Node" parent="." unique_id=687273743]
+script = ExtResource("5_work")
+
+[node name="HUD" parent="." unique_id=916912475 instance=ExtResource("6_hud")]
+mouse_filter = 2
+
+[node name="PauseMenu" parent="." unique_id=1796538095 instance=ExtResource("7_pause")]
+
+[node name="DialogueBox" parent="." unique_id=935931320 instance=ExtResource("8_dialogue")]
