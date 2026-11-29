@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://borneycfecxwi"]
 
 [ext_resource type="Script" uid="uid://b6tppg1fveuwk" path="res://Structure/input_controller.gd" id="1_f2qaa"]
-[ext_resource type="Texture2D" uid="uid://dnotmvyg0bkyh" path="res://Levels/green_point_park_4k.hdr" id="1_rh8u4"]
+[ext_resource type="Texture2D" uid="uid://bjb5j86e0c37g" path="res://Assets/Picture/HDR/green_point_park_4k.hdr" id="1_rh8u4"]
 [ext_resource type="Texture2D" uid="uid://djgbxf6awj8q0" path="res://Assets/Mesh/Edifici/textures/TrimGroundPixel.png" id="2_pit0x"]
 [ext_resource type="PackedScene" uid="uid://cwhokmocas17i" path="res://Elementi_collisione/pilastri_cancello_coll.tscn" id="3_4fqvg"]
 [ext_resource type="PackedScene" uid="uid://csdopee5vkjll" path="res://Assets/Mesh/Edifici/Tostopan.fbx" id="3_bc4qw"]

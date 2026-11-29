@@ -98,7 +98,7 @@ offset_left = 1637.0
 offset_right = 1887.0
 offset_bottom = 40.0
 theme_override_font_sizes/font_size = 21
-text = "Index Finanziario"
+text = "Profitti"
 
 [node name="lossLabel" type="Label" parent="TopPanel" unique_id=1587330254]
 layout_mode = 0

@@ -7,13 +7,26 @@ extends AimingUnit
 ## Frazione di velocità tolta (0.25 = -25%).
 @export_range(0.0, 0.9, 0.05) var slow_amount: float = 0.25
 
+## Se vero lancia volantini sempre; se falso solo quando ha un lavoratore nell'area.
+@export var flyers_always_on: bool = false
+
 # Corpi rallentati da questo Volantinatore (instance_id -> true).
 var _slowed: Dictionary = {}
+
+## Particellare dei volantini (nodo "Volantini" nella scena).
+@onready var _flyers: CPUParticles3D = get_node_or_null("Volantini")
 
 
 func _ready() -> void:
 	influence_area.body_entered.connect(_on_body_entered)
 	influence_area.body_exited.connect(_on_body_exited)
+
+
+func _process(_delta: float) -> void:
+	if _flyers:
+		var active := flyers_always_on or get_target() != null
+		if _flyers.emitting != active:
+			_flyers.emitting = active
 
 
 func _on_body_entered(body: Node3D) -> void:

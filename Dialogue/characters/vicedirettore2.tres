@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://522hm0ecjlfv"]
+
+[ext_resource type="Texture2D" uid="uid://c0pkka8i3dl5u" path="res://Assets/Picture/vd2.png" id="1_7npi8"]
+[ext_resource type="Script" uid="uid://c0yba4e8aburs" path="res://Dialogue/dialogue_character.gd" id="2_pdff6"]
+
+[resource]
+script = ExtResource("2_pdff6")
+id = "vicedirettore2"
+display_name = "Vice-Direttore"
+portrait = ExtResource("1_7npi8")
+name_color = Color(0, 0.3764706, 0.96862745, 1)

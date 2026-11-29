@@ -1,11 +1,11 @@
 [gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://bcul73w5axxrl"]
 
+[ext_resource type="Texture2D" uid="uid://br315hnrv15v0" path="res://Assets/Picture/female2_business.png" id="1_b4d6d"]
 [ext_resource type="Script" uid="uid://c0yba4e8aburs" path="res://Dialogue/dialogue_character.gd" id="1_char"]
-[ext_resource type="Texture2D" uid="uid://c0pkka8i3dl5u" path="res://Assets/Picture/vd2.png" id="1_vbhnp"]
 
 [resource]
 script = ExtResource("1_char")
 id = "vicedirettore"
 display_name = "Vice-Direttore"
-portrait = ExtResource("1_vbhnp")
+portrait = ExtResource("1_b4d6d")
 name_color = Color(0, 0.3764706, 0.96862745, 1)
