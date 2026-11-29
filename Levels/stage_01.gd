@@ -21,6 +21,16 @@ var _blocks_count := 0
 @onready var hud: Control = $HUD
 @onready var workday: Workday = $Workday
 @onready var sun: DirectionalLight3D = $DirectionalLight3D
+@onready var dialogue_box: DialogueBox = get_node_or_null("DialogueBox")
+
+@export_group("Dialoghi")
+## File di dialogo prima dell'inizio della giornata (vuoto = nessun dialogo).
+@export_file("*.txt") var intro_dialogue: String
+## File di dialogo a giornata vinta, prima del pannello del risultato.
+@export_file("*.txt") var win_dialogue: String
+## File di dialogo a giornata persa, prima del pannello del risultato.
+@export_file("*.txt") var lose_dialogue: String
+@export_group("")
 
 @export_group("Notte")
 ## Velocità del tempo dopo l'ultima ondata, quando il campo è vuoto.
@@ -53,9 +63,11 @@ func _ready() -> void:
 	workday.setup(match_controller.wave_table, flow_field_bounds)
 	match_controller.enemy_spawned.connect(workday.register_worker)
 	match_controller.all_waves_spawned.connect(func(): _all_waves_spawned = true)
-	workday.day_won.connect(_end_fast_forward.unbind(1))
-	workday.day_lost.connect(_end_fast_forward.unbind(1))
+	workday.day_won.connect(_on_day_ended.bind(true))
+	workday.day_lost.connect(_on_day_ended.bind(false))
 	hud.bind_workday(workday)
+	# Scenetta introduttiva: la giornata e le ondate partono solo quando è finita.
+	await _play_dialogue(intro_dialogue)
 	workday.start()
 	# Le ondate, le pause e gli intervalli sono definiti nella WaveTable del MatchController.
 	match_controller.start_waves(spawn_01)
@@ -80,6 +92,23 @@ func _start_night() -> void:
 	tween.tween_method(func(degrees: float) -> void:
 		sun.global_basis = Basis(Vector3(0, 0, 1), deg_to_rad(degrees)) * start_basis,
 		0.0, night_light_rotation_degrees, remaining)
+
+
+# Fine giornata: tempo normale, dialogo di vittoria/sconfitta, poi il pannello del risultato.
+func _on_day_ended(total_loss: float, won: bool) -> void:
+	_end_fast_forward()
+	await _play_dialogue(win_dialogue if won else lose_dialogue)
+	hud.show_day_result(won, total_loss)
+
+
+# Mostra un dialogo nascondendo l'HUD; se il file è vuoto ritorna subito.
+func _play_dialogue(path: String) -> void:
+	if path.is_empty() or dialogue_box == null:
+		return
+	block_placing.cancel_placement()
+	hud.visible = false
+	await dialogue_box.play_file(path)
+	hud.visible = true
 
 
 func _end_fast_forward() -> void:

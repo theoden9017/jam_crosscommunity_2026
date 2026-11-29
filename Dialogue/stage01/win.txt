@@ -1,0 +1,5 @@
+# Stage 01 - giornata vinta
+marco: Non ci credo... il magazzino è rimasto vuoto tutto il giorno!
+giulia: Hanno perso più di quanto si aspettassero. [b]Domani ci chiamano al tavolo[/b], vedrai.
+marco: Allora domani si torna qui?
+giulia: Domani si torna qui. [wave]E saremo di più.[/wave]

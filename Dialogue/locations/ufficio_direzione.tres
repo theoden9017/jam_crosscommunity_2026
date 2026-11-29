@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueLocation" format=3 uid="uid://duh2143uo2chb"]
+
+[ext_resource type="Texture2D" uid="uid://cmyvunn2l710d" path="res://Dialogue/backgrounds/office.png" id="1_id36o"]
+[ext_resource type="Script" uid="uid://dfaf6806wyqxf" path="res://Dialogue/dialogue_location.gd" id="1_loc"]
+
+[resource]
+script = ExtResource("1_loc")
+id = "ufficio_direzione"
+display_name = "Ufficio della direzione"
+background = ExtResource("1_id36o")

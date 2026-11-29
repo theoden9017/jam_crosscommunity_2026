@@ -14,9 +14,11 @@
 [ext_resource type="PackedScene" uid="uid://dj2qthjq5mqpf" path="res://Assets/Mesh/Edifici/Orsolicchi.blend" id="11_dtnrq"]
 [ext_resource type="PackedScene" uid="uid://cac74e3gff1ci" path="res://Assets/Mesh/Edifici/Rimorchio.blend" id="12_pe4bh"]
 [ext_resource type="PackedScene" uid="uid://c6mmujur8dbt3" path="res://Assets/Mesh/Edifici/TostopanSRL.blend" id="13_h6v5h"]
+[ext_resource type="PackedScene" uid="uid://ud66iggs1go0" path="res://Assets/Mesh/Edifici/Ufficio01.fbx" id="14_pe4bh"]
 [ext_resource type="Texture2D" uid="uid://djgbxf6awj8q0" path="res://Assets/Mesh/Edifici/textures/TrimGroundPixel.png" id="15_14540"]
 [ext_resource type="Script" uid="uid://ny32ssbe02r1" path="res://Structure/workday.gd" id="98_workday"]
 [ext_resource type="PackedScene" path="res://Menu/pause_menu.tscn" id="99_pause"]
+[ext_resource type="PackedScene" uid="uid://cq85w0c5nuy40" path="res://Dialogue/dialogue_box.tscn" id="100_dialogue"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_7bpeb"]
 size = Vector3(2.40918, 1, 9.602078)
@@ -99,6 +101,9 @@ size = Vector3(4.078125, 7.519043, 5.1655273)
 
 [node name="Stage01" type="Node3D" unique_id=2029331640]
 script = ExtResource("1_7bpeb")
+intro_dialogue = "res://Dialogue/stage01/intro.txt"
+win_dialogue = "res://Dialogue/stage01/win.txt"
+lose_dialogue = "res://Dialogue/stage01/lose.txt"
 
 [node name="MatchController" type="Node" parent="." unique_id=1842204424 node_paths=PackedStringArray("target", "flowfield")]
 script = ExtResource("4_e1rv4")
@@ -239,7 +244,7 @@ material = SubResource("StandardMaterial3D_vjt2r")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.06, 0, 17.818)
 
 [node name="Capannoni" parent="Edifici" unique_id=1703306219 instance=ExtResource("8_g8obo")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -10.706537, 0, -19.788)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -26.999681, 0, -20.247023)
 
 [node name="Capannoni2" parent="Edifici" unique_id=2104140168 instance=ExtResource("8_g8obo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.2806, 0, 21.977697)
@@ -261,6 +266,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.031421, 0.00091362, -19.79
 
 [node name="Magazzino2" parent="Edifici" unique_id=1794500117 instance=ExtResource("10_1g15f")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 25.301, 0, -5.681)
+
+[node name="Ufficio01" parent="Edifici" unique_id=359011647 instance=ExtResource("14_pe4bh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.9950285, -0.32700157, -10.959022)
 
 [node name="Ground" type="Node3D" parent="." unique_id=1445271704]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.014887, 0, -5.739765)
@@ -419,6 +427,8 @@ mouse_filter = 2
 
 [node name="Workday" type="Node" parent="." unique_id=1693022818]
 script = ExtResource("98_workday")
+
+[node name="DialogueBox" parent="." unique_id=1061438029 instance=ExtResource("100_dialogue")]
 
 [connection signal="block_added" from="BlockPlacing" to="." method="_on_block_placing_block_added"]
 [connection signal="gazebo_selected" from="HUD" to="." method="_on_hud_gazebo_selected"]

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://Dialogue/dialogue_data.gd" id="1_data"]
+[ext_resource type="Script" path="res://Dialogue/dialogue_line.gd" id="2_line"]
+[ext_resource type="Texture2D" path="res://Assets/Picture/female_business.png" id="3_giulia"]
+[ext_resource type="Texture2D" path="res://Assets/Picture/male1_business.png" id="4_marco"]
+
+[sub_resource type="Resource" id="Line_1"]
+script = ExtResource("2_line")
+speaker = "Giulia (RSU)"
+portrait = ExtResource("3_giulia")
+side = 0
+name_color = Color(1, 0.4, 0.35, 1)
+text = "Ci siamo, Marco. Oggi si sciopera!"
+
+[sub_resource type="Resource" id="Line_2"]
+script = ExtResource("2_line")
+speaker = "Marco"
+portrait = ExtResource("4_marco")
+side = 1
+name_color = Color(0.5, 0.8, 1, 1)
+text = "Sciopero? Ma metà dei colleghi sta già andando a timbrare..."
+
+[sub_resource type="Resource" id="Line_3"]
+script = ExtResource("2_line")
+speaker = "Giulia (RSU)"
+side = 0
+name_color = Color(1, 0.4, 0.35, 1)
+text = "Appunto. Li fermiamo prima del cancello: [b]volantini, striscioni, megafono[/b]. Ognuno che convinciamo è uno in più con noi."
+
+[sub_resource type="Resource" id="Line_4"]
+script = ExtResource("2_line")
+speaker = "Marco"
+side = 1
+name_color = Color(0.5, 0.8, 1, 1)
+text = "E chi li paga i volantini?"
+
+[sub_resource type="Resource" id="Line_5"]
+script = ExtResource("2_line")
+speaker = "Giulia (RSU)"
+side = 0
+name_color = Color(1, 0.4, 0.35, 1)
+text = "Le [color=#ffd24a]quote sindacali[/color] di chi si unisce. Più ne convinciamo, più possiamo organizzarci."
+
+[sub_resource type="Resource" id="Line_6"]
+script = ExtResource("2_line")
+speaker = "Marco"
+side = 1
+name_color = Color(0.5, 0.8, 1, 1)
+text = "E l'obiettivo?"
+
+[sub_resource type="Resource" id="Line_7"]
+script = ExtResource("2_line")
+speaker = "Giulia (RSU)"
+side = 0
+name_color = Color(1, 0.4, 0.35, 1)
+text = "Far perdere all'azienda abbastanza profitti [b]entro le 17:00[/b]. Allora sì che ci ascolteranno. [wave]Forza, si comincia![/wave]"
+
+[resource]
+script = ExtResource("1_data")
+lines = Array[ExtResource("2_line")]([SubResource("Line_1"), SubResource("Line_2"), SubResource("Line_3"), SubResource("Line_4"), SubResource("Line_5"), SubResource("Line_6"), SubResource("Line_7")])

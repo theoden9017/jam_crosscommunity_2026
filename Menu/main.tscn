@@ -84,7 +84,6 @@ text = "Uscita anticipata"
 
 [node name="Male2Business" type="Sprite2D" parent="." unique_id=1144463741]
 position = Vector2(1500, 700.00006)
-scale = Vector2(0.15563153, 0.15563151)
 texture = ExtResource("3_o1mnh")
 
 [node name="FemaleBusiness" type="Sprite2D" parent="." unique_id=1376173546]
@@ -96,13 +95,13 @@ position = Vector2(1250, 950)
 texture = ExtResource("5_ig2d3")
 
 [node name="Male3Business" type="Sprite2D" parent="." unique_id=1026900294]
-position = Vector2(1800, 900.00006)
-scale = Vector2(0.16011234, 0.16011234)
+position = Vector2(1800, 850)
+scale = Vector2(0.811042, 0.811042)
 texture = ExtResource("6_n7sdw")
 
 [node name="Female2Business" type="Sprite2D" parent="." unique_id=1835134600]
-position = Vector2(1550, 950)
-scale = Vector2(0.15499471, 0.15499474)
+position = Vector2(1500, 950)
+scale = Vector2(0.6666667, 0.6666667)
 texture = ExtResource("7_sypep")
 
 [connection signal="pressed" from="NewGame_btm" to="." method="_on_new_game_btm_pressed"]

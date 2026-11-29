@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://de5oq2f3x4gg7"]
+
+[ext_resource type="Texture2D" uid="uid://ilnu52phqlyf" path="res://Assets/Picture/sindacalista1.png" id="1_50bgd"]
+[ext_resource type="Script" uid="uid://c0yba4e8aburs" path="res://Dialogue/dialogue_character.gd" id="2_lm0bq"]
+
+[resource]
+script = ExtResource("2_lm0bq")
+id = "delegato"
+display_name = "Il Sindacalista"
+portrait = ExtResource("1_50bgd")
+name_color = Color(0.7882353, 0, 0.039215688, 1)
