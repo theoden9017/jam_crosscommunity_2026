@@ -23,6 +23,7 @@ const PLAYER_SPEEDS: Array[float] = [1.0, 2.0, 3.0]
 @onready var panel_result: Panel = $TempPanel
 @onready var day_result: Label = $TempPanel/dayResult
 @onready var speed_button: Button = $TopPanel/SpeedButton
+@onready var result_button: Button = $TempPanel/ResultButton
 
 #SOUND 
 @export var victory_sound: AudioStream
@@ -39,6 +40,18 @@ const PLAYER_SPEEDS: Array[float] = [1.0, 2.0, 3.0]
 	"STRISCIONE": $BottomPanel2/Striscioni,
 	"TRANSENNA": $BottomPanel2/Transenna,
 }
+
+const BLOCK_PLACING_SCRIPT := preload("res://Levels/block_placing.gd")
+
+## Distanza in pixel tra il popup di descrizione e il pulsante sotto.
+const BUILD_TIP_MARGIN := 8.0
+## Larghezza del popup di descrizione (l'altezza si adatta al testo).
+const BUILD_TIP_WIDTH := 320.0
+
+# Popup con la descrizione della struttura (nodo "Over" creato nell'HUD).
+@onready var _build_tip: Label = _find_build_tip()
+# Chiave del pulsante su cui si trova il mouse ("" se nessuno).
+var _hovered_obj := ""
 
 var _block_placing: Node
 var _workday: Workday
@@ -60,12 +73,14 @@ func _ready() -> void:
 	_sfx_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	GameController.union_funds_changed.connect(_on_union_funds_changed)
 	_on_union_funds_changed(GameController.UnionFunds)
+	_setup_build_tip()
 
 
 ## Collega l'HUD al sistema di piazzamento per mostrare costi e disponibilità.
 func bind_block_placing(block_placing: Node) -> void:
 	_block_placing = block_placing
 	_block_placing.inventory_changed.connect(refresh_build_buttons)
+	_block_placing.placement_changed.connect(_on_placement_changed)
 	refresh_build_buttons()
 
 
@@ -115,6 +130,7 @@ func show_day_result(won: bool, total_loss: float) -> void:
 		day_result.text = "Fine turno: obiettivo mancato (%s €)" % _format_euro(total_loss)
 	day_result.visible = true
 	panel_result.visible = true
+	result_button.visible = false
 
 func _play_result_sound(stream: AudioStream) -> void:
 	print("Result SFX: ", stream, " | bus: ", _sfx_player.bus)
@@ -135,21 +151,16 @@ func show_result(won: bool, message: String, button_text: String) -> void:
 	day_result.text = message
 	day_result.visible = true
 	panel_result.visible = true
-	var button := panel_result.get_node_or_null("ResultButton") as Button
-	if button == null:
-		button = Button.new()
-		button.name = "ResultButton"
-		button.custom_minimum_size = Vector2(220, 44)
-		button.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
-		button.position.y -= 56
-		button.pressed.connect(func():
-			button.disabled = true
-			result_confirmed.emit())
-		panel_result.add_child(button)
-	button.text = button_text
-	button.disabled = false
-	button.visible = true
-	button.grab_focus()
+	result_button.text = button_text
+	result_button.disabled = false
+	result_button.visible = true
+	result_button.grab_focus()
+
+
+func _on_result_button_pressed() -> void:
+	# Evita doppi clic mentre la scena successiva si carica.
+	result_button.disabled = true
+	result_confirmed.emit()
 
 
 func format_euro(value: float) -> String:
@@ -203,12 +214,10 @@ func refresh_build_buttons() -> void:
 			_block_placing.OBJECTS[obj]["label"], cost, remaining, _block_placing.get_max_count(obj)
 		]
 		button.disabled = not _block_placing.can_start_placement(obj)
-		if remaining <= 0:
-			button.tooltip_text = "Limite raggiunto"
-		elif not GameController.can_afford(cost):
-			button.tooltip_text = "Fondi insufficienti"
-		else:
-			button.tooltip_text = ""
+		# Niente tooltip nativo: il motivo del blocco compare nel popup "Over".
+		button.tooltip_text = ""
+	if _hovered_obj != "":
+		_show_build_tip(_hovered_obj)
 
 
 func _on_wave_started(wave_number: int, total_waves: int) -> void:
@@ -259,3 +268,88 @@ func _on_gazebo_pressed() -> void:
 
 func _on_transenna_pressed() -> void:
 	transenna_selected.emit()
+
+
+# Evidenzia (stato "pressed") solo il pulsante dell'elemento in piazzamento.
+# Lo stato lo decide BlockPlacing: si spegne anche a piazzamento confermato o annullato.
+func _on_placement_changed(obj: String) -> void:
+	for key in _build_buttons:
+		(_build_buttons[key] as Button).set_pressed_no_signal(key == obj)
+
+
+#------ Popup descrizione strutture -----------
+func _find_build_tip() -> Label:
+	var tip: Label = null
+	for tip_name in ["Over", "Tip", "tip", "over"]:
+		tip = find_child(tip_name, true, false) as Label
+		if tip:
+			break
+	if tip == null:
+		push_warning("HUD: nodo Label \"Over\" non trovato, popup strutture disattivato")
+	return tip
+
+
+func _setup_build_tip() -> void:
+	if _build_tip == null:
+		return
+	_build_tip.visible = false
+	_build_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_build_tip.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_build_tip.custom_minimum_size = Vector2(BUILD_TIP_WIDTH, 0)
+	_build_tip.z_index = 10
+	for obj in _build_buttons:
+		var button: Button = _build_buttons[obj]
+		button.mouse_entered.connect(_show_build_tip.bind(obj))
+		button.mouse_exited.connect(_hide_build_tip.bind(obj))
+		# Se il pulsante sparisce (es. HUD nascosto) il popup non deve restare appeso.
+		button.visibility_changed.connect(_hide_build_tip.bind(obj))
+
+
+func _show_build_tip(obj: String) -> void:
+	if _build_tip == null:
+		return
+	_hovered_obj = obj
+	var text: String = BLOCK_PLACING_SCRIPT.OBJECTS[obj].get("description", "")
+	var reason := _get_block_reason(obj)
+	if reason != "":
+		text += "\n(%s)" % reason
+	_build_tip.text = text
+	_build_tip.size = Vector2(BUILD_TIP_WIDTH, 0)
+	_build_tip.visible = true
+	# L'altezza del testo a capo si conosce solo dopo il ricalcolo del layout.
+	_place_build_tip.call_deferred(obj)
+
+
+func _place_build_tip(obj: String) -> void:
+	if _build_tip == null or _hovered_obj != obj:
+		return
+	_build_tip.reset_size()
+	var button: Button = _build_buttons[obj]
+	var rect := button.get_global_rect()
+	var pos := Vector2(
+		rect.position.x + (rect.size.x - _build_tip.size.x) * 0.5,
+		rect.position.y - _build_tip.size.y - BUILD_TIP_MARGIN
+	)
+	# Non uscire dallo schermo ai lati (Strillone e Striscione sono ai bordi).
+	var screen_w := get_viewport_rect().size.x
+	pos.x = clampf(pos.x, 4.0, screen_w - _build_tip.size.x - 4.0)
+	_build_tip.global_position = pos
+
+
+func _hide_build_tip(obj: String) -> void:
+	if _hovered_obj != obj:
+		return
+	_hovered_obj = ""
+	if _build_tip:
+		_build_tip.visible = false
+
+
+# Motivo per cui il pulsante è disattivato ("" se si può piazzare).
+func _get_block_reason(obj: String) -> String:
+	if _block_placing == null:
+		return ""
+	if _block_placing.get_remaining(obj) <= 0:
+		return "Limite raggiunto"
+	if not GameController.can_afford(_block_placing.get_cost(obj)):
+		return "Fondi insufficienti"
+	return ""

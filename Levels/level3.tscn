@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://borneycfecxwi"]
 
+[ext_resource type="Script" uid="uid://d2mwenvcjjfq3" path="res://Levels/strike_day.gd" id="strike_day_script"]
 [ext_resource type="Script" uid="uid://b6tppg1fveuwk" path="res://Structure/input_controller.gd" id="1_f2qaa"]
-[ext_resource type="Texture2D" uid="uid://bjb5j86e0c37g" path="res://Assets/Picture/HDR/green_point_park_4k.hdr" id="1_rh8u4"]
+[ext_resource type="Texture2D" uid="uid://lyy1vvugv24x" path="res://Assets/Picture/HDR/overcast_industrial_courtyard_1k.hdr" id="1_i5kxt"]
 [ext_resource type="Texture2D" uid="uid://djgbxf6awj8q0" path="res://Assets/Mesh/Edifici/textures/TrimGroundPixel.png" id="2_pit0x"]
 [ext_resource type="PackedScene" uid="uid://cwhokmocas17i" path="res://Elementi_collisione/pilastri_cancello_coll.tscn" id="3_4fqvg"]
 [ext_resource type="PackedScene" uid="uid://csdopee5vkjll" path="res://Assets/Mesh/Edifici/Tostopan.fbx" id="3_bc4qw"]
@@ -27,7 +28,7 @@
 [ext_resource type="Script" uid="uid://5qa3vuou3frv" path="res://Structure/flow_field.gd" id="25_03ogs"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_rewnc"]
-panorama = ExtResource("1_rh8u4")
+panorama = ExtResource("1_i5kxt")
 
 [sub_resource type="Sky" id="Sky_nsh6c"]
 sky_material = SubResource("PanoramaSkyMaterial_rewnc")
@@ -132,12 +133,12 @@ environment = SubResource("Environment_8ux6l")
 [node name="InputController" type="Node" parent="." unique_id=1758953475 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_f2qaa")
 camera = NodePath("../Camera3D")
-pan_sensitivity = 0.02
+pan_sensitivity = 0.03
 pan_limit_bottom = Vector2(-10, -100)
 pan_limit_top = Vector2(42, -8)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1187851555]
-transform = Transform3D(1, 0, 0, 0, 0.5639204, 0.82582927, 0, -0.82582927, 0.5639203, 14.374549, 12.500023, -7.35503)
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 14.374549, 12.500023, -7.35503)
 fov = 88.0
 
 [node name="Ground" type="Node3D" parent="." unique_id=1890430960]
@@ -278,12 +279,12 @@ mesh = SubResource("QuadMesh_bc4qw")
 skeleton = NodePath("../..")
 
 [node name="MeshInstance3D22" type="MeshInstance3D" parent="Ground" unique_id=264662719]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.043999, 0, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20.01614, 0, -10)
 mesh = SubResource("QuadMesh_bc4qw")
 skeleton = NodePath("../..")
 
 [node name="MeshInstance3D23" type="MeshInstance3D" parent="Ground" unique_id=1336477957]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.043999, 0, -10)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.0084, 0, -10)
 mesh = SubResource("QuadMesh_bc4qw")
 skeleton = NodePath("../..")
 
@@ -303,7 +304,7 @@ mesh = SubResource("QuadMesh_bc4qw")
 skeleton = NodePath("../..")
 
 [node name="MeshInstance3D47" type="MeshInstance3D" parent="Ground" unique_id=734687783]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.044, 0, -40)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -39.98958, 0, -40)
 mesh = SubResource("QuadMesh_bc4qw")
 skeleton = NodePath("../..")
 
@@ -318,7 +319,7 @@ mesh = SubResource("QuadMesh_bc4qw")
 skeleton = NodePath("../..")
 
 [node name="MeshInstance3D51" type="MeshInstance3D" parent="Ground" unique_id=665766426]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, -40)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.000702, 0, -40)
 mesh = SubResource("QuadMesh_bc4qw")
 skeleton = NodePath("../..")
 
@@ -1467,6 +1468,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 70, 0, -150)
 mesh = SubResource("QuadMesh_0qoc8")
 skeleton = NodePath("../..")
 
+[node name="MeshInstance3D282" type="MeshInstance3D" parent="Ground" unique_id=552788251]
+transform = Transform3D(118.70776, 0, 0, 0, 0.0047143195, 0, 0, 0, 68.48898, 4.840702, -0.1, -306.5296)
+mesh = SubResource("QuadMesh_0qoc8")
+skeleton = NodePath("../..")
+
 [node name="MeshInstance3D247" type="MeshInstance3D" parent="Ground" unique_id=71330188]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60, 0, -150)
 mesh = SubResource("QuadMesh_0qoc8")
@@ -1530,9 +1536,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.090368, 0, -84.64456)
 [node name="Magazzino4" parent="Edifici" unique_id=1811530438 instance=ExtResource("10_r0kvl")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.0645056, 0, -86.239075)
 
-[node name="Magazzino5" parent="Edifici" unique_id=897118647 instance=ExtResource("10_r0kvl")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.622566, 0, -84.64456)
-
 [node name="Magazzino6" parent="Edifici" unique_id=177314241 instance=ExtResource("10_r0kvl")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 25.70959, 0, -86.239075)
 
@@ -1543,7 +1546,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.501556, 0, -84.64456)
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 25.70959, 0, -86.239075)
 
 [node name="Fabbrica001" parent="Edifici" unique_id=209926512 instance=ExtResource("11_715nh")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25, 0, -67.85297)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -25, 0, -66.09442)
 
 [node name="Fabbrica002" parent="Edifici" unique_id=888794443 instance=ExtResource("11_715nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -77.33967)
@@ -1552,7 +1555,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -77.33967)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, -89.31634)
 
 [node name="Fabbrica004" parent="Edifici" unique_id=376285652 instance=ExtResource("11_715nh")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 55, 0, -67.85297)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 55, 0, -65.92467)
 
 [node name="Fabbrica005" parent="Edifici" unique_id=88719842 instance=ExtResource("11_715nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 55, 0, -77.33967)
@@ -2342,6 +2345,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.06925, 0, -129.22678)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.266617, 0, -129.22678)
 
 [node name="Parte1" type="Node3D" parent="." unique_id=1912889925]
+script = ExtResource("strike_day_script")
+intro_dialogue = "res://Dialogue/level3/day1_intro.txt"
 
 [node name="CancelloFrontA" parent="Parte1" unique_id=794626503 instance=ExtResource("4_715nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.034126, -4.7683716e-07, -10.886314)
@@ -2401,6 +2406,8 @@ shape = SubResource("BoxShape3D_mltr5")
 debug_color = Color(0.6322232, 0.7820726, 0, 0.41960785)
 
 [node name="Parte2" type="Node3D" parent="." unique_id=244089992]
+script = ExtResource("strike_day_script")
+intro_dialogue = "res://Dialogue/level3/day2_intro.txt"
 
 [node name="CancelloFrontC" parent="Parte2" unique_id=852954621 instance=ExtResource("4_715nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.70848, -4.7683716e-07, -10.886314)
@@ -2446,6 +2453,8 @@ shape = SubResource("BoxShape3D_mltr5")
 debug_color = Color(0.6322232, 0.7820726, 0, 0.41960785)
 
 [node name="Parte3" type="Node3D" parent="." unique_id=276748658]
+script = ExtResource("strike_day_script")
+intro_dialogue = "res://Dialogue/level3/day3_intro.txt"
 
 [node name="CancelloFrontA2" parent="Parte3" unique_id=1099818720 instance=ExtResource("4_715nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.034126, -4.7683716e-07, -10.886314)
@@ -2654,6 +2663,7 @@ transform = Transform3D(64.697, 0, 0, 0, 1, 0, 0, 0, 35.0741, 15.007439, 0, -56.
 script = ExtResource("25_03ogs")
 shape = SubResource("BoxShape3D_3crih")
 cell_size = 1.2
+show_flow_field = false
 flow_arrow_height = 0.5
 blocks_clearance = 0.8
 placed_blocks_clearance = 0.3

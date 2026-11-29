@@ -4,6 +4,8 @@ extends Node
 signal block_added(blocking: bool)
 # Cambia il numero di elementi piazzati: l'HUD aggiorna i pulsanti.
 signal inventory_changed
+# Cambia l'elemento in piazzamento ("" = nessuno): l'HUD evidenzia il pulsante.
+signal placement_changed(obj: String)
 # Gestisce anteprima e conferma del piazzamento degli elementi.
 
 @onready var world: Node3D = get_parent()
@@ -57,6 +59,8 @@ var _hint_label: Label
 const OBJECTS = {
 	"STRILLONE": {
 		"label": "Strillone",
+		# Testo del popup mostrato al passaggio del mouse sul pulsante nell'HUD.
+		"description": "Convinci i lavoratori a smettere di essere sfruttati a suon di urla e bestemmie.",
 		"scene": preload("res://placeable/strillone.tscn"),
 		"ghostname": "StrilGhost",
 		"blocking": false,
@@ -66,6 +70,7 @@ const OBJECTS = {
 	},
 	"VOLANTINATORE": {
 		"label": "Volantinatore",
+		"description": "Lancia volantini ovunque: forse li ignoreranno, ma sicuramente saranno più lenti.",
 		"scene": preload("res://placeable/volantinatore.tscn"),
 		"ghostname": "VolantGhost",
 		"blocking": false,
@@ -74,6 +79,7 @@ const OBJECTS = {
 	},
 	"STRISCIONE": {
 		"label": "Striscione",
+		"description": "I nostri amici non sono abbastanza grossi da non far passare nessuno, in più fanno anche paura!",
 		"scene": preload("res://placeable/stricione.tscn"),
 		"ghostname": "StriscGhost",
 		"blocking": true,
@@ -82,6 +88,7 @@ const OBJECTS = {
 	},
 	"GAZEBO": {
 		"label": "Gazebo",
+		"description": "Le tue unità sono più efficaci quando ben idratate.",
 		"scene": preload("res://placeable/gazebo.tscn"),
 		"ghostname": "GazebGhost",
 		"blocking": true,
@@ -90,6 +97,7 @@ const OBJECTS = {
 	},
 	"TRANSENNA": {
 		"label": "Transenna",
+		"description": "Il percorso più efficiente per la rivoluzione dipende solo da te.",
 		"scene": preload("res://placeable/transenna.tscn"),
 		"ghostname": "TransennabGhost",
 		"blocking": true,
@@ -142,6 +150,7 @@ func begin_placement(obj: String) -> void:
 	_yaw = 0.0
 	_set_ghost_material()
 	_update_ghost_position()
+	placement_changed.emit(obj)
 
 
 func _ready() -> void:
@@ -197,6 +206,11 @@ func _find_unit_at(screen_position: Vector2) -> Node3D:
 func _input(event: InputEvent) -> void:
 	if not is_instance_valid(_ghost):
 		_handle_unit_input(event)
+		return
+
+	# Sopra un pulsante dell'HUD (es. un'altra unità) l'input va alla GUI:
+	# così si può cambiare selezione senza piazzare l'elemento corrente.
+	if get_viewport().gui_get_hovered_control() is BaseButton:
 		return
 
 	if event is InputEventMouseMotion:
@@ -272,6 +286,7 @@ func _confirm_placement() -> void:
 	var placement_yaw := _yaw
 	_ghost.queue_free()
 	_ghost = null
+	placement_changed.emit("")
 	add_block(placement_position, placement_yaw)
 
 
@@ -285,6 +300,7 @@ func cancel_placement() -> void:
 func _cancel_placement() -> void:
 	_ghost.queue_free()
 	_ghost = null
+	placement_changed.emit("")
 
 
 func add_block(world_position: Vector3, yaw: float) -> Node3D:
