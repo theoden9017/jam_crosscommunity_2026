@@ -6,6 +6,10 @@ signal block_added(blocking: bool)
 signal inventory_changed
 # Cambia l'elemento in piazzamento ("" = nessuno): l'HUD evidenzia il pulsante.
 signal placement_changed(obj: String)
+# Clic su un punto non valido: l'HUD mostra il motivo a schermo.
+signal placement_rejected(message: String)
+
+const MSG_UNBUILDABLE := "Le forze dell'ordine non ci consentono di piazzare unità in quel punto"
 # Gestisce anteprima e conferma del piazzamento degli elementi.
 
 @onready var world: Node3D = get_parent()
@@ -115,8 +119,18 @@ func get_cost(obj: String) -> int:
 	return OBJECTS[obj]["cost"]
 
 
+## Limiti del livello (impostati da LevelCore); se manca un elemento vale "max" di OBJECTS.
+var _max_counts := {}
+
+
+## Imposta il numero massimo piazzabile per elemento (chiavi = nomi in OBJECTS).
+func set_max_counts(max_counts: Dictionary) -> void:
+	_max_counts = max_counts.duplicate()
+	inventory_changed.emit()
+
+
 func get_max_count(obj: String) -> int:
-	return OBJECTS[obj]["max"]
+	return _max_counts.get(obj, OBJECTS[obj]["max"])
 
 
 func get_placed_count(obj: String) -> int:
@@ -278,6 +292,8 @@ func _confirm_placement() -> void:
 	# Ricontrolla al clic: il risultato è in cache, quindi non costa nulla.
 	_refresh_placement_validity()
 	if not _placement_is_valid:
+		if flow_field_bounds.overlaps_unbuildable_area(_ghost):
+			placement_rejected.emit(MSG_UNBUILDABLE)
 		return
 	# I fondi si scalano solo alla conferma, non alla selezione.
 	if not GameController.spend_union_funds(get_cost(_obj)):

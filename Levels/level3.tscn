@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://borneycfecxwi"]
 
-[ext_resource type="Script" uid="uid://d2mwenvcjjfq3" path="res://Levels/strike_day.gd" id="strike_day_script"]
 [ext_resource type="Script" uid="uid://b6tppg1fveuwk" path="res://Structure/input_controller.gd" id="1_f2qaa"]
 [ext_resource type="Texture2D" uid="uid://lyy1vvugv24x" path="res://Assets/Picture/HDR/overcast_industrial_courtyard_1k.hdr" id="1_i5kxt"]
 [ext_resource type="Texture2D" uid="uid://djgbxf6awj8q0" path="res://Assets/Mesh/Edifici/textures/TrimGroundPixel.png" id="2_pit0x"]
@@ -26,6 +25,7 @@
 [ext_resource type="PackedScene" uid="uid://yq8ewaxclqmg" path="res://Levels/LevelCore.tscn" id="23_i5kxt"]
 [ext_resource type="Resource" uid="uid://cu1a3ygcc8rio" path="res://Enemies/waves_stage01.tres" id="24_mhpgx"]
 [ext_resource type="Script" uid="uid://5qa3vuou3frv" path="res://Structure/flow_field.gd" id="25_03ogs"]
+[ext_resource type="Script" uid="uid://d2mwenvcjjfq3" path="res://Levels/strike_day.gd" id="strike_day_script"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_rewnc"]
 panorama = ExtResource("1_i5kxt")
@@ -119,6 +119,9 @@ size = Vector3(5.8390193, 6.22839, 13.689666)
 [sub_resource type="BoxShape3D" id="BoxShape3D_3crih"]
 margin = 0.5
 size = Vector3(1.796, 0.01, 3.481)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_22uwy"]
+size = Vector3(89.98339, 7.519043, 39.16076)
 
 [node name="Node3D" type="Node3D" unique_id=2128376410]
 
@@ -2669,3 +2672,11 @@ blocks_clearance = 0.8
 placed_blocks_clearance = 0.3
 preview_color = Color(0.909804, 0.72549, 0.180392, 0.0196078)
 metadata/_custom_type_script = "uid://5qa3vuou3frv"
+
+[node name="UnBuildableAreas" type="Node3D" parent="." unique_id=844498477]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.88781, 0, 9.431704)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="UnBuildableAreas" unique_id=195669859 groups=["unbuildable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.054932, -0.9938965, -120.47153)
+shape = SubResource("BoxShape3D_22uwy")
+debug_color = Color(0.99008757, 0, 0.28825969, 0.41960785)

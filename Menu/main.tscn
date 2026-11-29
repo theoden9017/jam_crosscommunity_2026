@@ -19,6 +19,8 @@
 [ext_resource type="AudioStream" uid="uid://p4l77mtcetuq" path="res://Assets/Sounds/Versi/Verso3.mp3" id="11_juk6t"]
 [ext_resource type="AudioStream" uid="uid://3oik1l682rre" path="res://Assets/Sounds/Versi/Verso5.mp3" id="12_rfg0h"]
 [ext_resource type="AudioStream" uid="uid://d16lb4u4upic0" path="res://Assets/Sounds/Versi/Verso7.mp3" id="13_iy766"]
+[ext_resource type="StyleBox" uid="uid://dbeetrfa80v7x" path="res://Styles/new_style_box_flat_double.tres" id="15_ftxq3"]
+[ext_resource type="StyleBox" uid="uid://sr7cyfpw8272" path="res://Styles/new_style_box_flat_double_hover.tres" id="16_juk6t"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_q1two"]
 
@@ -65,6 +67,8 @@ offset_top = 550.0
 offset_right = 700.0
 offset_bottom = 642.935
 theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = ExtResource("15_ftxq3")
+theme_override_styles/hover = ExtResource("16_juk6t")
 text = "Inizia Turno"
 
 [node name="Settings_btm" type="Button" parent="." unique_id=233250577]
@@ -75,6 +79,8 @@ offset_top = 650.0
 offset_right = 750.0
 offset_bottom = 742.935
 theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = ExtResource("15_ftxq3")
+theme_override_styles/hover = ExtResource("16_juk6t")
 text = "Opzioni"
 
 [node name="Credits_btm" type="Button" parent="." unique_id=820414173]
@@ -85,6 +91,8 @@ offset_top = 750.0
 offset_right = 800.0
 offset_bottom = 842.935
 theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = ExtResource("15_ftxq3")
+theme_override_styles/hover = ExtResource("16_juk6t")
 text = "Straordinari"
 
 [node name="End_btm" type="Button" parent="." unique_id=203783908]
@@ -95,6 +103,8 @@ offset_top = 850.0
 offset_right = 850.0
 offset_bottom = 968.0
 theme_override_font_sizes/font_size = 40
+theme_override_styles/normal = ExtResource("15_ftxq3")
+theme_override_styles/hover = ExtResource("16_juk6t")
 text = "Uscita anticipata"
 
 [node name="Male2Business" type="Sprite2D" parent="." unique_id=1144463741]

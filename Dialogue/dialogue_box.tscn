@@ -4,7 +4,7 @@
 [ext_resource type="Resource" uid="uid://2m0r1jmnsbet" path="res://Dialogue/cast.tres" id="2_cast"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_box"]
-bg_color = Color(0.08, 0.08, 0.11, 0.92)
+bg_color = Color(0.078431375, 0.078431375, 0.10980392, 0.98039216)
 border_width_left = 3
 border_width_top = 3
 border_width_right = 3

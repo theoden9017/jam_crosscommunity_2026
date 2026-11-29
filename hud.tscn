@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://dwlml8p6o7k1q" path="res://Assets/Picture/Icone/barrier32.png" id="5_gpiub"]
 [ext_resource type="Texture2D" uid="uid://up1h4xq4ylh2" path="res://Assets/Picture/Icone/folded-ribbon.png" id="6_amv7k"]
 [ext_resource type="StyleBox" uid="uid://cofb7equlsxi2" path="res://Styles/simple_flat.tres" id="10_amv7k"]
+[ext_resource type="StyleBox" uid="uid://dbeetrfa80v7x" path="res://Styles/new_style_box_flat_double.tres" id="12_4u2vk"]
+[ext_resource type="StyleBox" uid="uid://sr7cyfpw8272" path="res://Styles/new_style_box_flat_double_hover.tres" id="13_4q17s"]
 [ext_resource type="StyleBox" path="res://Styles/new_style_box_flat_selected.tres" id="selected_style"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sq4i"]
@@ -117,6 +119,8 @@ offset_left = 1637.0
 offset_right = 1887.0
 offset_bottom = 40.0
 theme_override_font_sizes/font_size = 21
+theme_override_styles/normal = ExtResource("2_61f8s")
+theme_override_styles/hover = ExtResource("12_4u2vk")
 text = "Profitti"
 
 [node name="lossLabel" type="Label" parent="TopPanel" unique_id=1587330254]
@@ -286,7 +290,7 @@ offset_bottom = -11.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/normal = ExtResource("10_amv7k")
-text = "Ricorda che puoi upgradare le unità per renderle più efficaci!"
+text = "Ricorda che premendo il tasto destro su un unità puoi potenziarla o rimuoverla!"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
@@ -323,9 +327,45 @@ theme_override_styles/normal = ExtResource("10_amv7k")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="ResultButton" type="Button" parent="TempPanel" unique_id=413059877]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = 64.0
+offset_right = 125.0
+offset_bottom = 101.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = ExtResource("12_4u2vk")
+theme_override_styles/hover = ExtResource("13_4q17s")
+
 [node name="ResultSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=2098072339]
 process_mode = 3
 bus = &"SFX"
+
+[node name="WarningLabel" type="Label" parent="." unique_id=693138842]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 70.0
+offset_right = 450.0
+offset_bottom = 120.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.85, 1)
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = ExtResource("10_amv7k")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
 
 [connection signal="pressed" from="TopPanel/IndexButton" to="." method="_on_index_button_pressed"]
 [connection signal="pressed" from="TopPanel/SpeedButton" to="." method="_on_speed_button_pressed"]
