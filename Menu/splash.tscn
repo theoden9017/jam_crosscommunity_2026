@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://c0btbdtgfrppw"]
 
 [ext_resource type="Script" uid="uid://bh4wtrndiaqel" path="res://Menu/splash.gd" id="1_splash"]
+[ext_resource type="AudioStream" uid="uid://cy3o3uc6qt2y8" path="res://Assets/Sounds/SFX/Intro1.mp3" id="2_ev0n6"]
 [ext_resource type="Texture2D" uid="uid://cshs4c3jxyy7y" path="res://Assets/Picture/CGL.png" id="2_fu3ui"]
 [ext_resource type="Texture2D" uid="uid://cprnjlo2q58na" path="res://Assets/Picture/original-outline-vertical-light.svg" id="3_ibb0m"]
+[ext_resource type="AudioStream" uid="uid://boilb2rbwbhdu" path="res://Assets/Sounds/SFX/Intro2.mp3" id="3_q13e1"]
 [ext_resource type="Texture2D" uid="uid://chhwk8k8mqpjp" path="res://Assets/Picture/Logo_Jam.png" id="4_ibb0m"]
 
 [node name="Splash" type="Control" unique_id=207864733]
@@ -13,6 +15,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_splash")
+slide_sounds = Array[AudioStream]([ExtResource("2_ev0n6"), ExtResource("3_q13e1")])
 
 [node name="Background" type="ColorRect" parent="." unique_id=2110838319]
 layout_mode = 1
@@ -116,3 +119,5 @@ text = "Fatti, eventi, luoghi e persone presenti nel gioco sono frutto di pura f
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1279469369]

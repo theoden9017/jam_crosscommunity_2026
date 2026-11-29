@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://can1a23t1fdo1"
-path="res://.godot/imported/flyer.png-e403f75e5fe1df6612c08e4e725d4f79.ctex"
+path="res://.godot/imported/flyer.png-9cc6c2582a443144add2d184738bc9ba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Picture/flyer.png"
-dest_files=["res://.godot/imported/flyer.png-e403f75e5fe1df6612c08e4e725d4f79.ctex"]
+source_file="res://Assets/Picture/Icone/flyer.png"
+dest_files=["res://.godot/imported/flyer.png-9cc6c2582a443144add2d184738bc9ba.ctex"]
 
 [params]
 
