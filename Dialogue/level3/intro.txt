@@ -1,0 +1,18 @@
+# level3 - prima dell'inizio della giornata
+
+@ cancello_esterno: Cancello esterno alla Sede Nazionale, Fronte Sindacale
+dirigente: Marcs, siamo arrivati davanti alla [i]Sede Nazionale[/i]. L'aria qui puzza di profitti non tassati e caffè costoso.
+marcs: Perfetto! Teniamo i nervi saldi. Questa è l'ultima tappa, se cade la Sede Nazionale non avranno più dove nascondersi.
+
+@ sede_nazionale: Ufficio del Megadirettore, Sede Nazionale
+direttore: Megadirettore, perdonaci l'intrusione... Ma quei sindacalisti hanno bloccato anche la Sede Regionale e ora stanno marciando qui!
+direttore2: Esatto! Sono fuori controllo, non si fermano davanti a nulla!
+megadirettore: Siete una delusione totale. Guardatevi... Vi ho dato potere, benefit e un ufficio con vista...
+megadirettore: E vi fate mettere i piedi in testa da [wave]quattro cartelli?![wave]
+megadirettore: È chiaramente colpa vostra: siete stati troppo buoni con i vostri lavoratori. Qui alla [i]Sede Nazionale[/i] la musica è ben diversa!
+megadirettore: State a guardare come un [b][color=#b38c00]vero capitalista[/color][/b] gestisce una situazione del genere!
+megadirettore: [shake rate=22 level=5][font_size=26][b][color=#ff3333]APRITE I CANCELLI PRINCIPALI![/color][/b][/font_size][/shake]
+
+@ cancello_esterno: Cancello esterno alla Sede Nazionale, Fronte Sindacale
+dirigente: Marcs, guarda là. Hanno finalmente aperto i cancelli principali!
+marcs: Bene amici, si comincia! [wave]Facciamogli vedere che anche qui non si lavora![/wave]

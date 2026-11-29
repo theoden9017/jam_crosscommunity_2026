@@ -1,0 +1,25 @@
+# level1 - prima dell'inizio della giornata
+
+@ sede_sindacato: Sede del Sindacato
+delegato: Capo Sindacalista Marcs, hai ricevuto l'ultima circolare? Più ore in fabbrica per 'aumentare la produttività'... a zero euro di straordinari!
+marcs: Lavorare gratis per la gloria dell'azienda? Non esiste proprio.
+delegato: Che si fa? I ragazzi ai cancelli sono già furiosi.
+marcs: Raduna tutti gli iscritti! Oggi si blocca la [i]Sede Cittadina[/i] e nessuno entra finché non pagano il dovuto!
+delegato: Sciopero? Ma metà dei colleghi sta già andando a timbrare...
+marcs: Appunto. Li fermiamo prima del cancello.
+marcs: [outline_size=5][outline_color=#b30000][b]Volantini[/b][/outline_color][/outline_size] per convincere i nostri colleghi con un approccio diretto.
+marcs: [outline_size=5][outline_color=#b30000][b]Megafoni[/b][/outline_color][/outline_size] per farci sentire da lontano.
+marcs: [outline_size=5][outline_color=#b30000][b]Gazebi[/b][/outline_color][/outline_size] per rifocillare e spronare i nosti.
+marcs: [outline_size=5][outline_color=#b30000][b]Stricioni[/b][/outline_color][/outline_size] per rallentare il tragitto verso l'ingresso.
+delegato: E chi li paga i volantini, i megafoni e gli stricioni?
+marcs: Le [color=#b30000][b]quote sindacali[/b][/color] di chi si unisce. Più ne convinciamo, più possiamo organizzarci. Ogni lavoratore che convinciamo è uno in più con noi.
+
+@ ufficio_direzione: Ufficio direzione della Sede Cittadina
+vicedirettore: Direttore, emergenza! Giù in cortile stanno organizzando uno [b][pulse freq=2.0 color=#b38c00 ease=-2.0]SCIOPERO![/pulse][/b]
+direttore: Uno sciopero?! Ma sono impazziti? Gli abbiamo appena concesso il privilegio di passare più tempo nella nostra splendida azienda!
+vicedirettore: Forse non hanno colto il lato motivazionale della cosa...
+direttore: Ma sì, saranno quattro gatti con un megafono. Spalancate il cancello principale: chi ha vera voglia di lavorare passerà senza problemi!
+
+@ cancello_esterno: Cancello esterno alla Sede Cittadina, Fronte Sindacale
+delegato: Capo Sindacalista Marcs, è tutto pronto. Allora, quale'è il nostro [i]obiettivo[/i]?
+marcs: L'obiettivo? Sempice! Far perdere all'azienda abbastanza [b][color=#b30000]profitti[/color][/b]. Allora non potranno fare a meno di ascoltarci. [wave]Forza, si comincia![/wave]

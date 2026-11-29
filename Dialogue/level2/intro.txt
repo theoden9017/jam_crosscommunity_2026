@@ -1,0 +1,15 @@
+# level2 - prima dell'inizio della giornata
+
+@ cancello_esterno: Cancello esterno alla Sede Regionale, Fronte Sindacale
+delegato: Capo Sindacalista Marcs, finalmente siamo arrivati alla [i]Sede Regionale[/i]!
+marcs: Ottimo! Raduniamoci tutti e prepariamoci a convincere i lavoratori a unirsi a noi.
+marcs: Avete fatto un lavoro straordinario alla Sede Cittadina, [wave]continuiamo così anche qui![/wave]
+
+@ ufficio_direzione: Ufficio direzione della Sede Regionale
+vicedirettore2: Direttore, proprio come ci aveva avvertito il collega della Sede Cittadina, stanno arrivando gli [shake rate=20 level=4][color=#b38c00]scioperanti[/color][/shake]!
+direttore2: Ma non c'è alcun problema! Qui i nostri dipendenti non sono certo degli [i]scansafatiche[/i] come quelli della sede cittadina.
+direttore2: E ora, se non ti dispiace, sono impegnato con il mio importantissimo [pulse freq=2.0 color=#0000FF ease=-2.0]task della colazione[/pulse]. Non disturbarmi oltre per simili sciocchezze!
+
+@ cancello_esterno: Cancello esterno alla Sede Regionale, Fronte Sindacale
+delegato: Marcs, i ragazzi sono in posizione, pronti e più carichi che mai!
+marcs: Perfetto! Tenete gli occhi aperti: qui ci sono [b][color=#b30000]due vie[/color][/b] che portano all'ingresso. Copriamole entrambe e [wave]facciamoci sentire![/wave]
