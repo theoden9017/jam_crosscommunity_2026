@@ -112,7 +112,7 @@ func set_time_speed(speed: float) -> void:
 	var index := PLAYER_SPEEDS.find(speed)
 	if index >= 0:
 		_speed_index = index
-	var arrows := "▶" if speed <= 1.0 else ("▶▶" if speed <= 2.0 else "▶▶▶")
+	var arrows := ">" if speed <= 1.0 else (">>" if speed <= 2.0 else ">>>")
 	speed_button.text = "%s ×%d" % [arrows, int(speed)]
 	if _workday:
 		_on_loss_changed(_workday.total_loss, _workday.loss_target)
