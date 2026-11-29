@@ -6,6 +6,10 @@ signal block_added(blocking: bool)
 signal inventory_changed
 # Cambia l'elemento in piazzamento ("" = nessuno): l'HUD evidenzia il pulsante.
 signal placement_changed(obj: String)
+# Clic su un punto non valido: l'HUD mostra il motivo a schermo.
+signal placement_rejected(message: String)
+
+const MSG_UNBUILDABLE := "Le forze dell'ordine non ci consentono di piazzare unità in quel punto"
 # Gestisce anteprima e conferma del piazzamento degli elementi.
 
 @onready var world: Node3D = get_parent()
@@ -288,6 +292,8 @@ func _confirm_placement() -> void:
 	# Ricontrolla al clic: il risultato è in cache, quindi non costa nulla.
 	_refresh_placement_validity()
 	if not _placement_is_valid:
+		if flow_field_bounds.overlaps_unbuildable_area(_ghost):
+			placement_rejected.emit(MSG_UNBUILDABLE)
 		return
 	# I fondi si scalano solo alla conferma, non alla selezione.
 	if not GameController.spend_union_funds(get_cost(_obj)):

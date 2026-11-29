@@ -24,6 +24,11 @@ const PLAYER_SPEEDS: Array[float] = [1.0, 2.0, 3.0]
 @onready var day_result: Label = $TempPanel/dayResult
 @onready var speed_button: Button = $TopPanel/SpeedButton
 @onready var result_button: Button = $TempPanel/ResultButton
+@onready var warning_label: Label = $WarningLabel
+
+## Secondi in cui un avviso resta a schermo prima di sparire in dissolvenza.
+const WARNING_DURATION := 2.5
+var _warning_tween: Tween
 
 #SOUND 
 @export var victory_sound: AudioStream
@@ -81,6 +86,7 @@ func bind_block_placing(block_placing: Node) -> void:
 	_block_placing = block_placing
 	_block_placing.inventory_changed.connect(refresh_build_buttons)
 	_block_placing.placement_changed.connect(_on_placement_changed)
+	_block_placing.placement_rejected.connect(show_warning)
 	refresh_build_buttons()
 
 
@@ -158,7 +164,6 @@ func show_result(won: bool, message: String, button_text: String) -> void:
 
 
 func _on_result_button_pressed() -> void:
-	# Evita doppi clic mentre la scena successiva si carica.
 	result_button.disabled = true
 	result_confirmed.emit()
 
@@ -268,6 +273,22 @@ func _on_gazebo_pressed() -> void:
 
 func _on_transenna_pressed() -> void:
 	transenna_selected.emit()
+
+
+## Mostra un avviso in alto al centro, che poi sparisce da solo.
+## Un nuovo avviso sostituisce quello precedente e fa ripartire il tempo.
+func show_warning(message: String) -> void:
+	if _warning_tween:
+		_warning_tween.kill()
+	warning_label.text = message
+	warning_label.modulate.a = 1.0
+	warning_label.visible = true
+	_warning_tween = create_tween()
+	# Durata reale anche con l'avanti veloce (Engine.time_scale).
+	_warning_tween.set_ignore_time_scale(true)
+	_warning_tween.tween_interval(WARNING_DURATION)
+	_warning_tween.tween_property(warning_label, "modulate:a", 0.0, 0.4)
+	_warning_tween.tween_callback(warning_label.hide)
 
 
 # Evidenzia (stato "pressed") solo il pulsante dell'elemento in piazzamento.
