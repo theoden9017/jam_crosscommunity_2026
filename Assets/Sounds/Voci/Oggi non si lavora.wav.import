@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c0fnwt6s20uvr"
+path="res://.godot/imported/Oggi non si lavora.wav-27782ea20964c37da14f9dc87ad40e4d.sample"
+
+[deps]
+
+source_file="res://Assets/Sounds/Voci/Oggi non si lavora.wav"
+dest_files=["res://.godot/imported/Oggi non si lavora.wav-27782ea20964c37da14f9dc87ad40e4d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
