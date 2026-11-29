@@ -23,7 +23,11 @@ extends Node3D
 @export var sun: DirectionalLight3D
 @export var flow_field: FlowField3D
 ## Target dei lavoratori: Target/TargetArea/CollisionShape3D (come in stage01).
+## Campo singolo, si somma a "targets": per i livelli con un solo target basta questo.
 @export var target: Node3D
+## Più target: ogni lavoratore va verso il più vicino raggiungibile.
+## Un target dentro una ParteN vale solo in quella giornata.
+@export var targets: Array[Node3D] = []
 @export_group("")
 
 @export_group("Giornate")
@@ -58,6 +62,8 @@ static var _part_regex := RegEx.create_from_string("^Parte(\\d+)$")
 var _level_root: Node3D
 var _today: Node3D
 var _spawns: Array[Node3D] = []
+# Target attivi oggi (target + targets, senza quelli delle Parti eliminate).
+var _targets: Array[Node3D] = []
 var _flow_debug_root: Node3D
 var _all_waves_spawned := false
 var _night_started := false
@@ -77,7 +83,7 @@ func _ready() -> void:
 	GameController.reset_union_funds()
 
 	block_placing.setup(_level_root, camera, flow_field)
-	match_controller.setup(target, flow_field, _today_wave_table())
+	match_controller.setup(_targets, flow_field, _today_wave_table())
 	block_placing.block_added.connect(_on_block_added)
 	hud.strillone_selected.connect(func(): block_placing.begin_placement("STRILLONE"))
 	hud.volantinatore_selected.connect(func(): block_placing.begin_placement("VOLANTINATORE"))
@@ -91,7 +97,7 @@ func _ready() -> void:
 	add_child(_flow_debug_root)
 	flow_field.init_grid_from_bounds(_flow_debug_root)
 	flow_field.set_spawn_areas(_spawns)
-	flow_field.rebuild_flow_field(_collect_blocks(), target)
+	flow_field.rebuild_flow_field(_collect_blocks(), _targets)
 	# Percorso "normale" della giornata, prima di qualsiasi struttura: serve a calcolare i ritardi.
 	flow_field.snapshot_baseline_distances()
 	# Strutture delle giornate precedenti (block_added ricostruisce il flow field).
@@ -123,7 +129,7 @@ func _check_setup() -> bool:
 	if camera == null: missing.append("camera")
 	if sun == null: missing.append("sun")
 	if flow_field == null: missing.append("flow_field")
-	if target == null: missing.append("target")
+	if target == null and targets.is_empty(): missing.append("target o targets")
 	if missing.is_empty():
 		return true
 	push_error("LevelCore: assegna nell'Inspector -> %s" % ", ".join(missing))
@@ -160,6 +166,16 @@ func _select_today() -> void:
 		if part != _today:
 			_level_root.remove_child(part)
 			part.queue_free()
+	# Target di oggi: quelli delle Parti eliminate non sono più nell'albero.
+	_targets.clear()
+	var all_targets: Array[Node3D] = targets.duplicate()
+	if target and not all_targets.has(target):
+		all_targets.push_front(target)
+	for single in all_targets:
+		if is_instance_valid(single) and _level_root.is_ancestor_of(single):
+			_targets.append(single)
+	if _targets.is_empty():
+		push_error("LevelCore: nessun target attivo in %s." % (_today.name if _today else "questo livello"))
 	_spawns.clear()
 	_find_spawns(_level_root)
 	if _spawns.is_empty():
@@ -286,7 +302,7 @@ func _collect_blocks() -> Array[Node3D]:
 func _on_block_added(blocking: bool) -> void:
 	if blocking:
 		# Un ostacolo cambia i percorsi: ricostruisce tutto (occupazione compresa).
-		flow_field.rebuild_flow_field(_collect_blocks(), target)
+		flow_field.rebuild_flow_field(_collect_blocks(), _targets)
 	else:
 		# Un'unità non bloccante occupa solo celle: basta aggiornare l'occupazione.
 		flow_field.refresh_occupancy()

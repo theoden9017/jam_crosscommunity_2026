@@ -52,6 +52,8 @@ var _field_revision := -1
 var _move_direction := Vector3.ZERO
 var _target_position := Vector3.ZERO
 var _target_shape: CollisionShape3D
+# Tutte le forme in cui il lavoratore può entrare (più target = più sedi).
+var _target_shapes: Array[CollisionShape3D] = []
 var _wander_phase := 0.0
 var _lane_bias := 0.0
 var _speed_factor := 1.0
@@ -228,6 +230,15 @@ func set_target_position(position: Vector3) -> void:
 # Salva la CollisionShape del target usata per verificare l'ingresso nel volume.
 func set_target_shape(shape: CollisionShape3D) -> void:
 	_target_shape = shape
+	_target_shapes.clear()
+	if shape:
+		_target_shapes.append(shape)
+
+
+## Più target: il lavoratore "arriva" entrando in una qualsiasi di queste forme.
+func set_target_shapes(shapes: Array[CollisionShape3D]) -> void:
+	_target_shapes = shapes.duplicate()
+	_target_shape = shapes[0] if not shapes.is_empty() else null
 
 
 # Collega il nemico al gestore che fornisce le direzioni del campo condiviso.
@@ -248,7 +259,7 @@ func _physics_process(delta: float) -> void:
 			_progress_check_position = global_position
 		return
 	# Rimuove l'istanza non appena il centro entra nella forma del target.
-	if is_instance_valid(_target_shape) and _is_inside_target_shape():
+	if _is_inside_any_target():
 		set_physics_process(false)
 		arrived.emit(self, stats)
 		queue_free()
@@ -332,12 +343,19 @@ func _move_recovery_direction(delta: float) -> void:
 	move_and_slide()
 
 
+func _is_inside_any_target() -> bool:
+	for shape in _target_shapes:
+		if is_instance_valid(shape) and _is_inside_shape(shape):
+			return true
+	return false
+
+
 # Verifica se il nemico è dentro una CollisionShape3D di tipo BoxShape3D.
-func _is_inside_target_shape() -> bool:
-	var box := _target_shape.shape as BoxShape3D
+func _is_inside_shape(target_shape: CollisionShape3D) -> bool:
+	var box := target_shape.shape as BoxShape3D
 	if box == null:
 		return false
 	# Trasforma il punto del nemico nello spazio locale della forma.
-	var local_position := _target_shape.global_transform.affine_inverse() * global_position
+	var local_position := target_shape.global_transform.affine_inverse() * global_position
 	var half_size := box.size * 0.5
 	return absf(local_position.x) <= half_size.x and absf(local_position.y) <= half_size.y and absf(local_position.z) <= half_size.z
