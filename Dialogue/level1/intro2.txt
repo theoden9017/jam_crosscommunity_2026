@@ -1,0 +1,11 @@
+# level1 - pomeriggio
+
+@ ufficio_direzione: Ufficio direzione della Sede Cittadina
+direttore: Maledizione, stanno aumentando! E sono sempre più agguerriti!
+vicedirettore: Incredibile quanta energia sprechino pur di non produrre. Che idee abbiamo?
+direttore: Apriamo il [b]cancello laterale[/b]! Chi ama davvero il proprio lavoro troverà la strada!
+
+@ cancello_esterno: Cancello esterno alla Sede Cittadina, Fronte Sindacale
+delegato: Ottimo lavoro, la linea regge! Ci stiamo facendo sentire eccome!
+delegato: ...Aspetta. Marcs, guarda là! Stanno aprendo l'ingresso secondario!
+marcs: [wave]Porci capitalisti...[/wave] Presto, copriamo anche quel lato! Non deve passare nemmeno una mosca!

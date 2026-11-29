@@ -6,6 +6,9 @@ marcs: Sciopero? Ma metà dei colleghi sta già andando a timbrare...
 delegato: Appunto. Li fermiamo prima del cancello: [b]volantini, striscioni, megafono[/b]. Ognuno che convinciamo è uno in più con noi.
 marcs: E chi li paga i volantini?
 delegato: Le [color=#ffd24a]quote sindacali[/color] di chi si unisce. Più ne convinciamo, più possiamo organizzarci.
+marcs: [pulse freq=2.0 color=#b38c00 ease=-2.0]SCIOPERO[/pulse]!
+marcs: [shake rate=20 level=5][font_size=22]COMPAGNI! CON ME! SI PARTE ALLA VOLTA DELLA SEDE REGIONALE!!!!![/font_size][/shake]
+marcs: [wave][outline_size=5][outline_color=#0000FF]Quattro gatti con un megafono non potranno mai fermare il dolce [/outline_color][/outline_size][rainbow freq=1.0 sat=0.8 val=0.8 speed=1.0]CAPITALISMO![/rainbow][/wave]
 
 @ ufficio_direzione: Ufficio della direzione, ore 6:45
 vicedirettore: Direttore, il sindacato ha annunciato lo sciopero per oggi.
