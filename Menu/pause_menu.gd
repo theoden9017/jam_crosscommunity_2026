@@ -61,6 +61,14 @@ func _on_settings_pressed() -> void:
 	_root.add_child(_settings_instance)
 
 
+# Ricomincia il livello corrente dal giorno 1, senza strutture.
+func _on_restart_pressed() -> void:
+	if is_instance_valid(_quit_dialog) or is_instance_valid(_settings_instance):
+		return
+	# SceneTransition toglie la pausa a schermo nero, prima di ricaricare.
+	GameController.restart_level(get_tree().current_scene.scene_file_path)
+
+
 func _on_main_menu_pressed() -> void:
 	# SceneTransition toglie la pausa a schermo nero, prima di cambiare scena.
 	SceneTransition.change_scene(MAIN_MENU)

@@ -131,7 +131,7 @@ orientation = 1
 size = Vector3(0.481155, 1, 6.7247925)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r7a1c"]
-size = Vector3(2.40918, 1, 9.602078)
+size = Vector3(2.40918, 1, 6.6557684)
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_npkn0"]
 panorama = ExtResource("18_r7a1c")
@@ -994,14 +994,15 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Parte2/Spawn02/SpawnArea" unique_id=1752946555]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.06, 0.5, 16.492)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.813671, 0.5, 13.671131)
 shape = SubResource("BoxShape3D_r7a1c")
+debug_color = Color(0.6322232, 0.7820726, 0, 0.41960785)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1259156949]
 environment = SubResource("Environment_gs0tk")
 
 [node name="Spawn01" type="Node3D" parent="." unique_id=482085288]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -73.621, 0.5, 8.13533)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -77.04617, 0.5, 8.13533)
 
 [node name="SpawnArea" type="Area3D" parent="Spawn01" unique_id=15432374]
 collision_layer = 0
@@ -1010,8 +1011,9 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Spawn01/SpawnArea" unique_id=913955347]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.306122, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30612183, 0, 0.1710167)
 shape = SubResource("BoxShape3D_r7a1c")
+debug_color = Color(0.6322232, 0.7820726, 0, 0.41960785)
 
 [node name="FlowFieldBounds" type="Node3D" parent="." unique_id=1093647831]
 transform = Transform3D(64.697, 0, 0, 0, 1, 0, 0, 0, 35.0741, -33.46621, 0, 11.417579)

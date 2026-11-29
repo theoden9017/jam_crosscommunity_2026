@@ -4,6 +4,7 @@ signal strillone_selected
 signal volantinatore_selected
 signal stricioni_selected
 signal gazebo_selected
+signal transenna_selected
 ## Premuto il pulsante del pannello di fine giornata (vedi show_result).
 signal result_confirmed
 ## Il giocatore ha scelto una nuova velocità con il pulsante avanti veloce.
@@ -29,6 +30,7 @@ const PLAYER_SPEEDS: Array[float] = [1.0, 2.0, 3.0]
 	"VOLANTINATORE": $BottomPanel2/Volantinatore,
 	"GAZEBO": $BottomPanel2/Gazebo,
 	"STRISCIONE": $BottomPanel2/Striscioni,
+	"TRANSENNA": $BottomPanel2/Transenna,
 }
 
 var _block_placing: Node
@@ -227,6 +229,8 @@ func _on_index_button_pressed() -> void:
 func _on_market_widget_closed() -> void:
 	market_widget.visible= false
 
-
 func _on_gazebo_pressed() -> void:
 	gazebo_selected.emit()
+
+func _on_transenna_pressed() -> void:
+	transenna_selected.emit()

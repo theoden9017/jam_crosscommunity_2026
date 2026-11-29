@@ -67,23 +67,31 @@ const OBJECTS = {
 		"ghostname": "VolantGhost",
 		"blocking": false,
 		"cost": 60,
-		"max": 4
+		"max": 3
 	},
 	"STRISCIONE": {
 		"label": "Striscione",
 		"scene": preload("res://placeable/stricione.tscn"),
 		"ghostname": "StriscGhost",
 		"blocking": true,
-		"cost": 25,
-		"max": 10
+		"cost": 40,
+		"max": 4
 	},
 	"GAZEBO": {
 		"label": "Gazebo",
 		"scene": preload("res://placeable/gazebo.tscn"),
 		"ghostname": "GazebGhost",
 		"blocking": true,
-		"cost": 80,
+		"cost": 120,
 		"max": 2
+	},
+	"TRANSENNA": {
+		"label": "Transenna",
+		"scene": preload("res://placeable/transenna.tscn"),
+		"ghostname": "TransennabGhost",
+		"blocking": true,
+		"cost": 15,
+		"max": 8
 	}
 }
 

@@ -70,6 +70,18 @@ func retry_day() -> void:
 	_load_current_day()
 
 
+## Ricomincia il livello corrente dal giorno 1, senza strutture (menu di pausa).
+## Le scene fuori da LEVELS (es. stage01) vengono semplicemente ricaricate.
+func restart_level(current_scene_path: String) -> void:
+	saved_structures.clear()
+	if LEVELS.find(current_scene_path) < 0:
+		SceneTransition.change_scene(current_scene_path)
+		return
+	level_index = LEVELS.find(current_scene_path)
+	day_index = 0
+	_load_current_day()
+
+
 ## Se il livello è stato avviato direttamente dall'editor (F6), allinea gli indici alla scena.
 func sync_with_scene(scene_path: String) -> void:
 	var index := LEVELS.find(scene_path)

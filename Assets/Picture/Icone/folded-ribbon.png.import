@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://up1h4xq4ylh2"
-path="res://.godot/imported/folded-ribbon.png-65e2b1021aea949e39867f0e6fa8bf05.ctex"
+path="res://.godot/imported/folded-ribbon.png-035f1bba2fa81d66f3bf83876af49a0c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Picture/folded-ribbon.png"
-dest_files=["res://.godot/imported/folded-ribbon.png-65e2b1021aea949e39867f0e6fa8bf05.ctex"]
+source_file="res://Assets/Picture/Icone/folded-ribbon.png"
+dest_files=["res://.godot/imported/folded-ribbon.png-035f1bba2fa81d66f3bf83876af49a0c.ctex"]
 
 [params]
 
