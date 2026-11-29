@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://6sf1jblax4m6"]
 
 [ext_resource type="PackedScene" uid="uid://m1vk33teyf8u" path="res://Assets/Mesh/Torrette/Banchetto.fbx" id="1_3lvqw"]
-[ext_resource type="Script" path="res://placeable/gazebo.gd" id="2_gazebo"]
+[ext_resource type="Script" uid="uid://8ccerm55ken8" path="res://placeable/gazebo.gd" id="2_gazebo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_im0tn"]
 albedo_color = Color(2.815649e-06, 0.46330518, 0.25399244, 1)
@@ -18,6 +18,7 @@ radius = 7.0
 
 [node name="gazebo" type="Node3D" unique_id=437267418 groups=["blocks"]]
 script = ExtResource("2_gazebo")
+attack_speed_bonus = 0.25
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1045992139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74017334, 0)

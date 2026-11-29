@@ -347,6 +347,7 @@ _data = {
 
 [node name="volantinatore" type="Node3D" unique_id=437267418]
 script = ExtResource("1_0pbwx")
+slow_amount = 0.2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=805268489]
 shape = SubResource("CylinderShape3D_dnc73")
