@@ -22,6 +22,9 @@
 [ext_resource type="Texture2D" uid="uid://lyy1vvugv24x" path="res://Assets/Picture/HDR/overcast_industrial_courtyard_1k.hdr" id="18_r7a1c"]
 [ext_resource type="Script" uid="uid://5qa3vuou3frv" path="res://Structure/flow_field.gd" id="19_sqs0x"]
 [ext_resource type="Resource" uid="uid://cejf484bmei7q" path="res://Enemies/level1/w_l1p2.tres" id="21_esoy3"]
+[ext_resource type="PackedScene" uid="uid://btqjuqaeetnac" path="res://Assets/Mesh/Cartelloni/Pizza.fbx" id="24_20vxw"]
+[ext_resource type="PackedScene" uid="uid://dynpw8e8qdjk5" path="res://Assets/Mesh/Cartelloni/Thepixeloasis.fbx" id="25_uikxm"]
+[ext_resource type="PackedScene" uid="uid://ddcl3eib6it4w" path="res://Assets/Mesh/Cartelloni/Loro.fbx" id="26_26wun"]
 [ext_resource type="Script" uid="uid://d2mwenvcjjfq3" path="res://Levels/strike_day.gd" id="strike_day_script"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_npkn0"]
@@ -1055,3 +1058,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.88781, 0, 9.431704)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.503174, -0.9938965, -3.8854322)
 shape = SubResource("BoxShape3D_y525r")
 debug_color = Color(0.99008757, 0, 0.28825969, 0.41960785)
+
+[node name="Pizza" parent="." unique_id=2106767127 instance=ExtResource("24_20vxw")]
+transform = Transform3D(1, 0, 0, 0, 0.9932772, 0.11576011, 0, -0.11576011, 0.9932772, -8.098699, 0, -1.6690845)
+
+[node name="Loro" parent="." unique_id=1816893769 instance=ExtResource("26_26wun")]
+transform = Transform3D(1, 0, 0, 0, 0.9848162, 0.17360042, 0, -0.17360042, 0.9848162, -63.423023, -0.03151447, 1.7349644)
+
+[node name="Thepixeloasis" parent="." unique_id=1830388878 instance=ExtResource("25_uikxm")]
+transform = Transform3D(1, 0, 0, 0, 0.9848162, 0.17360042, 0, -0.17360042, 0.9848162, -57.23864, -0.030042823, 1.7433128)

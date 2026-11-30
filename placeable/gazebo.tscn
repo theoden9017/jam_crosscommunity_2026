@@ -42,5 +42,5 @@ shape = SubResource("SphereShape3D_lmuyu")
 
 [node name="PlaceSfxPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=570008185]
 stream = ExtResource("2_5upsr")
-volume_db = 5.424
+volume_db = 1.0
 bus = &"SFX"

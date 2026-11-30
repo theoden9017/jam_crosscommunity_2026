@@ -8,9 +8,12 @@
 [ext_resource type="PackedScene" uid="uid://dgyvayripghul" path="res://hud.tscn" id="6_hud"]
 [ext_resource type="PackedScene" path="res://Menu/pause_menu.tscn" id="7_pause"]
 [ext_resource type="PackedScene" uid="uid://cq85w0c5nuy40" path="res://Dialogue/dialogue_box.tscn" id="8_dialogue"]
+[ext_resource type="AudioStream" uid="uid://bx4exw8e3qcv3" path="res://Assets/Sounds/SFX/Sirena.mp3" id="9_og6o5"]
 
 [node name="LevelCore" type="Node3D" unique_id=1128870191]
 script = ExtResource("1_core")
+day_start_siren = ExtResource("9_og6o5")
+siren_volume_db = -10.0
 
 [node name="MatchController" type="Node" parent="." unique_id=679062867]
 script = ExtResource("2_match")
@@ -30,3 +33,5 @@ mouse_filter = 2
 [node name="DialogueBox" parent="." unique_id=935931320 instance=ExtResource("8_dialogue")]
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=886853946]
+stream = ExtResource("9_og6o5")
+volume_db = -12.0

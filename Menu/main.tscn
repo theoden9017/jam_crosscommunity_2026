@@ -19,6 +19,7 @@
 [ext_resource type="AudioStream" uid="uid://p4l77mtcetuq" path="res://Assets/Sounds/Versi/Verso3.mp3" id="11_juk6t"]
 [ext_resource type="AudioStream" uid="uid://3oik1l682rre" path="res://Assets/Sounds/Versi/Verso5.mp3" id="12_rfg0h"]
 [ext_resource type="AudioStream" uid="uid://d16lb4u4upic0" path="res://Assets/Sounds/Versi/Verso7.mp3" id="13_iy766"]
+[ext_resource type="AudioStream" uid="uid://c7hctahe8dtkr" path="res://Assets/Sounds/Voci/Vai-a-laurà.mp3" id="14_juk6t"]
 [ext_resource type="StyleBox" uid="uid://dbeetrfa80v7x" path="res://Styles/new_style_box_flat_double.tres" id="15_ftxq3"]
 [ext_resource type="StyleBox" uid="uid://sr7cyfpw8272" path="res://Styles/new_style_box_flat_double_hover.tres" id="16_juk6t"]
 
@@ -35,6 +36,7 @@ script = ExtResource("1_q1two")
 menu_music_pool = Array[AudioStream]([ExtResource("2_juott"), ExtResource("3_7a40a"), ExtResource("4_maq25"), ExtResource("5_srxqk"), ExtResource("6_iyg0i"), ExtResource("7_nog26")])
 hover_swish_sound = ExtResource("8_sca1t")
 click_sfx_pool = Array[AudioStream]([ExtResource("9_svue6"), ExtResource("10_ftxq3"), ExtResource("11_juk6t"), ExtResource("12_rfg0h"), ExtResource("13_iy766")])
+start_game_voice = ExtResource("14_juk6t")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1197125522]
 layout_mode = 0
@@ -131,6 +133,9 @@ texture = ExtResource("7_sypep")
 
 [node name="UISfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1088200845]
 bus = &"SFX"
+
+[node name="VoiceSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1659616496]
+volume_db = 12.0
 
 [connection signal="pressed" from="NewGame_btm" to="." method="_on_new_game_btm_pressed"]
 [connection signal="pressed" from="Settings_btm" to="." method="_on_settings_btm_pressed"]
