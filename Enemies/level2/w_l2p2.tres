@@ -1,57 +1,59 @@
-[gd_resource type="Resource" script_class="WaveTable" format=3 uid="uid://cfyvpo8uy06s"]
+[gd_resource type="Resource" script_class="WaveTable" format=3 uid="uid://dumyobkxy3jb3"]
 
-[ext_resource type="Script" uid="uid://b13eh07ws5wen" path="res://Enemies/wave_table.gd" id="1_8efvu"]
-[ext_resource type="Script" uid="uid://cw5qfxoid2rvg" path="res://Enemies/wave_data.gd" id="2_b2gnu"]
-[ext_resource type="Script" uid="uid://c4pi04vyrm6y5" path="res://Enemies/enemy_stats.gd" id="3_eykfu"]
-[ext_resource type="Resource" uid="uid://dktapc7kby6wj" path="res://Enemies/operaio.tres" id="4_sfkh6"]
-[ext_resource type="Resource" uid="uid://dhuxfnxmfhio7" path="res://Enemies/impiegato.tres" id="5_3md60"]
-[ext_resource type="Resource" uid="uid://bnlac8hdf2yo" path="res://Enemies/venditore.tres" id="6_py2kw"]
-[ext_resource type="Resource" uid="uid://dtp74sxcf7v5t" path="res://Enemies/dirigente.tres" id="7_4ffqp"]
+[ext_resource type="Script" uid="uid://b13eh07ws5wen" path="res://Enemies/wave_table.gd" id="1_imhmb"]
+[ext_resource type="Script" uid="uid://cw5qfxoid2rvg" path="res://Enemies/wave_data.gd" id="2_1q2ex"]
+[ext_resource type="Script" uid="uid://c4pi04vyrm6y5" path="res://Enemies/enemy_stats.gd" id="3_lc2rx"]
+[ext_resource type="Resource" uid="uid://dktapc7kby6wj" path="res://Enemies/operaio.tres" id="4_kjb31"]
+[ext_resource type="Resource" uid="uid://dhuxfnxmfhio7" path="res://Enemies/impiegato.tres" id="5_dvxsx"]
+[ext_resource type="Resource" uid="uid://bnlac8hdf2yo" path="res://Enemies/venditore.tres" id="6_w5yro"]
+[ext_resource type="Resource" uid="uid://dtp74sxcf7v5t" path="res://Enemies/dirigente.tres" id="7_7twi0"]
 
 [sub_resource type="Resource" id="Resource_l0142"]
-script = ExtResource("2_b2gnu")
-enemies = Dictionary[ExtResource("3_eykfu"), int]({
-ExtResource("4_sfkh6"): 20
+script = ExtResource("2_1q2ex")
+enemies = Dictionary[ExtResource("3_lc2rx"), int]({
+ExtResource("4_kjb31"): 15,
+ExtResource("5_dvxsx"): 15,
+ExtResource("6_w5yro"): 10
 })
 pause_before = 4.0
 
 [sub_resource type="Resource" id="Resource_aq6su"]
-script = ExtResource("2_b2gnu")
-enemies = Dictionary[ExtResource("3_eykfu"), int]({
-ExtResource("4_sfkh6"): 18,
-ExtResource("5_3md60"): 8,
-ExtResource("6_py2kw"): 4
+script = ExtResource("2_1q2ex")
+enemies = Dictionary[ExtResource("3_lc2rx"), int]({
+ExtResource("4_kjb31"): 20,
+ExtResource("5_dvxsx"): 20,
+ExtResource("6_w5yro"): 10
 })
 pause_before = 15.0
 
 [sub_resource type="Resource" id="Resource_nudjt"]
-script = ExtResource("2_b2gnu")
-enemies = Dictionary[ExtResource("3_eykfu"), int]({
-ExtResource("4_sfkh6"): 15,
-ExtResource("5_3md60"): 20,
-ExtResource("6_py2kw"): 5
+script = ExtResource("2_1q2ex")
+enemies = Dictionary[ExtResource("3_lc2rx"), int]({
+ExtResource("4_kjb31"): 25,
+ExtResource("5_dvxsx"): 25,
+ExtResource("6_w5yro"): 10
 })
 pause_before = 15.0
 
 [sub_resource type="Resource" id="Resource_1bafl"]
-script = ExtResource("2_b2gnu")
-enemies = Dictionary[ExtResource("3_eykfu"), int]({
-ExtResource("4_sfkh6"): 20,
-ExtResource("5_3md60"): 20,
-ExtResource("6_py2kw"): 10
+script = ExtResource("2_1q2ex")
+enemies = Dictionary[ExtResource("3_lc2rx"), int]({
+ExtResource("4_kjb31"): 30,
+ExtResource("5_dvxsx"): 25,
+ExtResource("6_w5yro"): 15
 })
 pause_before = 15.0
 
 [sub_resource type="Resource" id="Resource_4hao7"]
-script = ExtResource("2_b2gnu")
-enemies = Dictionary[ExtResource("3_eykfu"), int]({
-ExtResource("4_sfkh6"): 24,
-ExtResource("5_3md60"): 24,
-ExtResource("6_py2kw"): 9,
-ExtResource("7_4ffqp"): 1
+script = ExtResource("2_1q2ex")
+enemies = Dictionary[ExtResource("3_lc2rx"), int]({
+ExtResource("4_kjb31"): 30,
+ExtResource("5_dvxsx"): 30,
+ExtResource("6_w5yro"): 15,
+ExtResource("7_7twi0"): 3
 })
 pause_before = 15.0
 
 [resource]
-script = ExtResource("1_8efvu")
-waves = Array[ExtResource("2_b2gnu")]([SubResource("Resource_l0142"), SubResource("Resource_aq6su"), SubResource("Resource_nudjt"), SubResource("Resource_1bafl"), SubResource("Resource_4hao7")])
+script = ExtResource("1_imhmb")
+waves = Array[ExtResource("2_1q2ex")]([SubResource("Resource_l0142"), SubResource("Resource_aq6su"), SubResource("Resource_nudjt"), SubResource("Resource_1bafl"), SubResource("Resource_4hao7")])

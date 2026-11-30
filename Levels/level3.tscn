@@ -25,6 +25,9 @@
 [ext_resource type="PackedScene" uid="uid://yq8ewaxclqmg" path="res://Levels/LevelCore.tscn" id="23_i5kxt"]
 [ext_resource type="Resource" uid="uid://cu1a3ygcc8rio" path="res://Enemies/waves_stage01.tres" id="24_mhpgx"]
 [ext_resource type="Script" uid="uid://5qa3vuou3frv" path="res://Structure/flow_field.gd" id="25_03ogs"]
+[ext_resource type="Resource" uid="uid://hpd7dsmctm4d" path="res://Enemies/level3/w_l3p1.tres" id="25_82mhd"]
+[ext_resource type="Resource" uid="uid://btivdut30i0cv" path="res://Enemies/level3/w_l3p2.tres" id="27_vesys"]
+[ext_resource type="Resource" uid="uid://capv5157txd3e" path="res://Enemies/level3/w_l3p3.tres" id="28_22uwy"]
 [ext_resource type="Script" uid="uid://d2mwenvcjjfq3" path="res://Levels/strike_day.gd" id="strike_day_script"]
 
 [sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_rewnc"]
@@ -124,6 +127,21 @@ size = Vector3(1.796, 0.01, 3.481)
 size = Vector3(89.98339, 7.519043, 39.16076)
 
 [node name="Node3D" type="Node3D" unique_id=2128376410]
+
+[node name="LevelCore" parent="." unique_id=1128870191 node_paths=PackedStringArray("camera", "sun", "flow_field", "target", "targets") instance=ExtResource("23_i5kxt")]
+camera = NodePath("../Camera3D")
+sun = NodePath("../DirectionalLight3D")
+flow_field = NodePath("../FlowFieldBounds")
+target = NodePath("../Target")
+targets = [NodePath("../Target"), NodePath("../Target2"), NodePath("../Target3")]
+default_wave_table = ExtResource("24_mhpgx")
+default_intro_dialogue = "res://Dialogue/level3/day1_intro.txt"
+win_dialogue = "res://Dialogue/level3/win.txt"
+lose_dialogue = "res://Dialogue/level3/lose.txt"
+max_strillone = 10
+max_volantinatore = 5
+max_gazebo = 3
+max_transenna = 4
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=15028504]
 transform = Transform3D(0.54820997, -0.47326994, 0.6895516, -0.3728204, 0.5997452, 0.70803297, -0.74864596, -0.64522964, 0.1523416, 0.35186386, 20.110485, -9.568146)
@@ -2350,6 +2368,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.266617, 0, -129.22678)
 [node name="Parte1" type="Node3D" parent="." unique_id=1912889925]
 script = ExtResource("strike_day_script")
 intro_dialogue = "res://Dialogue/level3/day1_intro.txt"
+wave_table = ExtResource("25_82mhd")
 
 [node name="CancelloFrontA" parent="Parte1" unique_id=794626503 instance=ExtResource("4_715nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.034126, -4.7683716e-07, -10.886314)
@@ -2411,6 +2430,7 @@ debug_color = Color(0.6322232, 0.7820726, 0, 0.41960785)
 [node name="Parte2" type="Node3D" parent="." unique_id=244089992]
 script = ExtResource("strike_day_script")
 intro_dialogue = "res://Dialogue/level3/day2_intro.txt"
+wave_table = ExtResource("27_vesys")
 
 [node name="CancelloFrontC" parent="Parte2" unique_id=852954621 instance=ExtResource("4_715nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.70848, -4.7683716e-07, -10.886314)
@@ -2458,6 +2478,7 @@ debug_color = Color(0.6322232, 0.7820726, 0, 0.41960785)
 [node name="Parte3" type="Node3D" parent="." unique_id=276748658]
 script = ExtResource("strike_day_script")
 intro_dialogue = "res://Dialogue/level3/day3_intro.txt"
+wave_table = ExtResource("28_22uwy")
 
 [node name="CancelloFrontA2" parent="Parte3" unique_id=1099818720 instance=ExtResource("4_715nh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.034126, -4.7683716e-07, -10.886314)
@@ -2649,17 +2670,6 @@ monitorable = false
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Target2/TargetArea" unique_id=2102727214]
 transform = Transform3D(1.0000451, 0, -1.73226e-07, 0, 1, 0, 1.4901161e-08, 0, 1.0000001, 1.0202312, 2.1142, -8.014618)
 shape = SubResource("BoxShape3D_mhpgx")
-
-[node name="LevelCore" parent="." unique_id=1128870191 node_paths=PackedStringArray("camera", "sun", "flow_field", "target", "targets") instance=ExtResource("23_i5kxt")]
-camera = NodePath("../Camera3D")
-sun = NodePath("../DirectionalLight3D")
-flow_field = NodePath("../FlowFieldBounds")
-target = NodePath("../Target")
-targets = [NodePath("../Target"), NodePath("../Target2"), NodePath("../Target3")]
-default_wave_table = ExtResource("24_mhpgx")
-default_intro_dialogue = "res://Dialogue/level3/day1_intro.txt"
-win_dialogue = "res://Dialogue/level3/win.txt"
-lose_dialogue = "res://Dialogue/level3/lose.txt"
 
 [node name="FlowFieldBounds" type="Node3D" parent="." unique_id=549100004]
 transform = Transform3D(64.697, 0, 0, 0, 1, 0, 0, 0, 35.0741, 15.007439, 0, -56.94272)

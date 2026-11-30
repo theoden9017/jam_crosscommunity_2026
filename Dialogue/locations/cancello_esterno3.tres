@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DialogueLocation" format=3 uid="uid://futiwh7rrsfn"]
+
+[ext_resource type="Texture2D" uid="uid://bqxy818wwller" path="res://Dialogue/backgrounds/cancello3.png" id="1_hupmp"]
+[ext_resource type="Script" uid="uid://dfaf6806wyqxf" path="res://Dialogue/dialogue_location.gd" id="2_x02bt"]
+
+[resource]
+script = ExtResource("2_x02bt")
+id = "cancello_esterno3"
+display_name = "Cancello fabbrica nazionale"
+background = ExtResource("1_hupmp")
+metadata/_custom_type_script = "uid://dfaf6806wyqxf"

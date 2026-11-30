@@ -8,7 +8,7 @@ megadirettore: Ma certo, sì, sì... una tattica, è tutta una [b]tattica[/b] ca
 megadirettore: State pure a vedere il colpo di grazia...
 megadirettore: [shake rate=26 level=6][font_size=26][b][outline_size=4][outline_color=#000000][color=#ff3333]APRITE TUTTI GLI INGRESSI! CHIAMATE A RACCOLTA TUTTI I DIRETTORI E I CAPOREPARTI POSSIBILI! TUTTI CONVERGANO ALLA SEDE NAZIONALE![/color][/outline_color][/outline_size][/b][/font_size][/shake]
 
-@ cancello_esterno: Cancello esterno alla Sede Nazionale, Fronte Sindacale
+@ cancello_esterno3: Cancello esterno alla Sede Nazionale, Fronte Sindacale
 delgato: Marcs, stanno riaprendo [b]tutti[/b] i cancelli! E guarda là all'orizzonte... sta arrivando una marea di gente!
 marcs: ...Ci siamo. Questo è il momento decisivo, compagni.
 marcs: Ora si decide tutto. Se riusciamo a reggere anche quest'ultima ondata, persino il [color=#b38c00]Megadirettore[/color] non avrà più scampo e dovrà scendere a patti con noi. [b][wave]Tenete la linea![/wave][/b]

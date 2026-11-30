@@ -1,6 +1,6 @@
 # level2 - win
 
-@ cancello_esterno: Cancello esterno alla Sede Regionale, Fronte Sindacale
+@ cancello_esterno2: Cancello esterno alla Sede Regionale, Fronte Sindacale
 marcs: E anche questa è fatta! Capigruppo rimandati a casa e produzione ferma!
 direttore2: Maledizione... Pensate davvero di aver vinto?! Questa è solo la Sede Regionale, i veri vertici non si piegheranno mai!
 direttore2: Quando lo sapranno al piano alto, per voi sarà la fine!

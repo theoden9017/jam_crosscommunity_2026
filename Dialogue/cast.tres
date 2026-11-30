@@ -14,8 +14,12 @@
 [ext_resource type="Resource" uid="uid://bvwrq3iku1hgp" path="res://Dialogue/characters/direttore_direttore2.tres" id="9_pa8fr"]
 [ext_resource type="Resource" uid="uid://di12sfeimdh3u" path="res://Dialogue/locations/cancello_esterno.tres" id="9_rjuqs"]
 [ext_resource type="Resource" uid="uid://duh2143uo2chb" path="res://Dialogue/locations/ufficio_direzione.tres" id="9_ufficio"]
+[ext_resource type="Resource" uid="uid://c5ltdiia2ynaf" path="res://Dialogue/locations/ufficio_direzione2.tres" id="14_ys0bt"]
+[ext_resource type="Resource" uid="uid://dgcyv4sjb88ow" path="res://Dialogue/locations/cancello_esterno2.tres" id="15_wrutv"]
+[ext_resource type="Resource" uid="uid://n711hre81785" path="res://Dialogue/locations/ufficio_direzione3.tres" id="16_km040"]
+[ext_resource type="Resource" uid="uid://futiwh7rrsfn" path="res://Dialogue/locations/cancello_esterno3.tres" id="17_ly3fp"]
 
 [resource]
 script = ExtResource("1_cast")
 characters = Array[ExtResource("2_char")]([ExtResource("2_n8lsc"), ExtResource("3_jwda2"), ExtResource("4_qo2my"), ExtResource("6_direttore"), ExtResource("6_ociv5"), ExtResource("7_wbra2"), ExtResource("8_kxhcl"), ExtResource("9_pa8fr")])
-locations = Array[ExtResource("3_loc")]([ExtResource("8_sede"), ExtResource("9_ufficio"), ExtResource("9_rjuqs")])
+locations = Array[ExtResource("3_loc")]([ExtResource("8_sede"), ExtResource("9_ufficio"), ExtResource("9_rjuqs"), ExtResource("14_ys0bt"), ExtResource("15_wrutv"), ExtResource("16_km040"), ExtResource("17_ly3fp")])
