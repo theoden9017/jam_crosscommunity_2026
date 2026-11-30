@@ -18,19 +18,12 @@ var _dialog: Node
 @export var click_pitch_jitter: float = 0.07
 @export var sfx_bus_name: String = "SFX"
 @onready var _ui_sfx: AudioStreamPlayer = $UISfxPlayer
-@onready var _voice_player: AudioStreamPlayer = get_node_or_null("VoiceSfxPlayer")
 var _starting_game: bool = false
 var _last_click_index: int = -1
 #-----
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if _voice_player == null:
-		_voice_player = AudioStreamPlayer.new()
-		_voice_player.name = "VoiceSfxPlayer"
-		add_child(_voice_player)
-	_voice_player.bus = sfx_bus_name
-	
 	MusicManager.start_pool(menu_music_pool)
 	_connect_button_sounds(self)
 	GameController._settings = GameController.load_settings(GameController._defaults)
@@ -75,18 +68,20 @@ func _on_new_game_btm_pressed() -> void:
 		return
 	_starting_game = true
 
-	# Evita doppi clic mentre parte il vocale.
-	var start_btn := get_node_or_null("NewGameBtm") as BaseButton
-	if start_btn:
-		start_btn.disabled = true
-
-	if start_game_voice != null and _voice_player != null:
-		_voice_player.stream = start_game_voice
-		_voice_player.pitch_scale = 1.0
-		_voice_player.play()
-		await get_tree().create_timer(2.9).timeout
-		
+	_play_start_voice()
 	GameController.start_new_game()
+
+
+# Il player sta sotto la root: sopravvive al cambio scena, cosi' il vocale non viene tagliato.
+func _play_start_voice() -> void:
+	if start_game_voice == null:
+		return
+	var player := AudioStreamPlayer.new()
+	player.stream = start_game_voice
+	player.bus = sfx_bus_name
+	get_tree().root.add_child(player)
+	player.play()
+	player.finished.connect(player.queue_free)
 
 
 func _on_settings_btm_pressed() -> void:

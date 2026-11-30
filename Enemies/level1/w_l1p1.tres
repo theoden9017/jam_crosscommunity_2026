@@ -11,33 +11,33 @@
 [sub_resource type="Resource" id="Resource_l0142"]
 script = ExtResource("2_11ipn")
 enemies = Dictionary[ExtResource("3_ebpk8"), int]({
-ExtResource("4_tsgh5"): 20
+ExtResource("4_tsgh5"): 26
 })
 pause_before = 4.0
 
 [sub_resource type="Resource" id="Resource_aq6su"]
 script = ExtResource("2_11ipn")
 enemies = Dictionary[ExtResource("3_ebpk8"), int]({
-ExtResource("4_tsgh5"): 18,
-ExtResource("5_k1dy4"): 8,
-ExtResource("6_nj4ew"): 4
+ExtResource("4_tsgh5"): 25,
+ExtResource("5_k1dy4"): 11,
+ExtResource("6_nj4ew"): 6
 })
 pause_before = 15.0
 
 [sub_resource type="Resource" id="Resource_nudjt"]
 script = ExtResource("2_11ipn")
 enemies = Dictionary[ExtResource("3_ebpk8"), int]({
-ExtResource("4_tsgh5"): 15,
-ExtResource("5_k1dy4"): 20,
-ExtResource("6_nj4ew"): 5
+ExtResource("4_tsgh5"): 11,
+ExtResource("5_k1dy4"): 15,
+ExtResource("6_nj4ew"): 4
 })
 pause_before = 15.0
 
 [sub_resource type="Resource" id="Resource_1bafl"]
 script = ExtResource("2_11ipn")
 enemies = Dictionary[ExtResource("3_ebpk8"), int]({
-ExtResource("4_tsgh5"): 20,
-ExtResource("5_k1dy4"): 20,
+ExtResource("4_tsgh5"): 19,
+ExtResource("5_k1dy4"): 19,
 ExtResource("6_nj4ew"): 10
 })
 pause_before = 15.0
@@ -55,3 +55,4 @@ pause_before = 15.0
 [resource]
 script = ExtResource("1_jen0m")
 waves = Array[ExtResource("2_11ipn")]([SubResource("Resource_l0142"), SubResource("Resource_aq6su"), SubResource("Resource_nudjt"), SubResource("Resource_1bafl"), SubResource("Resource_4hao7")])
+loss_target = 1050000.0

@@ -11,47 +11,49 @@
 [sub_resource type="Resource" id="Resource_l0142"]
 script = ExtResource("2_0kmnm")
 enemies = Dictionary[ExtResource("3_6g00f"), int]({
-ExtResource("4_gsp16"): 20
+ExtResource("4_gsp16"): 43
 })
 pause_before = 4.0
 
 [sub_resource type="Resource" id="Resource_aq6su"]
 script = ExtResource("2_0kmnm")
 enemies = Dictionary[ExtResource("3_6g00f"), int]({
-ExtResource("4_gsp16"): 18,
-ExtResource("5_on6gf"): 8,
-ExtResource("6_jvobs"): 4
+ExtResource("4_gsp16"): 41,
+ExtResource("5_on6gf"): 27,
+ExtResource("6_jvobs"): 14
 })
 pause_before = 15.0
 
 [sub_resource type="Resource" id="Resource_nudjt"]
 script = ExtResource("2_0kmnm")
 enemies = Dictionary[ExtResource("3_6g00f"), int]({
-ExtResource("4_gsp16"): 15,
-ExtResource("5_on6gf"): 20,
-ExtResource("6_jvobs"): 5
+ExtResource("4_gsp16"): 18,
+ExtResource("5_on6gf"): 37,
+ExtResource("6_jvobs"): 9
 })
 pause_before = 15.0
 
 [sub_resource type="Resource" id="Resource_1bafl"]
 script = ExtResource("2_0kmnm")
 enemies = Dictionary[ExtResource("3_6g00f"), int]({
-ExtResource("4_gsp16"): 20,
-ExtResource("5_on6gf"): 20,
-ExtResource("6_jvobs"): 10
+ExtResource("4_gsp16"): 32,
+ExtResource("5_on6gf"): 47,
+ExtResource("6_jvobs"): 24,
+ExtResource("7_5f0uy"): 2
 })
 pause_before = 15.0
 
 [sub_resource type="Resource" id="Resource_4hao7"]
 script = ExtResource("2_0kmnm")
 enemies = Dictionary[ExtResource("3_6g00f"), int]({
-ExtResource("4_gsp16"): 24,
-ExtResource("5_on6gf"): 24,
-ExtResource("6_jvobs"): 9,
-ExtResource("7_5f0uy"): 1
+ExtResource("4_gsp16"): 39,
+ExtResource("5_on6gf"): 59,
+ExtResource("6_jvobs"): 22,
+ExtResource("7_5f0uy"): 3
 })
 pause_before = 15.0
 
 [resource]
 script = ExtResource("1_x2gf6")
 waves = Array[ExtResource("2_0kmnm")]([SubResource("Resource_l0142"), SubResource("Resource_aq6su"), SubResource("Resource_nudjt"), SubResource("Resource_1bafl"), SubResource("Resource_4hao7")])
+loss_target = 1800000.0

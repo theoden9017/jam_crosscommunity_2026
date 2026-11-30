@@ -110,7 +110,6 @@ script = ExtResource("4_e1rv4")
 enemy_scene = ExtResource("2_m80yq")
 target = NodePath("../Target")
 flowfield = NodePath("../FlowFieldBounds")
-debug_enemy_health_bars = true
 
 [node name="InputController" type="Node" parent="." unique_id=2133521093 node_paths=PackedStringArray("camera")]
 script = ExtResource("4_3bxax")

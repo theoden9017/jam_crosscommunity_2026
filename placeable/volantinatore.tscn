@@ -592,11 +592,19 @@ bones/32/position = Vector3(0, 0.060505614, 4.440892e-18)
 bones/32/rotation = Quaternion(5.030698e-17, 2.1684043e-18, -2.7755576e-17, 1)
 bones/32/scale = Vector3(1, 1, 1)
 
-[node name="Cube_008" type="MeshInstance3D" parent="Skeleton3D" unique_id=1056999289]
+[node name="base" type="MeshInstance3D" parent="Skeleton3D" unique_id=1056999289]
 mesh = SubResource("ArrayMesh_dnc73")
 skin = SubResource("Skin_k1sas")
 
-[node name="Cube_009" type="MeshInstance3D" parent="Skeleton3D" unique_id=1495757888]
+[node name="upgrade" type="MeshInstance3D" parent="Skeleton3D" unique_id=1495757888]
+transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+visible = false
+mesh = SubResource("ArrayMesh_dnc73")
+skin = SubResource("Skin_k1sas")
+
+[node name="upgrade2" type="MeshInstance3D" parent="Skeleton3D" unique_id=1291476630]
+transform = Transform3D(1.3, 0, 0, 0, 1.3, 0, 0, 0, 1.3, 0, 0, 0)
+visible = false
 mesh = SubResource("ArrayMesh_dnc73")
 skin = SubResource("Skin_k1sas")
 
