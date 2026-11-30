@@ -166,6 +166,9 @@ size = Vector3(22.407825, 1, 0.9716797)
 [sub_resource type="BoxShape3D" id="BoxShape3D_sguyg"]
 size = Vector3(6.2973633, 7.519043, 10.151611)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_70vth"]
+size = Vector3(15.471985, 7.519043, 13.605469)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_ov00o"]
 size = Vector3(35.409134, 7.519043, 47.2258)
 
@@ -185,7 +188,7 @@ win_dialogue = "res://Dialogue/level2/win.txt"
 lose_dialogue = "res://Dialogue/level2/lose.txt"
 max_strillone = 8
 max_volantinatore = 4
-max_transenna = 3
+max_transenna = 4
 max_striscione = 3
 
 [node name="InputController" type="Node" parent="." unique_id=1388693294 node_paths=PackedStringArray("camera")]
@@ -1378,6 +1381,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.88781, 0, 9.431704)
 [node name="CollisionShape3D" type="CollisionShape3D" parent="UnBuildableAreas" unique_id=2141054612 groups=["unbuildable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3705025, -0.9938965, 4.8473873)
 shape = SubResource("BoxShape3D_sguyg")
+debug_color = Color(0.99008757, 0, 0.28825969, 0.41960785)
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="UnBuildableAreas" unique_id=298724038 groups=["unbuildable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.65689, -0.9938965, -4.8064404)
+shape = SubResource("BoxShape3D_70vth")
 debug_color = Color(0.99008757, 0, 0.28825969, 0.41960785)
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="UnBuildableAreas" unique_id=1041911483 groups=["unbuildable"]]

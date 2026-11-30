@@ -491,8 +491,11 @@ _data = {
 [node name="strillone" type="Node3D" unique_id=437267418]
 script = ExtResource("1_edpw3")
 damage_per_second = 15.0
-cone_angle_degrees = 60.0
-upgrade2_damage_per_second = 20.0
+cone_angle_degrees = 30.0
+upgrade1_damage_per_second = 20.0
+upgrade1_cone_angle_degrees = 50.0
+upgrade2_damage_per_second = 25.0
+upgrade2_cone_angle_degrees = 90.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=805268489]
 shape = SubResource("CylinderShape3D_dnc73")

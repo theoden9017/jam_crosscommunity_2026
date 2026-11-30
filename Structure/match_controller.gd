@@ -13,7 +13,6 @@ signal enemy_spawned(enemy: Node)
 @export var target: Node3D
 @export var flowfield: FlowField3D
 @export var isEndless: bool
-@export var debug_enemy_health_bars: bool = false
 
 ## Tabella delle ondate del livello.
 @export var wave_table: WaveTable = preload("res://Enemies/waves_stage01.tres")
@@ -181,7 +180,6 @@ func _spawn_enemy(enemy_stats: EnemyStats) -> void:
 	# Va assegnato prima di add_child, perché _ready lo legge.
 	enemy.stats = enemy_stats
 	add_child(enemy)
-	enemy.set_debug_health_bar_enabled(debug_enemy_health_bars)
 	GameController.CurrentWorkers += 1
 	var spawn_area: Node3D = _spawn_areas.pick_random()
 	var area_extents := _get_spawn_area_extents(spawn_area)

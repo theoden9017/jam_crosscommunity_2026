@@ -51,6 +51,8 @@ var interaction_enabled := true
 
 const MENU_UPGRADE := 0
 const MENU_REMOVE := 1
+# Modalità di mira: id = MENU_AIM_BASE + AimingUnit.AimMode.
+const MENU_AIM_BASE := 10
 
 # Menu contestuale (tasto destro su un'unità) e unità a cui si riferisce.
 var _menu: PopupMenu
@@ -69,16 +71,16 @@ const OBJECTS = {
 		"ghostname": "StrilGhost",
 		"blocking": false,
 		# Costo in quote sindacali e numero massimo piazzabile nel livello.
-		"cost": 40,
+		"cost": 35,
 		"max": 6
 	},
 	"VOLANTINATORE": {
 		"label": "Volantinatore",
-		"description": "Lancia volantini ovunque: forse li ignoreranno, ma sicuramente saranno più lenti.",
+		"description": "Lancia volantini a chi gli passa davanti: forse li ignoreranno, ma sicuramente saranno più lenti.",
 		"scene": preload("res://placeable/volantinatore.tscn"),
 		"ghostname": "VolantGhost",
 		"blocking": false,
-		"cost": 60,
+		"cost": 50,
 		"max": 3
 	},
 	"STRISCIONE": {
@@ -376,6 +378,12 @@ func _open_menu(unit: Node3D, screen_position: Vector2) -> void:
 			if not GameController.can_afford(cost):
 				_menu.set_item_disabled(_menu.get_item_index(MENU_UPGRADE), true)
 				_menu.set_item_tooltip(_menu.get_item_index(MENU_UPGRADE), "Fondi insufficienti")
+	if unit is AimingUnit:
+		_menu.add_separator("Comportamento")
+		for mode in AimingUnit.AIM_MODE_LABELS.size():
+			_menu.add_radio_check_item(AimingUnit.AIM_MODE_LABELS[mode], MENU_AIM_BASE + mode)
+			_menu.set_item_checked(_menu.get_item_index(MENU_AIM_BASE + mode), (unit as AimingUnit).aim_mode == mode)
+		_menu.add_separator()
 	_menu.add_item("Rimuovi (+%d quote)" % get_sell_refund(unit), MENU_REMOVE)
 	_menu.reset_size()
 	_menu.popup(Rect2i(Vector2i(screen_position), Vector2i.ZERO))
@@ -391,6 +399,9 @@ func _on_menu_id_pressed(id: int) -> void:
 			upgrade_unit(unit)
 		MENU_REMOVE:
 			_sell(unit)
+		_:
+			if id >= MENU_AIM_BASE and unit is AimingUnit:
+				(unit as AimingUnit).set_aim_mode(id - MENU_AIM_BASE)
 
 
 func _unit_id(unit: Node3D) -> String:
@@ -479,6 +490,9 @@ func _update_hint() -> void:
 	var obj := _unit_id(unit)
 	var label: String = OBJECTS[obj]["label"] if OBJECTS.has(obj) else "Unità"
 	var actions := "upgrade / rimuovi" if get_max_upgrade_level(unit) > 0 else "rimuovi"
+	if unit is AimingUnit:
+		actions += " / comportamento"
+		label += " · " + AimingUnit.AIM_MODE_LABELS[(unit as AimingUnit).aim_mode]
 	_hint_label.text = "%s · livello %d\nTasto destro: %s" % [label, get_upgrade_level(unit) + 1, actions]
 	_hint_popup.visible = true
 	_hint_popup.reset_size()
@@ -489,7 +503,7 @@ func _update_hint() -> void:
 # STRUTTURE TRA LE GIORNATE
 # ----------------------------------------
 
-## Strutture presenti ora: [{obj, position, yaw}, ...]. Si salva a fine giornata.
+## Strutture presenti ora: [{obj, position, yaw, level, aim_mode}, ...]. Si salva a fine giornata.
 func snapshot_structures() -> Array:
 	var saved := []
 	for placed in get_children():
@@ -500,6 +514,7 @@ func snapshot_structures() -> Array:
 				"position": placed.global_position,
 				"yaw": placed.rotation.y,
 				"level": get_upgrade_level(placed),
+				"aim_mode": (placed as AimingUnit).aim_mode if placed is AimingUnit else 0,
 			})
 	return saved
 
@@ -520,6 +535,9 @@ func restore_structures(saved: Array) -> int:
 			if level > 0 and placed.has_method("apply_upgrade_level"):
 				placed.apply_upgrade_level(level)
 				placed.set_meta("invested", get_cost(obj) + get_upgrade_cost(obj) * level)
+			# Modalità di mira; la rotazione (anche per la posizione fissa) è già in yaw.
+			if placed is AimingUnit:
+				(placed as AimingUnit).set_aim_mode(int(entry.get("aim_mode", 0)))
 		else:
 			refund += get_cost(obj) + get_upgrade_cost(obj) * int(entry.get("level", 0))
 			push_warning("BlockPlacing: %s in %s non è più piazzabile, quote rimborsate." % [obj, entry["position"]])

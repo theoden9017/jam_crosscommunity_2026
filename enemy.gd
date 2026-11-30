@@ -21,6 +21,14 @@ signal arrived(enemy: Node, stats: EnemyStats)
 @export var minimum_progress_distance: float = 0.25
 @export var recovery_duration: float = 1.2
 @export var max_health: float = 100.0
+
+@export_group("Barra della vita")
+## Larghezza e spessore della barra verde sopra la testa, in metri.
+@export_range(0.1, 2.0, 0.05, "suffix:m") var health_bar_width: float = 0.7
+@export_range(0.01, 0.3, 0.01, "suffix:m") var health_bar_thickness: float = 0.06
+## Altezza della barra sopra i piedi (moltiplicata per la scala del modello).
+@export_range(0.5, 4.0, 0.05, "suffix:m") var health_bar_height: float = 2.0
+@export_group("")
 ## Usata solo se `stats` è vuoto.
 @export var union_dues: int = 10
 ## Euro persi dall'azienda al secondo finché non è al lavoro. Usata solo se `stats` è vuoto.
@@ -41,10 +49,9 @@ var current_health: float
 # Non si sommano: vale il più forte.
 var _slows := {}
 var _speed_multiplier := 1.0
-var _debug_health_bar_enabled := false
-var _health_bar_root: Node3D
-var _health_bar_fill: MeshInstance3D
-var _health_bar_fill_mesh: BoxMesh
+var _health_bar: MeshInstance3D
+var _health_bar_material: ShaderMaterial
+const HEALTH_BAR_SHADER := preload("res://Enemies/health_bar.gdshader")
 
 # Riferimenti al campo di flusso e alla forma che determina il despawn.
 var _flow_field: Node
@@ -79,23 +86,13 @@ func _ready() -> void:
 	# Offset temporale casuale
 	var random_offset = randf_range(0.0, 1.1)
 	anim_player.seek(random_offset, true)
-	_update_health_bar()
+	_create_health_bar()
 	
 	if _damage_sfx_player == null:
 		_damage_sfx_player = AudioStreamPlayer3D.new()
 		_damage_sfx_player.name = "DamageSfxPlayer3D"
 		add_child(_damage_sfx_player)
 	_damage_sfx_player.bus = sfx_bus_name
-
-
-# Consente al MatchController di attivare la visualizzazione sugli enemy generati.
-func set_debug_health_bar_enabled(enabled: bool) -> void:
-	_debug_health_bar_enabled = enabled
-	if enabled and not is_instance_valid(_health_bar_root):
-		_create_health_bar()
-	if is_instance_valid(_health_bar_root):
-		_health_bar_root.visible = enabled
-	_update_health_bar()
 
 
 ## Rallenta il nemico finché la sorgente non chiama remove_slow (es. Volantinatore).
@@ -184,43 +181,30 @@ func _apply_stats() -> void:
 			mesh.material_override = tinted
 
 
+# Barra verde sottile sopra la testa, sempre rivolta alla camera.
 func _create_health_bar() -> void:
-	_health_bar_root = Node3D.new()
-	_health_bar_root.name = "DebugHealthBar"
-	_health_bar_root.position = Vector3(0.0, 2.0, 0.0)
-	_health_bar_root.visible = _debug_health_bar_enabled
-	add_child(_health_bar_root)
-
-	var background := MeshInstance3D.new()
-	var background_mesh := BoxMesh.new()
-	background_mesh.size = Vector3(0.8, 0.08, 0.025)
-	background.mesh = background_mesh
-	background.material_override = _make_health_bar_material(Color(0.12, 0.12, 0.12, 0.9))
-	_health_bar_root.add_child(background)
-
-	_health_bar_fill = MeshInstance3D.new()
-	_health_bar_fill_mesh = BoxMesh.new()
-	_health_bar_fill_mesh.size = Vector3(0.8, 0.08, 0.03)
-	_health_bar_fill.mesh = _health_bar_fill_mesh
-	_health_bar_fill.material_override = _make_health_bar_material(Color(0.2, 0.9, 0.25, 1.0))
-	_health_bar_root.add_child(_health_bar_fill)
-
-
-func _make_health_bar_material(color: Color) -> StandardMaterial3D:
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	return material
+	# Materiale proprio per ogni lavoratore (il renderer Compatibility non garantisce
+	# i parametri per-istanza), con lo shader condiviso.
+	_health_bar_material = ShaderMaterial.new()
+	_health_bar_material.shader = HEALTH_BAR_SHADER
+	var quad := QuadMesh.new()
+	quad.size = Vector2(health_bar_width, health_bar_thickness)
+	_health_bar = MeshInstance3D.new()
+	_health_bar.name = "HealthBar"
+	_health_bar.mesh = quad
+	_health_bar.material_override = _health_bar_material
+	_health_bar.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var model_scale := stats.model_scale if stats else 1.0
+	_health_bar.position = Vector3(0.0, health_bar_height * model_scale, 0.0)
+	add_child(_health_bar)
+	_update_health_bar()
 
 
 func _update_health_bar() -> void:
-	if not is_instance_valid(_health_bar_fill):
+	if not is_instance_valid(_health_bar):
 		return
 	var ratio := clampf(current_health / maxf(max_health, 0.001), 0.0, 1.0)
-	var fill_width := 0.8 * ratio
-	_health_bar_fill_mesh.size.x = fill_width
-	_health_bar_fill.position.x = -0.4 + fill_width * 0.5
+	_health_bar_material.set_shader_parameter(&"health", ratio)
 
 # Salva la posizione del target; utile anche se il nodo target si muove.
 func set_target_position(position: Vector3) -> void:
