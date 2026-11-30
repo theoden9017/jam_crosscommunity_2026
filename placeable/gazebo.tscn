@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://6sf1jblax4m6"]
 
 [ext_resource type="PackedScene" uid="uid://m1vk33teyf8u" path="res://Assets/Mesh/Torrette/Banchetto.fbx" id="1_3lvqw"]
+[ext_resource type="AudioStream" uid="uid://dimnv8b0612ic" path="res://Assets/Sounds/Cori/Sciopero.mp3" id="2_5upsr"]
 [ext_resource type="Script" uid="uid://8ccerm55ken8" path="res://placeable/gazebo.gd" id="2_gazebo"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_im0tn"]
@@ -19,6 +20,7 @@ radius = 7.0
 [node name="gazebo" type="Node3D" unique_id=437267418 groups=["blocks"]]
 script = ExtResource("2_gazebo")
 attack_speed_bonus = 0.25
+place_sfx_pool = Array[AudioStream]([ExtResource("2_5upsr")])
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1045992139]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.74017334, 0)
@@ -37,3 +39,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.015203953, -0.45612198, -0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AreaInfluence" unique_id=2076114675]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.008956909, 0)
 shape = SubResource("SphereShape3D_lmuyu")
+
+[node name="PlaceSfxPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=570008185]
+stream = ExtResource("2_5upsr")
+volume_db = 5.424
+bus = &"SFX"

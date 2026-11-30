@@ -9,6 +9,16 @@ extends Node3D
 ## Velocità d'attacco aggiuntiva per le unità nell'area (0.2 = +20%).
 @export_range(0.0, 3.0, 0.05) var attack_speed_bonus: float = 0.2
 
+#Sound
+@export var place_sfx_pool: Array[AudioStream] = []
+@export var place_pitch_jitter: float = 0.06
+@export var sfx_bus_name: String = "SFX"
+## Evita che il suono parta durante il ripristino strutture a inizio giornata.
+@export var play_on_restore: bool = false
+@onready var _sfx_player: AudioStreamPlayer3D = get_node_or_null("PlaceSfxPlayer3D")
+var _last_sfx_index: int = -1
+#------
+
 const GROUP := "attack_speed_auras"
 
 @onready var influence_area: Area3D = $AreaInfluence
@@ -17,6 +27,24 @@ const GROUP := "attack_speed_auras"
 func _ready() -> void:
 	add_to_group(GROUP)
 
+	if _sfx_player == null:
+		_sfx_player = AudioStreamPlayer3D.new()
+		_sfx_player.name = "PlaceSfxPlayer3D"
+		add_child(_sfx_player)
+	_sfx_player.bus = sfx_bus_name
+
+func play_place_sfx() -> void:
+	if place_sfx_pool.is_empty() or _sfx_player == null:
+		return
+
+	var next_index := randi() % place_sfx_pool.size()
+	if place_sfx_pool.size() > 1 and next_index == _last_sfx_index:
+		next_index = (next_index + 1) % place_sfx_pool.size()
+
+	_last_sfx_index = next_index
+	_sfx_player.stream = place_sfx_pool[next_index]
+	_sfx_player.pitch_scale = randf_range(1.0 - place_pitch_jitter, 1.0 + place_pitch_jitter)
+	_sfx_player.play()
 
 ## Moltiplicatore della velocità d'attacco per un'unità in questa posizione (1 = nessun bonus).
 static func get_attack_speed_multiplier(tree: SceneTree, world_position: Vector3) -> float:
