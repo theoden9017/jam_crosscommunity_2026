@@ -33,6 +33,7 @@ var upgrade_level := 0
 # Valori del livello base, presi dall'Inspector all'avvio.
 var _base_damage_per_second := 0.0
 var _base_cone_angle_degrees := 0.0
+var _base_captured := false
 
 # Secondi accumulati nel cono per ogni corpo nell'area (danno a scatti di 1 secondo,
 # più frequenti dentro l'area di un Gazebo).
@@ -40,9 +41,8 @@ var _damage_timers: Dictionary = {}
 
 
 func _ready() -> void:
-	_base_damage_per_second = damage_per_second
-	_base_cone_angle_degrees = cone_angle_degrees
-	_show_skin(upgrade_level)
+	# Valori, skin e indicatore del livello attuale (anche se impostato prima del _ready).
+	apply_upgrade_level(upgrade_level)
 	influence_area.body_entered.connect(_on_body_entered)
 	influence_area.body_exited.connect(_on_body_exited)
 	
@@ -63,6 +63,7 @@ func get_max_upgrade_level() -> int:
 
 ## Imposta il livello: valori di danno e cono, skin e indicatore dell'area.
 func apply_upgrade_level(level: int) -> void:
+	_capture_base_values()
 	upgrade_level = clampi(level, 0, MAX_UPGRADE_LEVEL)
 	match upgrade_level:
 		0:
@@ -79,6 +80,16 @@ func apply_upgrade_level(level: int) -> void:
 		(get_meta("range_indicator") as RangeIndicator).set_sector_degrees(cone_angle_degrees)
 
 
+# Salva una volta sola i valori base dell'Inspector, prima di qualsiasi upgrade.
+func _capture_base_values() -> void:
+	if _base_captured:
+		return
+	_base_captured = true
+	_base_damage_per_second = damage_per_second
+	_base_cone_angle_degrees = cone_angle_degrees
+
+
+## Mostra solo la skin del livello indicato e nasconde le altre.
 func _show_skin(level: int) -> void:
 	for i in SKIN_NODES.size():
 		var skin := get_node_or_null("Skeleton3D/" + SKIN_NODES[i]) as Node3D
