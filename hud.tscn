@@ -346,6 +346,7 @@ theme_override_styles/hover = ExtResource("13_4q17s")
 
 [node name="ResultSfxPlayer" type="AudioStreamPlayer" parent="." unique_id=2098072339]
 process_mode = 3
+volume_db = -10.0
 bus = &"SFX"
 
 [node name="WarningLabel" type="Label" parent="." unique_id=693138842]

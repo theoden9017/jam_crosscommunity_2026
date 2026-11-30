@@ -61,6 +61,13 @@ extends Node3D
 @export_range(-360.0, 360.0, 5.0, "suffix:°") var night_light_rotation_degrees: float = 180.0
 @export_group("")
 
+@export_group("Audio")
+@export var day_start_siren: AudioStream
+@export var siren_bus_name: String = "SFX"
+@export var siren_volume_db: float = 0.0
+@export_group("")
+var _siren_player: AudioStreamPlayer
+
 @onready var match_controller: Node = $MatchController
 @onready var block_placing: Node = $BlockPlacing
 @onready var workday: Workday = $Workday
@@ -91,6 +98,12 @@ func _ready() -> void:
 	GameController.sync_with_scene(_level_root.scene_file_path)
 	_select_today()
 	GameController.reset_union_funds()
+	
+	_siren_player = AudioStreamPlayer.new()
+	_siren_player.name = "DayStartSirenPlayer"
+	_siren_player.bus = siren_bus_name
+	_siren_player.volume_db = siren_volume_db
+	add_child(_siren_player)
 
 	block_placing.setup(_level_root, camera, flow_field)
 	block_placing.set_max_counts({
@@ -136,9 +149,17 @@ func _ready() -> void:
 	# Intro della giornata: tempo e ondate partono solo quando è finita.
 	await _play_dialogue(_today_intro())
 	workday.start()
+	_play_day_start_siren()
 	match_controller.start_waves(_spawns)
 	hud.set_speed_control_enabled(true)
 
+func _play_day_start_siren() -> void:
+	if day_start_siren == null or _siren_player == null:
+		return
+	_siren_player.bus = siren_bus_name
+	_siren_player.volume_db = siren_volume_db
+	_siren_player.stream = day_start_siren
+	_siren_player.play()
 
 func _check_setup() -> bool:
 	var missing: Array[String] = []
@@ -238,7 +259,7 @@ func _on_day_ended(total_loss: float, won: bool) -> void:
 	var loss_text: String = hud.format_euro(total_loss)
 	if not won:
 		await _play_dialogue(lose_dialogue)
-		hud.show_result("Fine turno: obiettivo mancato (%sK €)" % roundf(total_loss/1000), "Riprova")
+		hud.show_result(false, "Fine turno: obiettivo mancato (%sK €)" % roundf(total_loss/1000), "Riprova")
 		await hud.result_confirmed
 		GameController.retry_day()
 	elif not GameController.is_last_day():
