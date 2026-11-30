@@ -303,7 +303,7 @@ func _confirm_placement() -> void:
 	_ghost.queue_free()
 	_ghost = null
 	placement_changed.emit("")
-	add_block(placement_position, placement_yaw)
+	# Una sola chiamata: il fantasma è già stato liberato, un secondo clic non piazza nulla.
 	var placed := add_block(placement_position, placement_yaw)
 	if placed and placed.has_method("play_place_sfx"):
 		placed.call("play_place_sfx")
