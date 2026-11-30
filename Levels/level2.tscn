@@ -1249,7 +1249,6 @@ transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4
 transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, -4.3711385e-08, 44.83712, 0, 24.81)
 
 [node name="Parte2" type="Node3D" parent="." unique_id=678546035]
-visible = false
 script = ExtResource("strike_day_script")
 intro_dialogue = "res://Dialogue/level2/day2_intro.txt"
 wave_table = ExtResource("24_wqun2")
@@ -1269,7 +1268,6 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 42.343
 shape = SubResource("BoxShape3D_u5i6r")
 
 [node name="Parte3" type="Node3D" parent="." unique_id=1573107612]
-visible = false
 script = ExtResource("strike_day_script")
 intro_dialogue = "res://Dialogue/level2/day3_intro.txt"
 wave_table = ExtResource("25_x0bbt")

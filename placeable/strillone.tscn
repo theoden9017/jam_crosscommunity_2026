@@ -744,11 +744,11 @@ skin = SubResource("Skin_jow3v")
 
 [node name="upgrade2" type="MeshInstance3D" parent="Skeleton3D" unique_id=1318874676]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+visible = false
 mesh = SubResource("ArrayMesh_edpw3")
 skin = SubResource("Skin_jow3v")
 
 [node name="base" type="MeshInstance3D" parent="Skeleton3D" unique_id=384391050]
-visible = false
 mesh = SubResource("ArrayMesh_rg7d8")
 skin = SubResource("Skin_ebstw")
 
