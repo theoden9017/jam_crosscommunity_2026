@@ -8,6 +8,6 @@ megadirettore: E il motivo per cui voi non l'avete capito è proprio l'abisso ch
 megadirettore: [shake rate=24 level=5][font_size=26][b][color=#ff3333]CHIUDETE I CANCELLI! INCANALATE TUTTI VERSO LE ENTRATE SECONDARIE![/color][/b][/font_size][/shake]
 
 @ cancello_esterno3: Cancello esterno alla Sede Nazionale, Fronte Sindacale
-delgato: Marcs, guarda! Stanno chiudendo i cancelli principali... Che cosa sta succedendo?!
+delegato: Marcs, guarda! Stanno chiudendo i cancelli principali... Che cosa sta succedendo?!
 marcs: È una tattica, lo sapevo! Vogliono far convergere i lavoratori sugli [b]accessi secondari[/b] per cogliere di sorpresa la linea.
 marcs: Radunate tutti, subito! C'è da coprire i nuovi ingressi e [wave]non lasciargli nemmeno uno spiraglio![/wave]

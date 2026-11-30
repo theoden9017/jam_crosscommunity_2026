@@ -6,9 +6,9 @@ marcs: Ottimo! Raduniamoci tutti e prepariamoci a convincere i lavoratori a unir
 marcs: Avete fatto un lavoro straordinario alla Sede Cittadina, [wave]continuiamo così anche qui![/wave]
 
 @ ufficio_direzione2: Ufficio direzione della Sede Regionale
-vicedirettore2: Direttore, proprio come ci aveva avvertito il collega della Sede Cittadina, stanno arrivando gli [shake rate=20 level=4][color=#b38c00]scioperanti[/color][/shake]!
+vicedirettore2: Direttrice, proprio come ci aveva avvertito il collega della Sede Cittadina, stanno arrivando gli [shake rate=20 level=4][color=#b38c00]scioperanti[/color][/shake]!
 direttore2: Ma non c'è alcun problema! Qui i nostri dipendenti non sono certo degli [i]scansafatiche[/i] come quelli della sede cittadina.
-direttore2: E ora, se non ti dispiace, sono impegnato con il mio importantissimo [pulse freq=2.0 color=#0000FF ease=-2.0]task della colazione[/pulse]. Non disturbarmi oltre per simili sciocchezze!
+direttore2: E ora, se non ti dispiace, sono impegnata con il mio importantissimo [pulse freq=2.0 color=#0000FF ease=-2.0]task della colazione[/pulse]. Non disturbarmi oltre per simili sciocchezze!
 
 @ cancello_esterno2: Cancello esterno alla Sede Regionale, Fronte Sindacale
 delegato: Marcs, i ragazzi sono in posizione, pronti e più carichi che mai!

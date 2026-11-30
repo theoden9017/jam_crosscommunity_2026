@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="DialogueCharacter" format=3 uid="uid://bvwrq3iku1hgp"]
 
-[ext_resource type="Texture2D" uid="uid://cahfddchupltv" path="res://Assets/Picture/ceo1ceo2.png" id="1_ib6dr"]
+[ext_resource type="Texture2D" uid="uid://irdtxmryjixi" path="res://Assets/Picture/ceo1ceo2_real.png" id="1_ib6dr"]
 [ext_resource type="Script" uid="uid://c0yba4e8aburs" path="res://Dialogue/dialogue_character.gd" id="2_7t1ce"]
 
 [resource]

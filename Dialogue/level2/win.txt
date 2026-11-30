@@ -4,5 +4,5 @@
 marcs: E anche questa è fatta! Capigruppo rimandati a casa e produzione ferma!
 direttore2: Maledizione... Pensate davvero di aver vinto?! Questa è solo la Sede Regionale, i veri vertici non si piegheranno mai!
 direttore2: Quando lo sapranno al piano alto, per voi sarà la fine!
-marcs: Ottima idea, direttore! Perché aspettare che lo sappiano, se possiamo andare a dirglielo di persona?
+marcs: Ottima idea, Direttrice! Perché aspettare che lo sappiano, se possiamo andare a dirglielo di persona?
 marcs: [shake rate=20 level=5][font_size=28]COMPAGNI! CON ME! SI PARTE ALLA VOLTA DELLA SEDE NAZIONALE!!!!![/font_size][/shake]
