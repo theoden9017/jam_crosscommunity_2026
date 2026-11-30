@@ -1,9 +1,9 @@
 # level2 - primo pomeriggio
 
 @ ufficio_direzione2: Ufficio direzione della Sede Regionale
-vicedirettore2: Direttore, è un disastro! I sindacalisti sono organizzatissimi e stanno bloccando tutti. La produttività e i profitti sono ai [shake rate=20 level=4][color=#b38c00]minimi storici[/color][/shake]!
-direttore2: E allora fai qualcosa, perdinci! Prendi i camion aziendali e [b][color=#060436]investi quegli scioperanti[/color][/b]!
-vicedirettore2: Ecco... Direttore, temo che passare sopra ai dipendenti non sia una mossa del tutto [i]appropriata[/i]... né legale.
+vicedirettore2: Direttrice, è un disastro! I sindacalisti sono organizzatissimi e stanno bloccando tutti. La produttività e i profitti sono ai [shake rate=20 level=4][color=#b38c00]minimi storici[/color][/shake]!
+direttore2: E allora fai qualcosa, perdinci! Prendi i camion aziendali e [b][color=#0000FF]investi quegli scioperanti[/color][/b]!
+vicedirettore2: Ecco... Direttrice, temo che passare sopra ai dipendenti non sia una mossa del tutto [i]appropriata[/i]... né legale.
 direttore2: Uff, quanto formalismo! Va bene, non investire nessuno, ma usa i rimorchi per [b]intrappolarli[/b]! Vediamo come protestano chiusi in gabbia!
 
 @ cancello_esterno2: Cancello esterno alla Sede Regionale, Fronte Sindacale
