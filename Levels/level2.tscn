@@ -22,7 +22,10 @@
 [ext_resource type="Texture2D" uid="uid://lyy1vvugv24x" path="res://Assets/Picture/HDR/overcast_industrial_courtyard_1k.hdr" id="20_dpe6j"]
 [ext_resource type="Script" uid="uid://5qa3vuou3frv" path="res://Structure/flow_field.gd" id="21_m8ou3"]
 [ext_resource type="PackedScene" uid="uid://yq8ewaxclqmg" path="res://Levels/LevelCore.tscn" id="22_vh8st"]
+[ext_resource type="Resource" uid="uid://rlk85br8mart" path="res://Enemies/level2/w_l2p1.tres" id="23_hhhfn"]
 [ext_resource type="Resource" uid="uid://cu1a3ygcc8rio" path="res://Enemies/waves_stage01.tres" id="23_plkcr"]
+[ext_resource type="Resource" uid="uid://dumyobkxy3jb3" path="res://Enemies/level2/w_l2p2.tres" id="24_wqun2"]
+[ext_resource type="Resource" uid="uid://bjnlvr1k4ywdi" path="res://Enemies/level2/w_l2p3.tres" id="25_x0bbt"]
 [ext_resource type="Script" uid="uid://d2mwenvcjjfq3" path="res://Levels/strike_day.gd" id="strike_day_script"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_npkn0"]
@@ -168,9 +171,24 @@ size = Vector3(2.40918, 1, 6.6557684)
 
 [node name="Node3D" type="Node3D" unique_id=498848251]
 
+[node name="LevelCore" parent="." unique_id=1128870191 node_paths=PackedStringArray("camera", "sun", "flow_field", "target") instance=ExtResource("22_vh8st")]
+camera = NodePath("../Camera3D")
+sun = NodePath("../DirectionalLight3D")
+flow_field = NodePath("../FlowFieldBounds")
+target = NodePath("../Target")
+default_wave_table = ExtResource("23_plkcr")
+default_intro_dialogue = "res://Dialogue/level2/day1_intro.txt"
+win_dialogue = "res://Dialogue/level2/win.txt"
+lose_dialogue = "res://Dialogue/level2/lose.txt"
+max_strillone = 8
+max_volantinatore = 4
+max_transenna = 3
+max_striscione = 3
+
 [node name="InputController" type="Node" parent="." unique_id=1388693294 node_paths=PackedStringArray("camera")]
 script = ExtResource("2_qiy8d")
 camera = NodePath("../Camera3D")
+pan_sensitivity = 0.03
 pan_limit_bottom = Vector2(-25, 0)
 pan_limit_top = Vector2(65, 30)
 
@@ -1222,6 +1240,7 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 75.0
 [node name="Parte1" type="Node3D" parent="." unique_id=866202481]
 script = ExtResource("strike_day_script")
 intro_dialogue = "res://Dialogue/level2/day1_intro.txt"
+wave_table = ExtResource("23_hhhfn")
 
 [node name="Rimorchio5" parent="Parte1" unique_id=197920301 instance=ExtResource("5_bom5k")]
 transform = Transform3D(-4.3711385e-08, 0, 0.9999999, 0, 1, 0, -0.9999999, 0, -4.3711385e-08, -11.653, 0, 22)
@@ -1233,6 +1252,7 @@ transform = Transform3D(-4.3711385e-08, 0, 0.99999994, 0, 1, 0, -0.99999994, 0, 
 visible = false
 script = ExtResource("strike_day_script")
 intro_dialogue = "res://Dialogue/level2/day2_intro.txt"
+wave_table = ExtResource("24_wqun2")
 
 [node name="Rimorchio2" parent="Parte2" unique_id=1650499303 instance=ExtResource("5_bom5k")]
 transform = Transform3D(-0.3420201, 0, 0.93969256, 0, 1, 0, -0.93969256, 0, -0.3420201, 43.80848, 0, 14.526774)
@@ -1252,6 +1272,7 @@ shape = SubResource("BoxShape3D_u5i6r")
 visible = false
 script = ExtResource("strike_day_script")
 intro_dialogue = "res://Dialogue/level2/day3_intro.txt"
+wave_table = ExtResource("25_x0bbt")
 
 [node name="Rimorchio6" parent="Parte3" unique_id=150558139 instance=ExtResource("5_bom5k")]
 transform = Transform3D(0.090898, 0, 0.9958601, 0, 1, 0, -0.9958601, 0, 0.090898, -11.653, 0, 21.170187)
@@ -1358,16 +1379,6 @@ debug_color = Color(0.99008757, 0, 0.28825969, 0.41960785)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.22865, -0.9938965, -4.8178263)
 shape = SubResource("BoxShape3D_ov00o")
 debug_color = Color(0.99008757, 0, 0.28825969, 0.41960785)
-
-[node name="LevelCore" parent="." unique_id=1128870191 node_paths=PackedStringArray("camera", "sun", "flow_field", "target") instance=ExtResource("22_vh8st")]
-camera = NodePath("../Camera3D")
-sun = NodePath("../DirectionalLight3D")
-flow_field = NodePath("../FlowFieldBounds")
-target = NodePath("../Target")
-default_wave_table = ExtResource("23_plkcr")
-default_intro_dialogue = "res://Dialogue/level2/day1_intro.txt"
-win_dialogue = "res://Dialogue/level2/win.txt"
-lose_dialogue = "res://Dialogue/level2/lose.txt"
 
 [node name="Spawn01" type="Node3D" parent="." unique_id=199440310]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50.29133, 0.5, 4.3210735)

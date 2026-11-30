@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("1_loc")
 id = "ufficio_direzione"
-display_name = "Ufficio della direzione"
+display_name = "Ufficio direzione cittadina"
 background = ExtResource("1_id36o")

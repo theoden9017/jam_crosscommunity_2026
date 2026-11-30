@@ -194,6 +194,8 @@ default_wave_table = ExtResource("2_26wun")
 default_intro_dialogue = "res://Dialogue/level1/day1_intro.txt"
 win_dialogue = "res://Dialogue/level1/win.txt"
 lose_dialogue = "res://Dialogue/level1/lose.txt"
+max_transenna = 2
+max_striscione = 3
 
 [node name="InputController" type="Node" parent="." unique_id=1673638727 node_paths=PackedStringArray("camera")]
 script = ExtResource("1_jjjjw")

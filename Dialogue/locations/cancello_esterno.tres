@@ -6,5 +6,5 @@
 [resource]
 script = ExtResource("1_loc")
 id = "cancello_esterno"
-display_name = "Cancello della fabbrica"
+display_name = "Cancello fabbrica cittadina"
 background = ExtResource("1_7s86v")
